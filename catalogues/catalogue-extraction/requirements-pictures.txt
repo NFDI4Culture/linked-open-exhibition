@@ -1,0 +1,12 @@
+# For illustrated-list-catalogue-linking.ipynb. The versions are the ones it was tested with.
+# Kept apart from the repository's requirements.txt because torch is large and nothing else here needs it.
+torch==2.15.0
+torchvision==0.29.2
+transformers==5.27.1
+opencv-python-headless==5.1.0.95
+beautifulsoup4==4.15.0
+lxml==6.2.1
+pandas==3.1.2
+pillow==13.0.0
+# to run the notebook from the command line with a parameter file
+papermill==2.7.0

@@ -30,3 +30,9 @@ output/ocr/
 .venv/
 __pycache__/
 .gradio/
+
+# Machine-specific config and run outputs (PDF paths, OCR, LLM logs)
+local/
+
+# macOS folder metadata
+.DS_Store

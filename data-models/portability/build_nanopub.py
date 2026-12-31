@@ -30,7 +30,7 @@ from rdflib import Dataset, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, FOAF, PROV, RDF, RDFS, XSD
 
 from build import ROOT, check_entities, load_entities
-from build_linked_art import DEFAULT_BASE, Exporter, ExportError
+from build_linked_art import DEFAULT_BASE, NATURAL_OBJECT, Exporter, ExportError
 
 OUT = ROOT / "data-models" / "nanopub"
 CREATOR = URIRef("https://orcid.org/0000-0002-8579-9717")
@@ -41,7 +41,8 @@ NANOPUBS = {
     "EXH001": {
         "sources": ["https://d-nb.info/957409494", "http://www.wikidata.org/entity/Q141747732"],
         "note": "Title, dates and venue follow the sources. The organizer is not named in them; the project team "
-                "recorded the museum that hosted the exhibition.",
+                "recorded the museum that hosted the exhibition. The list of artworks was taken from the exhibition "
+                "catalogue, which covers both venues (Hannover and Dresden); it was not checked separately for Hannover.",
     },
 }
 
@@ -63,8 +64,8 @@ LINKS = {
     "part_of": (CRM["P9i_forms_part_of"], CRM["E7_Activity"]),
 }
 ACTORS = {"Person": CRM["E21_Person"], "Group": CRM["E74_Group"]}
-HANDLED = {*LINKS, "@context", "id", "type", "_label", "equivalent", "timespan", "subject_of"}
-LEFT_OUT = {"identified_by", "used_specific_object"}  # the title is the label; the objects shown are not asserted
+HANDLED = {*LINKS, "@context", "id", "type", "_label", "equivalent", "timespan", "subject_of", "used_specific_object"}
+LEFT_OUT = {"identified_by"}  # the title is the label
 
 
 def add_assertion(g, record: dict, by_id: dict[str, dict]) -> None:
@@ -91,6 +92,12 @@ def add_assertion(g, record: dict, by_id: dict[str, dict]) -> None:
                 g.add((exhibition, CRM["P129i_is_subject_of"], URIRef(page["id"])))
                 g.add((URIRef(page["id"]), RDF.type, CRM["E73_Information_Object"]))
                 g.add((URIRef(page["id"]), RDFS.label, Literal(text["_label"])))
+    for shown in record.get("used_specific_object", []):  # a Set; its members point to it
+        for item in by_id.values():
+            if any(s["id"] == shown["id"] for s in item.get("member_of", [])):
+                natural = NATURAL_OBJECT in item.get("classified_as", [])
+                rdf_class = CRM["E19_Physical_Object" if natural else "E22_Human-Made_Object"]
+                g.add((exhibition, CRM["P16_used_specific_object"], describe(item, rdf_class)))
     if span := record.get("timespan"):
         g.add((exhibition, CRM["P4_has_time-span"], THIS["timespan"]))
         g.add((THIS["timespan"], RDF.type, CRM["E52_Time-Span"]))

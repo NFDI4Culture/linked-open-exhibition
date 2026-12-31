@@ -776,11 +776,11 @@ A [nanopublication](https://nanopub.net/) is a small, citable statement in RDF t
 
 | Part | Content for `EXH001` |
 |---|---|
-| Assertion | title, dates, venue, organizer, links to Wikidata; also participants, official website and travelling exhibition if they are entered |
+| Assertion | title, dates, venue, organizer, artworks shown, links to Wikidata; also participants, official website and travelling exhibition if they are entered |
 | Provenance | who makes the statement, the sources, and which parts are not named in them |
 | Publication info | creator (ORCID), date, licence (CC0) and, once signed, the signature |
 
-The objects shown are not part of the assertion, because nanopublications are meant to be small.
+The artworks shown are listed with title and Linked Art address. Their other details stay in the Linked Art records.
 
 | Command | Result |
 |---|---|

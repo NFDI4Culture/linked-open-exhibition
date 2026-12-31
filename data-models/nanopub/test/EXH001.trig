@@ -7,8 +7,8 @@
 @prefix orcid: <https://orcid.org/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix sub: <https://w3id.org/np/RA34tcghdVqv9WMZoTvjbcWJTl7A_SgVptWyFNzhsAriE/> .
-@prefix this1: <https://w3id.org/np/RA34tcghdVqv9WMZoTvjbcWJTl7A_SgVptWyFNzhsAriE> .
+@prefix sub: <https://w3id.org/np/RAlS0y0MK6SMAurMdVKTEV6_Re7KwxSkpR-DR_5bXUHd4/> .
+@prefix this1: <https://w3id.org/np/RAlS0y0MK6SMAurMdVKTEV6_Re7KwxSkpR-DR_5bXUHd4> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 sub:Head {
@@ -22,21 +22,157 @@ sub:assertion {
     <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH001.json> a crm:E7_Activity ;
         rdfs:label "BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999" ;
         crm:P14_carried_out_by <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/group/ORG002.json> ;
+        crm:P16_used_specific_object <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART012.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART013.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART014.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART015.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART016.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART017.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART018.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART019.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART020.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART021.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART022.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART023.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART024.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART025.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART026.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART027.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART028.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART029.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART030.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART031.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART032.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART033.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART034.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART035.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART036.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART037.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART038.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART039.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART040.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART041.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART042.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART043.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART044.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART045.json>,
+            <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART046.json> ;
         crm:P2_has_type <http://vocab.getty.edu/aat/300054766> ;
         crm:P4_has_time-span sub:timespan ;
         crm:P7_took_place_at <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/place/PLC001.json> ;
-        crm:P9i_forms_part_of <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH003.json> ;
         la:equivalent <http://www.wikidata.org/entity/Q141747732> .
 
     <http://vocab.getty.edu/aat/300054766> a crm:E55_Type ;
         rdfs:label "Exhibiting" .
 
-    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH003.json> a crm:E7_Activity ;
-        rdfs:label "BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999" .
-
     <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/group/ORG002.json> a crm:E74_Group ;
         rdfs:label "Sprengel Museum Hannover" ;
         la:equivalent <http://www.wikidata.org/entity/Q510144> .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART012.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Six Ways To Pronounce Fiddles Tick (For L. Sterne)" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART013.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Man Running/Men Carrying Box" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART014.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Three Active Persons / With Standing Person" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART015.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Two Voided Books" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART016.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Telephone (For Kafka)" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART017.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Four Fabrics (Patterned): Two Glasses/ Passers-By" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART018.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "The Phone Call: Faceless Man (Orange) With Glasses / Entanglement Of Worms" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART019.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Flying Saucer: Rainbow/Two Cyclists/ Dog/Gorilla And Bananas/Chaotic Situation / Couple/Tortoise/Gunman (Fallen)" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART020.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Man With Handlebar Mustache/ Two Branches (With Black Intrusion)" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART021.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Potatoes, Face (Smiling), Garbage Can, Landscape, Four Shapes + Red And Green Lines" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART022.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Pointing Hand, Desk, Lights, And Observers (Courtroom)" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART023.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Three Running Figures (One Splashed). Trash Cans, And Poles (With Large Blue Shape)" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART024.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Sunny Donuts, 724 Highland Avenue, National City, Calif." .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART025.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Former Site Of Duck Pond Bar, 3003 National City Blvd., National City, Calif." .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART026.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Earl Scheib Auto Painting, 111 National City Blvd., National City, Calif." .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART027.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "1121 East Second Street, National City, Calif." .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART028.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Lourdes Restaurant, 1125 National City Blvd., National City, Calif." .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART029.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Pink Pig, Highland Ave., National City, Calif." .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART030.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Star Theater, 4762 Ridgeway Drive, Lincoln Acres, National City, Calif." .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART031.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Arrive (With Motives And Reasons)" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART032.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Goya Series: There Isn't Time" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART033.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Goya Series: As Is" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART034.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Goya Series: So Much And More" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART035.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Goya Series: And" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART036.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Goya Series: These Too" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART037.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Plant (Rotterdam #3)" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART038.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Lamp (Rotterdam #3)" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART039.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Installation photograph of Lamp" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART040.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Installation photograph of Plant" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART041.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Elbow Series: Emu" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART042.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Elbow Series: Yak" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART043.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Elbow Series: Auk" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART044.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Elbow Series: Gnu" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART045.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Tetrad Series: Real Shadows" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART046.json> a crm:E22_Human-Made_Object ;
+        rdfs:label "Tetrad Series. All Getting On Together" .
 
     <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/place/PLC001.json> a crm:E53_Place ;
         rdfs:label "Sprengel Museum Hannover" ;
@@ -48,7 +184,7 @@ sub:assertion {
 }
 
 sub:provenance {
-    sub:assertion rdfs:comment "Title, dates and venue follow the sources. The organizer is not named in them; the project team recorded the museum that hosted the exhibition. The travelling exhibition was derived from the record of the exhibition catalogue, which lists both venues."@en ;
+    sub:assertion rdfs:comment "Title, dates and venue follow the sources. The organizer is not named in them; the project team recorded the museum that hosted the exhibition. The list of artworks was taken from the exhibition catalogue, which covers both venues (Hannover and Dresden); it was not checked separately for Hannover."@en ;
         prov:wasAttributedTo orcid:0000-0002-8579-9717 ;
         prov:wasDerivedFrom <http://www.wikidata.org/entity/Q141747732>,
             <https://d-nb.info/957409494> .
@@ -57,13 +193,13 @@ sub:provenance {
 sub:pubinfo {
     sub:sig npx:hasAlgorithm "RSA" ;
         npx:hasPublicKey "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwp+mNG7xEAd9XP0cFpsXYrioSa+im60qlKCseBjDHlITmFGrPNwRUVafVMuQh3GMzPTt9McpzRf7lWD/VkDkFAtGR+Fi3ebWtP2bWhELls3m0OXVfHYfGQxbZFYQ7MPxKHhTMznpZklfYezBr7gjDl7+rGmkO4E60uJ4lHKx0LNSWZYynKDnMwQ1FYugE5aJ+6862DQPKSu2udb5fj3N63v2j5iM96Oo/hkh0gYbN7uegpVwTC3mzS1DYGG7EYjPmT1IbimWgcKeBobvw50Bl3xfDKhx4Nz+rjkkhtVhfADzWPRlKJDDHAxJ2B3RS25qX1HUR1uj37iWZnhrjkneeQIDAQAB" ;
-        npx:hasSignature "DZWVK/c0lS6yhlGRTUNnxSebQWEsaTPtMgEZMqkv2/z7R/1+J04r4yrh7TmZZ2ROQbG2Bbak7ftQGSN7UPlZ2Xjq+eeHXoB1pOgzirrxHQl7k8Y5KbDN0m8Y6VMFOr4gkecNngX+xf2s16x6i5ZfgINEqG69wlKMjFXef73TZJ8aKsEa6x3oooPiSvSDtRXiXsJxiwhvUXaSndVw8LWb7CYnFbYdz6PiKKkCWR57iqxDs40Il1NLdp2QItSHzxbYKShr8VcblRsPAw5aat5pmYqbEmUBzyKE0yRKecFwC1F8mfRMgGLPNzHrEiCvPbcUcw3I9s6lOAy2iVmLgGAB0g==" ;
+        npx:hasSignature "uTPKL18t5y/bPTxb/UuwpIrLHcWtCIkY4met4VHLtHpNRBjs3e8qtNOOtvwRyeWAVJ+2t0mB4IS1pl63XD12MZTtGhR53xaxoY4nI2pnRSAW1aDr8+Jusy/8uiQO3q91rvC6WV1jzIxR/dcZOY3I+NF1Bgs0NSzRnav3XifWh6SaxyJ4GUlz9Y4zTcn9UJsrs3iGa5W7vvrH0pBzMRAVs9fkHfth+tg5OWfhQ34DBsKiASuDCruJQWxeq/cBtRRXoTvZAnu93jQLDUWkmIPxwF0iU1muP8y9Ld0t64Hev0iZcaYcD7+46XNDCabOKxudRIaZVLO56nJEq3sibhlR/Q==" ;
         npx:hasSignatureTarget this1: ;
         npx:signedBy orcid:0000-0002-8579-9717 .
 
     this1: a npx:ExampleNanopub ;
         rdfs:label "Exhibition: BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999" ;
-        dcterms:created "2026-12-31T11:04:21+00:00"^^xsd:dateTime ;
+        dcterms:created "2026-12-31T18:12:18+00:00"^^xsd:dateTime ;
         dcterms:creator orcid:0000-0002-8579-9717 ;
         dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> .
 

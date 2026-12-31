@@ -721,7 +721,7 @@ The rows in `scan-location.csv` currently only link every artwork to `CAT001`. P
 
 ## Linked Art export {#linked-art-export}
 
-`portability/build_linked_art.py` writes the CSV data as [Linked Art](https://linked.art/) JSON-LD, one file per record, into `data-models/linked-art/`:
+`portability/build_linked_art.py` writes the CSV data as [Linked Art](https://linked.art/) JSON-LD, one file per record, into `data-models/linked-art/`. For step-by-step instructions see the [guide](../Documentation/linked-art-nanopub.qmd).
 
 | Folder | Records | Linked Art class |
 |---|---|---|
@@ -744,6 +744,29 @@ Points to know:
 - **Details of a showing.** Catalogue number, page, title as exhibited and note are recorded on an embedded activity (`used_for`) that is part of the exhibition.
 - **Appears in exhibition catalogue.** The schemas allow only embedded text here, not a link, so the export writes a bibliography statement.
 - **Not exported.** Publisher, publication date, subtitle, ISBN, DNB number and web page of an exhibition catalogue have no Linked Art mapping in this model. Scan page, scan region, extraction method and review status describe the work process, not the artwork.
+
+## Nanopublication {#nanopublication}
+
+A [nanopublication](https://nanopub.net/) is a small, citable statement in RDF that carries its own provenance. `portability/build_nanopub.py` writes one for each exhibition listed in the script, at present only `EXH001`. It uses the same data and the same CIDOC CRM terms as the [Linked Art export](#linked-art-export). For step-by-step instructions see the [guide](../Documentation/linked-art-nanopub.qmd#create-the-nanopublication).
+
+| Part | Content for `EXH001` |
+|---|---|
+| Assertion | title, dates, venue, organizer, travelling exhibition, links to Wikidata |
+| Provenance | who makes the statement, the sources, and which parts are not named in them |
+| Publication info | creator (ORCID), date, licence (CC0) and, once signed, the signature |
+
+The objects shown are not part of the assertion, because nanopublications are meant to be small.
+
+| Command | Result |
+|---|---|
+| `python data-models/portability/build_nanopub.py` | `data-models/nanopub/EXH001.trig`, an unsigned draft with a temporary address |
+| the same with `--setup` | creates the signing key, needed once per person |
+| the same with `--publish-test` | signs the draft, sends it to the test server and keeps the signed copy in `data-models/nanopub/test/` |
+
+- **Signing key.** It is stored in `.nanopub` in the home folder. The private key `id_rsa` must not be shared or added to the repository.
+- **Address.** Signing gives the nanopublication an address that contains a checksum of its content. Every change to the data therefore gives a new address.
+- **Test copies** are marked as `npx:ExampleNanopub`. Their address works on the [test server](https://test.registry.knowledgepixels.com/np/) only.
+- **Final publication.** The script has no option for it. A published nanopublication can be retracted or superseded, but not changed, so the exhibition records have to be final and the Linked Art records online first.
 
 ## Related standards and references {#references}
 

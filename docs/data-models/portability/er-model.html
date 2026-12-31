@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -76,14 +76,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../../">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -119,19 +120,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Linked Open Exhibition</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -181,6 +181,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="../../data-models/portability/er-model.html">
  <span class="dropdown-text">Portability: ER Model, DTD, SQL</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../Documentation/linked-art-nanopub.html">
+ <span class="dropdown-text">Guide: Linked Art and Nanopublications</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -218,6 +222,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -226,7 +231,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -238,7 +243,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="toc-actions"><ul><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/edit/main/data-models/portability/er-model.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -305,46 +310,91 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Generated by <code>data-models/portability/build.py</code> from <code>wikibase-model.json</code> and the CSV templates. Do not edit by hand.</p>
 <section id="conceptual-model" class="level2">
 <h2 class="anchored" data-anchor-id="conceptual-model">Conceptual model</h2>
-<p>The classes of the Wikibase model and how the CSV files connect them. <code>EXHIBITION_ITEM</code> and <code>SCAN_LOCATION</code> are CSV files that become statements with qualifiers in Wikibase (<code>Exhibited at</code> and <code>Appears in catalogue</code>). The inverse link <code>Exhibition catalogue</code> is created from <code>catalogue_of</code> and is not drawn.</p>
+<p>The classes of the Wikibase model and how the CSV files connect them. <code>PRODUCTION</code> sits between the makers and what they made: an artwork or work points to its production, and the production points to its creators. Artworks, works (human-made items that are not artworks) and natural objects can all be shown in an exhibition. <code>EXHIBITION_ITEM</code> and <code>SCAN_LOCATION</code> are CSV files that become statements with qualifiers in Wikibase (<code>Exhibited at</code> and <code>Appears in exhibition catalogue</code>). The inverse link <code>Exhibition catalogue</code> is created from <code>catalogue_of</code> and is not drawn.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">erDiagram
     EXHIBITION }o--o| PLACE : "location"
-    CATALOGUE }o--o{ PERSON : "author"
-    CATALOGUE }o--o| ORGANIZATION : "publisher"
-    CATALOGUE }o--o| EXHIBITION : "catalogue_of"
-    ARTWORK }o--o| OBJECT_TYPE : "instance_of"
-    ARTWORK }o--o| PERSON : "creator"
+    EXHIBITION }o--o{ PERSON : "organizer"
+    EXHIBITION }o--o{ ORGANIZATION : "organizer"
+    EXHIBITION }o--o| EXHIBITION : "part_of_exhibition"
+    EXHIBITION_CATALOGUE }o--o{ PERSON : "author"
+    EXHIBITION_CATALOGUE }o--o| ORGANIZATION : "publisher"
+    EXHIBITION_CATALOGUE }o--o{ EXHIBITION : "catalogue_of"
+    PRODUCTION }o--o{ PERSON : "creator"
+    PRODUCTION }o--o{ ORGANIZATION : "creator"
+    PRODUCTION }o--o| PLACE : "location"
+    ARTWORK }o--o| PRODUCTION : "produced_by"
     ARTWORK }o--o{ MATERIAL : "made_from_material"
+    ARTWORK }o--o| OBJECT_TYPE : "instance_of"
     ARTWORK }o--o| PLACE : "location"
+    WORK }o--o| PRODUCTION : "produced_by"
+    WORK }o--o{ MATERIAL : "made_from_material"
+    WORK }o--o| OBJECT_TYPE : "instance_of"
+    WORK }o--o| PLACE : "location"
+    NATURAL_OBJECT }o--o| OBJECT_TYPE : "instance_of"
+    NATURAL_OBJECT }o--o| PLACE : "location"
     ARTWORK ||--o{ EXHIBITION_ITEM : "exhibited_at"
+    WORK ||--o{ EXHIBITION_ITEM : "exhibited_at"
+    NATURAL_OBJECT ||--o{ EXHIBITION_ITEM : "exhibited_at"
     EXHIBITION ||--o{ EXHIBITION_ITEM : "exhibited_at"
     ARTWORK ||--o{ SCAN_LOCATION : "appears_in_catalogue"
-    CATALOGUE ||--o{ SCAN_LOCATION : "appears_in_catalogue"
+    EXHIBITION_CATALOGUE ||--o{ SCAN_LOCATION : "appears_in_catalogue"
 
     ARTWORK {
         string id PK "local ID"
         string title "monolingualtext"
-        string inception "time"
         decimal height "quantity"
         decimal width "quantity"
         decimal depth "quantity"
         string inventory_number
         string image_url "url"
+        string wikidata_qid "external-id"
         string iconclass "external-id"
-        string date_text
         string object_type_text
         string materials_text
+    }
+    WORK {
+        string id PK "local ID"
+        string title "monolingualtext"
+        decimal height "quantity"
+        decimal width "quantity"
+        decimal depth "quantity"
+        string inventory_number
+        string image_url "url"
         string wikidata_qid "external-id"
+        string doi "external-id"
+    }
+    NATURAL_OBJECT {
+        string id PK "local ID"
+        string label "en and de"
+        decimal height "quantity"
+        decimal width "quantity"
+        decimal depth "quantity"
+        string inventory_number
+        string image_url "url"
+        string wikidata_qid "external-id"
+    }
+    PRODUCTION {
+        string id PK "local ID"
+        string label "en and de"
+        string inception "time"
+        string start_date "time"
+        string end_date "time"
+        string date_text
     }
     PERSON {
         string id PK "local ID"
         string label "en and de"
         string wikidata_qid "external-id"
         string gnd_id "external-id"
+        string ulan_id "external-id"
+        string orcid_id "external-id"
+        string doi "external-id"
     }
     EXHIBITION {
         string id PK "local ID"
@@ -353,13 +403,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         string end_date "time"
         string wikidata_qid "external-id"
     }
-    CATALOGUE {
+    EXHIBITION_CATALOGUE {
         string id PK "local ID"
         string title "monolingualtext"
         string subtitle
         string publication_date "time"
         string isbn13 "external-id"
         string dnb_edition_id "external-id"
+        string doi "external-id"
         string described_at_url "url"
         string image_url "url"
         string wikidata_qid "external-id"
@@ -368,6 +419,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         string id PK "local ID"
         string label "en and de"
         string wikidata_qid "external-id"
+        string ulan_id "external-id"
+        string ror_id "external-id"
+        string doi "external-id"
     }
     MATERIAL {
         string id PK "local ID"
@@ -387,7 +441,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         string wikidata_qid "external-id"
     }
     EXHIBITION_ITEM {
-        string artwork_id FK
+        string item_id FK
         string exhibition_id FK
         string catalogue_number "qualifier"
         string catalogue_page "qualifier"
@@ -418,6 +472,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">erDiagram
     entity_class ||--o{ property_class : "class_key"
     property ||--o{ property_class : "property_key"
@@ -446,6 +501,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         TEXT cidoc
         TEXT linked_art
         TEXT lido
+        TEXT aat
     }
     property {
         TEXT property_key PK
@@ -462,6 +518,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     property_class {
         TEXT property_key PK, FK
         TEXT class_key PK, FK
+        TEXT wikidata
+        TEXT cidoc
+        TEXT linked_art
+        TEXT lido
     }
     property_range {
         TEXT property_key PK, FK
@@ -512,6 +572,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">flowchart LR
     CSV[/"CSV templates&lt;br/&gt;data-models/import"/]
     MODEL[/"wikibase-model.json"/]
@@ -546,22 +607,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="example-queries" class="level2">
 <h2 class="anchored" data-anchor-id="example-queries">Example queries</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- artworks with their creator, date, materials and catalogue</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- artworks with their creator, date, materials and exhibition catalogue</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> v_artwork <span class="kw">LIMIT</span> <span class="dv">10</span>;</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">-- every statement about one artwork</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> property_label, <span class="fu">value</span>, lang, unit <span class="kw">FROM</span> v_statement <span class="kw">WHERE</span> entity_id <span class="op">=</span> <span class="st">'ART001'</span>;</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">-- everything shown in one exhibition: artworks, works and natural objects</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> item_id, item_class, item <span class="kw">FROM</span> v_item_in_exhibition <span class="kw">WHERE</span> exhibition_id <span class="op">=</span> <span class="st">'EXH001'</span>;</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">-- artworks that are not linked to a catalogue</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> entity_id, entity_label <span class="kw">FROM</span> v_entity e</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a> <span class="kw">WHERE</span> class_key <span class="op">=</span> <span class="st">'artwork'</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>   <span class="kw">AND</span> <span class="kw">NOT</span> <span class="kw">EXISTS</span> (<span class="kw">SELECT</span> <span class="dv">1</span> <span class="kw">FROM</span> statement s <span class="kw">WHERE</span> s.entity_id <span class="op">=</span> e.entity_id</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>                    <span class="kw">AND</span> s.property_key <span class="op">=</span> <span class="st">'appears_in_catalogue'</span>);</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">-- how much of each property is filled in</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> p.label_en, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> statements</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FROM</span> statement s <span class="kw">JOIN</span> property p <span class="kw">USING</span> (property_key)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a> <span class="kw">GROUP</span> <span class="kw">BY</span> p.label_en <span class="kw">ORDER</span> <span class="kw">BY</span> statements <span class="kw">DESC</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">-- every statement about one artwork</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> property_label, <span class="fu">value</span>, lang, unit <span class="kw">FROM</span> v_statement <span class="kw">WHERE</span> entity_id <span class="op">=</span> <span class="st">'ART001'</span>;</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">-- artworks that are not linked to an exhibition catalogue</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> entity_id, entity_label <span class="kw">FROM</span> v_entity e</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a> <span class="kw">WHERE</span> class_key <span class="op">=</span> <span class="st">'artwork'</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>   <span class="kw">AND</span> <span class="kw">NOT</span> <span class="kw">EXISTS</span> (<span class="kw">SELECT</span> <span class="dv">1</span> <span class="kw">FROM</span> statement s <span class="kw">WHERE</span> s.entity_id <span class="op">=</span> e.entity_id</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>                    <span class="kw">AND</span> s.property_key <span class="op">=</span> <span class="st">'appears_in_catalogue'</span>);</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">-- how much of each property is filled in</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> p.label_en, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> statements</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FROM</span> statement s <span class="kw">JOIN</span> property p <span class="kw">USING</span> (property_key)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a> <span class="kw">GROUP</span> <span class="kw">BY</span> p.label_en <span class="kw">ORDER</span> <span class="kw">BY</span> statements <span class="kw">DESC</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>
@@ -1281,7 +1345,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1290,8 +1355,69 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1305,6 +1431,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1467,44 +1594,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1603,6 +1740,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
@@ -1613,7 +1753,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/edit/main/data-models/portability/er-model.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/479fc85">479fc85</a></p>
+<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/dd8dbdd">dd8dbdd</a></p>
 </div>
   </div>
 </footer>

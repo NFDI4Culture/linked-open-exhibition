@@ -33,6 +33,7 @@ project:
   pre-render: _pre_render.py
   resources:
     - "data-models/linked-art/**/*.json"
+    - "data-models/nanopub/*.trig"
 
 website:
   title: "Linked Open Exhibition"
@@ -59,6 +60,8 @@ website:
             text: Wikibase Data Model
           - href: data-models/portability/er-model.qmd
             text: "Portability: ER Model, DTD, SQL"
+          - href: Documentation/linked-art-nanopub.qmd
+            text: "Guide: Linked Art and Nanopublications"
       - href: about.qmd
         text: About
       - href: PLAN.qmd

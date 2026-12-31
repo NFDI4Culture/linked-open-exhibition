@@ -1,0 +1,106 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/object/ART040.json",
+  "type": "HumanMadeObject",
+  "_label": "Installation photograph of Plant",
+  "identified_by": [
+    {
+      "type": "Name",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type",
+          "_label": "Primary Name"
+        }
+      ],
+      "content": "Installation photograph of Plant"
+    },
+    {
+      "type": "Identifier",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435704",
+          "type": "Type",
+          "_label": "System-Assigned Number"
+        }
+      ],
+      "content": "ART040"
+    }
+  ],
+  "classified_as": [
+    {
+      "id": "http://vocab.getty.edu/aat/300133025",
+      "type": "Type",
+      "_label": "Artwork"
+    }
+  ],
+  "referred_to_by": [
+    {
+      "type": "LinguisticObject",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300026497",
+          "type": "Type",
+          "_label": "Bibliography Statement",
+          "classified_as": [
+            {
+              "id": "http://vocab.getty.edu/aat/300418049",
+              "type": "Type",
+              "_label": "Brief Text"
+            }
+          ]
+        }
+      ],
+      "content": "BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999",
+      "identified_by": [
+        {
+          "type": "Name",
+          "classified_as": [
+            {
+              "id": "http://vocab.getty.edu/aat/300404669",
+              "type": "Type",
+              "_label": "Display Name"
+            }
+          ],
+          "content": "Appears in exhibition catalogue"
+        }
+      ]
+    }
+  ],
+  "produced_by": {
+    "type": "Production",
+    "_label": "Production of Installation photograph of Plant",
+    "identified_by": [
+      {
+        "type": "Identifier",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300435704",
+            "type": "Type",
+            "_label": "System-Assigned Number"
+          }
+        ],
+        "content": "PRD040"
+      }
+    ],
+    "carried_out_by": [
+      {
+        "id": "https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/person/PER001.json",
+        "type": "Person",
+        "_label": "John Baldessari"
+      }
+    ]
+  },
+  "member_of": [
+    {
+      "id": "https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/set/EXH001-objects.json",
+      "type": "Set",
+      "_label": "Objects in BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"
+    },
+    {
+      "id": "https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/set/EXH002-objects.json",
+      "type": "Set",
+      "_label": "Objects in BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"
+    }
+  ]
+}

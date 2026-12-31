@@ -1,0 +1,40 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/person/PER003.json",
+  "type": "Person",
+  "_label": "Meg Cranston",
+  "identified_by": [
+    {
+      "type": "Name",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type",
+          "_label": "Primary Name"
+        }
+      ],
+      "content": "Meg Cranston"
+    },
+    {
+      "type": "Identifier",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435704",
+          "type": "Type",
+          "_label": "System-Assigned Number"
+        }
+      ],
+      "content": "PER003"
+    }
+  ],
+  "equivalent": [
+    {
+      "id": "http://www.wikidata.org/entity/Q6807973",
+      "type": "Person"
+    },
+    {
+      "id": "https://d-nb.info/gnd/119555522",
+      "type": "Person"
+    }
+  ]
+}

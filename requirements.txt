@@ -8,6 +8,11 @@ mwclient
 python-dotenv
 SPARQLWrapper
 rdflib
+nanopub; python_version >= "3.12"
+# needed by quarto render
+jupyter
+pyyaml
+matplotlib
 # OCR pipeline for catalogue scans
 pytesseract
 Pillow

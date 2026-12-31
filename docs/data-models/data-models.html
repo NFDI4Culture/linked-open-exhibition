@@ -2,14 +2,14 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Simon Worthington">
 <meta name="author" content="Chloë Farr">
 <meta name="keywords" content="Data Science, GLAM, Open Science">
-<meta name="description" content="Entity-relationship model for artworks, exhibitions, artists and catalogues, mapped to Wikidata, CIDOC CRM, Linked Art and LIDO, and loaded into Wikibase">
+<meta name="description" content="Entity-relationship model for artworks, exhibitions, artists and exhibition catalogues, mapped to Wikidata, CIDOC CRM, Linked Art and LIDO, and loaded into Wikibase">
 
 <title>Data Models – Linked Open Exhibition</title>
 <style>
@@ -30,6 +30,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -42,14 +77,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -85,19 +121,18 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Linked Open Exhibition</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -147,6 +182,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="../data-models/portability/er-model.html">
  <span class="dropdown-text">Portability: ER Model, DTD, SQL</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../Documentation/linked-art-nanopub.html">
+ <span class="dropdown-text">Guide: Linked Art and Nanopublications</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -184,6 +223,7 @@ ul.task-list li input[type="checkbox"] {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -192,7 +232,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -208,44 +248,67 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#terms-materials-object-types-places-organizations" id="toc-terms-materials-object-types-places-organizations" class="nav-link" data-scroll-target="#terms-materials-object-types-places-organizations">Terms: materials, object types, places, organizations</a></li>
   <li><a href="#csv-source-fields" id="toc-csv-source-fields" class="nav-link" data-scroll-target="#csv-source-fields">CSV source fields</a></li>
   </ul></li>
+  <li><a href="#production" id="toc-production" class="nav-link" data-scroll-target="#production">Production</a>
+  <ul class="collapse">
+  <li><a href="#class" id="toc-class" class="nav-link" data-scroll-target="#class">Class</a></li>
+  <li><a href="#properties-1" id="toc-properties-1" class="nav-link" data-scroll-target="#properties-1">Properties</a></li>
+  <li><a href="#csv-source-fields-1" id="toc-csv-source-fields-1" class="nav-link" data-scroll-target="#csv-source-fields-1">CSV source fields</a></li>
+  <li><a href="#change-from-version-0.1" id="toc-change-from-version-0.1" class="nav-link" data-scroll-target="#change-from-version-0.1">Change from version 0.1</a></li>
+  </ul></li>
+  <li><a href="#work" id="toc-work" class="nav-link" data-scroll-target="#work">Work</a>
+  <ul class="collapse">
+  <li><a href="#class-1" id="toc-class-1" class="nav-link" data-scroll-target="#class-1">Class</a></li>
+  <li><a href="#properties-2" id="toc-properties-2" class="nav-link" data-scroll-target="#properties-2">Properties</a></li>
+  <li><a href="#csv-source-fields-2" id="toc-csv-source-fields-2" class="nav-link" data-scroll-target="#csv-source-fields-2">CSV source fields</a></li>
+  </ul></li>
+  <li><a href="#natural-object" id="toc-natural-object" class="nav-link" data-scroll-target="#natural-object">Natural object</a>
+  <ul class="collapse">
+  <li><a href="#class-2" id="toc-class-2" class="nav-link" data-scroll-target="#class-2">Class</a></li>
+  <li><a href="#properties-3" id="toc-properties-3" class="nav-link" data-scroll-target="#properties-3">Properties</a></li>
+  <li><a href="#csv-source-fields-3" id="toc-csv-source-fields-3" class="nav-link" data-scroll-target="#csv-source-fields-3">CSV source fields</a></li>
+  </ul></li>
   <li><a href="#item-in-exhibition" id="toc-item-in-exhibition" class="nav-link" data-scroll-target="#item-in-exhibition">Item in Exhibition</a>
   <ul class="collapse">
   <li><a href="#why-qualifiers-instead-of-a-separate-item" id="toc-why-qualifiers-instead-of-a-separate-item" class="nav-link" data-scroll-target="#why-qualifiers-instead-of-a-separate-item">Why qualifiers instead of a separate item?</a></li>
-  <li><a href="#properties-1" id="toc-properties-1" class="nav-link" data-scroll-target="#properties-1">Properties</a></li>
+  <li><a href="#properties-4" id="toc-properties-4" class="nav-link" data-scroll-target="#properties-4">Properties</a></li>
   <li><a href="#example" id="toc-example" class="nav-link" data-scroll-target="#example">Example</a></li>
   <li><a href="#csv-template" id="toc-csv-template" class="nav-link" data-scroll-target="#csv-template">CSV template</a></li>
   <li><a href="#corrections-to-the-earlier-draft" id="toc-corrections-to-the-earlier-draft" class="nav-link" data-scroll-target="#corrections-to-the-earlier-draft">Corrections to the earlier draft</a></li>
   </ul></li>
   <li><a href="#exhibition" id="toc-exhibition" class="nav-link" data-scroll-target="#exhibition">Exhibition</a>
   <ul class="collapse">
-  <li><a href="#class" id="toc-class" class="nav-link" data-scroll-target="#class">Class</a></li>
-  <li><a href="#properties-2" id="toc-properties-2" class="nav-link" data-scroll-target="#properties-2">Properties</a></li>
+  <li><a href="#class-3" id="toc-class-3" class="nav-link" data-scroll-target="#class-3">Class</a></li>
+  <li><a href="#properties-5" id="toc-properties-5" class="nav-link" data-scroll-target="#properties-5">Properties</a></li>
+  <li><a href="#exhibition-location" id="toc-exhibition-location" class="nav-link" data-scroll-target="#exhibition-location">Physical location</a></li>
   <li><a href="#example-1" id="toc-example-1" class="nav-link" data-scroll-target="#example-1">Example</a></li>
-  <li><a href="#csv-source-fields-1" id="toc-csv-source-fields-1" class="nav-link" data-scroll-target="#csv-source-fields-1">CSV source fields</a></li>
+  <li><a href="#csv-source-fields-4" id="toc-csv-source-fields-4" class="nav-link" data-scroll-target="#csv-source-fields-4">CSV source fields</a></li>
   <li><a href="#not-yet-modelled" id="toc-not-yet-modelled" class="nav-link" data-scroll-target="#not-yet-modelled">Not yet modelled</a></li>
   </ul></li>
   <li><a href="#artist" id="toc-artist" class="nav-link" data-scroll-target="#artist">Artist</a>
   <ul class="collapse">
-  <li><a href="#class-1" id="toc-class-1" class="nav-link" data-scroll-target="#class-1">Class</a></li>
-  <li><a href="#properties-3" id="toc-properties-3" class="nav-link" data-scroll-target="#properties-3">Properties</a></li>
+  <li><a href="#class-4" id="toc-class-4" class="nav-link" data-scroll-target="#class-4">Class</a></li>
+  <li><a href="#properties-6" id="toc-properties-6" class="nav-link" data-scroll-target="#properties-6">Properties</a></li>
   <li><a href="#example-2" id="toc-example-2" class="nav-link" data-scroll-target="#example-2">Example</a></li>
-  <li><a href="#csv-source-fields-2" id="toc-csv-source-fields-2" class="nav-link" data-scroll-target="#csv-source-fields-2">CSV source fields</a></li>
+  <li><a href="#csv-source-fields-5" id="toc-csv-source-fields-5" class="nav-link" data-scroll-target="#csv-source-fields-5">CSV source fields</a></li>
+  <li><a href="#identifiers" id="toc-identifiers" class="nav-link" data-scroll-target="#identifiers">Identifiers for persons and organizations</a></li>
   <li><a href="#not-yet-modelled-1" id="toc-not-yet-modelled-1" class="nav-link" data-scroll-target="#not-yet-modelled-1">Not yet modelled</a></li>
   </ul></li>
-  <li><a href="#catalogue" id="toc-catalogue" class="nav-link" data-scroll-target="#catalogue">Catalogue</a>
+  <li><a href="#exhibition-catalogue" id="toc-exhibition-catalogue" class="nav-link" data-scroll-target="#exhibition-catalogue">Exhibition catalogue</a>
   <ul class="collapse">
   <li><a href="#classes-1" id="toc-classes-1" class="nav-link" data-scroll-target="#classes-1">Classes</a></li>
-  <li><a href="#properties-4" id="toc-properties-4" class="nav-link" data-scroll-target="#properties-4">Properties</a></li>
-  <li><a href="#csv-source-fields-3" id="toc-csv-source-fields-3" class="nav-link" data-scroll-target="#csv-source-fields-3">CSV source fields</a></li>
-  <li><a href="#which-catalogue-an-artwork-appears-in-and-where" id="toc-which-catalogue-an-artwork-appears-in-and-where" class="nav-link" data-scroll-target="#which-catalogue-an-artwork-appears-in-and-where">Which catalogue an artwork appears in, and where</a></li>
-  <li><a href="#best-practices-for-catalogue-records" id="toc-best-practices-for-catalogue-records" class="nav-link" data-scroll-target="#best-practices-for-catalogue-records">Best practices for catalogue records</a></li>
+  <li><a href="#properties-7" id="toc-properties-7" class="nav-link" data-scroll-target="#properties-7">Properties</a></li>
+  <li><a href="#csv-source-fields-6" id="toc-csv-source-fields-6" class="nav-link" data-scroll-target="#csv-source-fields-6">CSV source fields</a></li>
+  <li><a href="#which-exhibition-catalogue-an-artwork-appears-in-and-where" id="toc-which-exhibition-catalogue-an-artwork-appears-in-and-where" class="nav-link" data-scroll-target="#which-exhibition-catalogue-an-artwork-appears-in-and-where">Which exhibition catalogue an artwork appears in, and where</a></li>
+  <li><a href="#best-practices-for-exhibition-catalogue-records" id="toc-best-practices-for-exhibition-catalogue-records" class="nav-link" data-scroll-target="#best-practices-for-exhibition-catalogue-records">Best practices for exhibition catalogue records</a></li>
   </ul></li>
+  <li><a href="#linked-art-export" id="toc-linked-art-export" class="nav-link" data-scroll-target="#linked-art-export">Linked Art export</a></li>
+  <li><a href="#nanopublication" id="toc-nanopublication" class="nav-link" data-scroll-target="#nanopublication">Nanopublication</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">Related standards and references</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/edit/main/data-models/data-models.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -255,7 +318,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Entity-relationship model for artworks, exhibitions, artists and catalogues, mapped to Wikidata, CIDOC CRM, Linked Art and LIDO, and loaded into Wikibase
+    Entity-relationship model for artworks, exhibitions, artists and exhibition catalogues, mapped to Wikidata, CIDOC CRM, Linked Art and LIDO, and loaded into Wikibase
   </div>
 </div>
 
@@ -290,7 +353,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 5, 2026 00:00</p>
+      <p class="date">December 31, 2026 00:00</p>
     </div>
   </div>
   
@@ -332,23 +395,38 @@ ul.task-list li input[type="checkbox"] {
 <td><code>import/artwork.csv</code>, <code>import/term.csv</code></td>
 </tr>
 <tr class="even">
-<td><a href="#item-in-exhibition">Item in Exhibition</a></td>
-<td>the <code>Exhibited at</code> statement of an artwork</td>
-<td><code>import/exhibition-item.csv</code></td>
+<td><a href="#production">Production</a></td>
+<td>the making of an artwork or work: creator, date, place</td>
+<td><code>import/production.csv</code></td>
 </tr>
 <tr class="odd">
+<td><a href="#work">Work</a></td>
+<td>human-made item that is not an artwork (documentation, publication, non-art print)</td>
+<td><code>import/work.csv</code></td>
+</tr>
+<tr class="even">
+<td><a href="#natural-object">Natural object</a></td>
+<td>rock, mineral, animal, plant</td>
+<td><code>import/natural-object.csv</code></td>
+</tr>
+<tr class="odd">
+<td><a href="#item-in-exhibition">Item in Exhibition</a></td>
+<td>the <code>Exhibited at</code> statement of an artwork, work or natural object</td>
+<td><code>import/exhibition-item.csv</code></td>
+</tr>
+<tr class="even">
 <td><a href="#exhibition">Exhibition</a></td>
 <td>exhibition</td>
 <td><code>import/exhibition.csv</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#artist">Artist</a></td>
 <td>person (artist, author)</td>
 <td><code>import/person.csv</code></td>
 </tr>
-<tr class="odd">
-<td><a href="#catalogue">Catalogue</a></td>
-<td>exhibition catalogue (book), publisher</td>
+<tr class="even">
+<td><a href="#exhibition-catalogue">Exhibition catalogue</a></td>
+<td>book that documents an exhibition, publisher</td>
 <td><code>import/catalogue.csv</code>, <code>import/scan-location.csv</code></td>
 </tr>
 </tbody>
@@ -364,7 +442,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The field list is <strong>provisional</strong> (version 0.1). Properties are mapped to four schemas: Wikidata, CIDOC CRM 7.1.3, Linked Art and LIDO. Iconclass and AAT are used as controlled vocabularies for subjects and terms. The earlier Wikibase4Research column is no longer part of the model.</p>
+<p>The field list is <strong>provisional</strong> (version 0.3). Properties are mapped to four schemas: Wikidata, CIDOC CRM 7.1.3, Linked Art and LIDO. Iconclass and AAT are used as controlled vocabularies for subjects and terms, and AAT also gives the type of an exhibition. The earlier Wikibase4Research column is no longer part of the model.</p>
 </div>
 </div>
 </section>
@@ -375,28 +453,41 @@ Note
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">erDiagram
-    PERSON ||--o{ ARTWORK : "creates"
+    PERSON }o--o{ PRODUCTION : "carries out"
+    ORGANIZATION }o--o{ PRODUCTION : "carries out"
+    PLACE |o--o{ PRODUCTION : "took place at"
+    PRODUCTION |o--o{ ARTWORK : "produced"
+    PRODUCTION |o--o{ WORK : "produced"
     OBJECT_TYPE ||--o{ ARTWORK : "classifies"
+    OBJECT_TYPE ||--o{ WORK : "classifies"
+    OBJECT_TYPE ||--o{ NATURAL_OBJECT : "classifies"
     MATERIAL }o--o{ ARTWORK : "made from"
+    MATERIAL }o--o{ WORK : "made from"
     PLACE |o--o{ ARTWORK : "current location"
+    PLACE |o--o{ WORK : "current location"
+    PLACE |o--o{ NATURAL_OBJECT : "current location"
     PLACE |o--o{ EXHIBITION : "held at"
     ARTWORK ||--o{ EXHIBITED_AT : "has statement"
+    WORK ||--o{ EXHIBITED_AT : "has statement"
+    NATURAL_OBJECT ||--o{ EXHIBITED_AT : "has statement"
     EXHIBITION ||--o{ EXHIBITED_AT : "is referenced by"
     ARTWORK ||--o{ APPEARS_IN : "has statement"
-    CATALOGUE ||--o{ APPEARS_IN : "is referenced by"
-    EXHIBITION |o--o{ CATALOGUE : "documented in"
-    PERSON }o--o{ CATALOGUE : "author"
-    ORGANIZATION |o--o{ CATALOGUE : "publishes"
+    EXHIBITION_CATALOGUE ||--o{ APPEARS_IN : "is referenced by"
+    EXHIBITION |o--o{ EXHIBITION : "travelling exhibition of"
+    PERSON }o--o{ EXHIBITION : "organizes"
+    ORGANIZATION }o--o{ EXHIBITION : "organizes"
+    EXHIBITION |o--o{ EXHIBITION_CATALOGUE : "documented in"
+    PERSON }o--o{ EXHIBITION_CATALOGUE : "author"
+    ORGANIZATION |o--o{ EXHIBITION_CATALOGUE : "publishes"
 
     ARTWORK {
         string local_id PK
         string instance_of
         string object_type
         string title
-        string creator
-        date inception
-        string date_text
+        string produced_by FK
         string object_type_text
         string materials_text
         string main_subject
@@ -415,8 +506,46 @@ Note
         string commons_category
         string wikidata_qid
     }
+    PRODUCTION {
+        string production_id PK
+        string label
+        string creator_ids FK "person or organization"
+        date date_created
+        date start_date
+        date end_date
+        string date_text
+        string place_id FK
+    }
+    WORK {
+        string work_id PK
+        string object_type_id FK
+        string title
+        string production_id FK
+        string material_ids FK
+        decimal height
+        decimal width
+        decimal depth
+        string inventory_number
+        string current_location_id FK
+        url image_url
+        string doi
+        string wikidata_qid
+    }
+    NATURAL_OBJECT {
+        string natural_object_id PK
+        string label_en
+        string label_de
+        string object_type_id FK
+        decimal height
+        decimal width
+        decimal depth
+        string inventory_number
+        string current_location_id FK
+        url image_url
+        string wikidata_qid
+    }
     EXHIBITED_AT {
-        string artwork_id FK
+        string item_id FK "artwork, work or natural object"
         string exhibition_id FK
         string catalogue_number "qualifier"
         string catalogue_page "qualifier"
@@ -438,15 +567,18 @@ Note
         date start_date
         date end_date
         string venue_id FK
+        string organizer_ids FK
+        string part_of_id FK "travelling exhibition"
         string wikidata_qid
     }
-    CATALOGUE {
+    EXHIBITION_CATALOGUE {
         string catalogue_id PK
         string title
         string subtitle
         string publication_date
         string isbn13
         string dnb_edition_id
+        string doi
         url described_at_url
         url image_url
         string exhibition_id FK
@@ -457,12 +589,18 @@ Note
         string name
         string wikidata_qid
         string gnd_id
+        string ulan_id
+        string orcid_id
+        string doi
     }
     ORGANIZATION {
         string term_id PK
         string label_en
         string label_de
         string wikidata_qid
+        string ulan_id
+        string ror_id
+        string doi
     }
     MATERIAL {
         string term_id PK
@@ -490,7 +628,7 @@ Note
 </div>
 </div>
 </div>
-<p><code>EXHIBITED_AT</code> and <code>APPEARS_IN</code> are not items of their own. They are statements on the artwork whose value is the exhibition or catalogue, with the other columns as qualifiers. Multi-valued fields in the CSV files use <code>;</code> as separator.</p>
+<p><code>EXHIBITED_AT</code> and <code>APPEARS_IN</code> are not items of their own. They are statements on the object whose value is the exhibition or exhibition catalogue, with the other columns as qualifiers. <code>PRODUCTION</code> is an item of its own. Multi-valued fields in the CSV files use <code>;</code> as separator.</p>
 </section>
 <section id="shared-properties" class="level2">
 <h2 class="anchored" data-anchor-id="shared-properties">Properties for every class</h2>
@@ -523,7 +661,7 @@ Note
 <td><strong>local_id</strong></td>
 <td>local ID / lokale ID</td>
 <td>external-id</td>
-<td>artwork, person, exhibition, catalogue, organization, material, object_type, place</td>
+<td>artwork, work, natural_object, production, person, exhibition, catalogue, organization, material, object_type, place</td>
 <td></td>
 <td>P1_is_identified_by (E42_Identifier)</td>
 <td>identified_by (Identifier)</td>
@@ -533,7 +671,7 @@ Note
 <td><strong>instance_of</strong></td>
 <td>Type / Instanz von (Haupt-)</td>
 <td>wikibase-item</td>
-<td>artwork, person, exhibition, catalogue, organization, material, object_type, place</td>
+<td>artwork, work, natural_object, production, person, exhibition, catalogue, organization, material, object_type, place</td>
 <td>P31</td>
 <td>P2_has_type</td>
 <td>classified_as</td>
@@ -543,7 +681,7 @@ Note
 <td><strong>wikidata_qid</strong></td>
 <td>Wikidata item / Wikidata-QID</td>
 <td>external-id</td>
-<td>artwork, person, exhibition, catalogue, organization, material, object_type, place</td>
+<td>artwork, work, natural_object, person, exhibition, catalogue, organization, material, object_type, place</td>
 <td></td>
 <td>P1_is_identified_by (E42_Identifier) or owl:sameAs</td>
 <td>equivalent</td>
@@ -565,7 +703,7 @@ Note
 </section>
 <section id="artwork" class="level2">
 <h2 class="anchored" data-anchor-id="artwork">Artwork</h2>
-<p>An artwork is a human-made object created as a work of art. Persons, materials, object types and places are separate items that the artwork points to.</p>
+<p>An artwork is a human-made object created as a work of art. Its <a href="#production">production</a>, materials, object types and places are separate items that the artwork points to. The creator and the date are recorded on the production, not on the artwork.</p>
 <section id="classes" class="level3">
 <h3 class="anchored" data-anchor-id="classes">Classes</h3>
 <table class="caption-top table">
@@ -577,6 +715,7 @@ Note
 <th>CIDOC CRM</th>
 <th>Linked Art</th>
 <th>LIDO</th>
+<th>AAT</th>
 </tr>
 </thead>
 <tbody>
@@ -587,38 +726,34 @@ Note
 <td>E22_Human-Made_Object</td>
 <td>HumanMadeObject</td>
 <td>lido:category = Man-made object</td>
+<td></td>
 </tr>
 <tr class="even">
-<td><strong>person</strong></td>
-<td>person / Person</td>
-<td><a href="http://www.wikidata.org/entity/Q5">Q5</a></td>
-<td>E21_Person</td>
-<td>Person</td>
-<td>lido:actorType = person</td>
-</tr>
-<tr class="odd">
 <td><strong>material</strong></td>
 <td>material / Material</td>
 <td><a href="http://www.wikidata.org/entity/Q214609">Q214609</a></td>
 <td>E57_Material</td>
 <td>Material</td>
 <td>lido:termMaterialsTech</td>
+<td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>object_type</strong></td>
 <td>object type / Objekttyp</td>
 <td><a href="http://www.wikidata.org/entity/Q151885">Q151885</a></td>
 <td>E55_Type</td>
 <td>Type</td>
 <td>lido:objectWorkType</td>
+<td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>place</strong></td>
 <td>place / Ort</td>
 <td><a href="http://www.wikidata.org/entity/Q17334923">Q17334923</a></td>
 <td>E53_Place</td>
 <td>Place</td>
 <td>lido:placeID</td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -663,41 +798,21 @@ Note
 <td><strong>title</strong></td>
 <td>Title / Titel</td>
 <td>monolingualtext</td>
-<td>artwork, exhibition, catalogue</td>
+<td>artwork, work, exhibition, catalogue</td>
 <td>P1476</td>
 <td>P102_has_title (E35_Title)</td>
-<td>identified_by (Name, classified_as title)</td>
+<td>identified_by (Name, classified_as aat:300404670)</td>
 <td>lido:titleWrap/lido:titleSet/lido:appellationValue</td>
 </tr>
 <tr class="odd">
-<td><strong>creator</strong></td>
-<td>Creator / Urheber/in</td>
+<td><strong>produced_by</strong></td>
+<td>Produced by / Hergestellt durch</td>
 <td>wikibase-item</td>
-<td>artwork</td>
-<td>P170</td>
-<td>P108i_was_produced_by &gt; E12_Production &gt; P14_carried_out_by</td>
-<td>produced_by.carried_out_by</td>
-<td>lido:eventSet (Production)/lido:eventActor</td>
-</tr>
-<tr class="even">
-<td><strong>inception</strong></td>
-<td>Date of creation / Entstehungsdatum</td>
-<td>time</td>
-<td>artwork</td>
-<td>P571</td>
-<td>P108i_was_produced_by &gt; E12_Production &gt; P4_has_time-span</td>
-<td>produced_by.timespan</td>
-<td>lido:eventSet (Production)/lido:eventDate</td>
-</tr>
-<tr class="odd">
-<td><strong>date_text</strong></td>
-<td>Date of creation (as stated) / Entstehungsdatum (Angabe)</td>
-<td>string</td>
-<td>artwork</td>
+<td>artwork, work</td>
 <td></td>
-<td>P3_has_note</td>
-<td>referred_to_by</td>
-<td>lido:eventDate/lido:displayDate</td>
+<td>P108i_was_produced_by (E12_Production)</td>
+<td>produced_by</td>
+<td>lido:eventSet/lido:event (eventType Production)</td>
 </tr>
 <tr class="even">
 <td><strong>object_type_text</strong></td>
@@ -726,7 +841,7 @@ Note
 <td>artwork</td>
 <td>P921</td>
 <td>P129_is_about (E1_CRM_Entity)</td>
-<td>subject_of</td>
+<td>shows.about (VisualItem)</td>
 <td>lido:subjectWrap/lido:subjectSet/lido:subject</td>
 </tr>
 <tr class="odd">
@@ -743,7 +858,7 @@ Note
 <td><strong>made_from_material</strong></td>
 <td>Material / Material</td>
 <td>wikibase-item</td>
-<td>artwork</td>
+<td>artwork, work</td>
 <td>P186</td>
 <td>P45_consists_of (E57_Material)</td>
 <td>made_of</td>
@@ -753,7 +868,7 @@ Note
 <td><strong>height</strong></td>
 <td>Height / Höhe</td>
 <td>quantity</td>
-<td>artwork</td>
+<td>artwork, work, natural_object</td>
 <td>P2048</td>
 <td>P43_has_dimension (E54_Dimension, type height)</td>
 <td>dimension (classified_as height)</td>
@@ -763,7 +878,7 @@ Note
 <td><strong>width</strong></td>
 <td>Width / Breite</td>
 <td>quantity</td>
-<td>artwork</td>
+<td>artwork, work, natural_object</td>
 <td>P2049</td>
 <td>P43_has_dimension (E54_Dimension, type width)</td>
 <td>dimension (classified_as width)</td>
@@ -773,7 +888,7 @@ Note
 <td><strong>depth</strong></td>
 <td>Depth / Tiefe</td>
 <td>quantity</td>
-<td>artwork</td>
+<td>artwork, work, natural_object</td>
 <td>P5524</td>
 <td>P43_has_dimension (E54_Dimension, type depth)</td>
 <td>dimension (classified_as depth)</td>
@@ -783,7 +898,7 @@ Note
 <td><strong>inventory_number</strong></td>
 <td>Inventory no. / Inventarnummer</td>
 <td>string</td>
-<td>artwork</td>
+<td>artwork, work, natural_object</td>
 <td>P217</td>
 <td>P1_is_identified_by (E42_Identifier, type inventory number)</td>
 <td>identified_by (Identifier, classified_as inventory number)</td>
@@ -803,7 +918,7 @@ Note
 <td><strong>location</strong></td>
 <td>location / Standort</td>
 <td>wikibase-item</td>
-<td>artwork, exhibition</td>
+<td>artwork, work, natural_object, production, exhibition</td>
 <td>P276</td>
 <td>P55_has_current_location (E53_Place)</td>
 <td>current_location</td>
@@ -813,7 +928,7 @@ Note
 <td><strong>image_url</strong></td>
 <td>Image / Bild</td>
 <td>url</td>
-<td>artwork, catalogue</td>
+<td>artwork, work, natural_object, catalogue</td>
 <td>P6500</td>
 <td>P138i_has_representation (E36_Visual_Item)</td>
 <td>representation (VisualItem, digitally_shown_by)</td>
@@ -825,8 +940,8 @@ Note
 <td>wikibase-item</td>
 <td>artwork</td>
 <td>P179</td>
-<td>P108_has_produced (E65_Creation)</td>
-<td>part_of_series</td>
+<td>P46i_forms_part_of (E22_Human-Made_Object)</td>
+<td>member_of (Set)</td>
 <td>lido:relatedWorkSet/lido:relatedWork</td>
 </tr>
 <tr class="odd">
@@ -835,8 +950,8 @@ Note
 <td>wikibase-item</td>
 <td>artwork</td>
 <td>P180</td>
-<td>P129_is_about</td>
-<td>depicts</td>
+<td>P62_depicts (E1_CRM_Entity)</td>
+<td>shows.represents (VisualItem), or shows.represents_instance_of_type for a type of thing</td>
 <td>lido:subjectWrap/lido:subjectSet/lido:subject</td>
 </tr>
 <tr class="even">
@@ -846,17 +961,17 @@ Note
 <td>artwork</td>
 <td>P1257</td>
 <td>P62_depicts (E55_Type, Iconclass concept)</td>
-<td>shows.represents (Type)</td>
+<td>shows.represents_instance_of_type (Type)</td>
 <td>lido:subjectWrap/lido:subjectSet/lido:subject/lido:subjectConcept/lido:conceptID</td>
 </tr>
 <tr class="odd">
 <td><strong>exhibited_at</strong></td>
 <td>Exhibited at / Ausgestellt in</td>
 <td>wikibase-item</td>
-<td>artwork</td>
+<td>artwork, work, natural_object</td>
 <td>P608</td>
-<td>P9i_forms_part_of (E7_Activity)</td>
-<td>part_of / shown_at</td>
+<td>P16i_was_used_for (E7_Activity)</td>
+<td>member_of (Set that is used_specific_object of the exhibition)</td>
 <td>lido:eventSet/lido:event</td>
 </tr>
 <tr class="even">
@@ -865,7 +980,7 @@ Note
 <td>wikibase-item</td>
 <td>artwork</td>
 <td>P127</td>
-<td>P50_has_current_keeper</td>
+<td>P52_has_current_owner (E39_Actor)</td>
 <td>current_owner</td>
 <td>lido:repositorySet/lido:repositoryName</td>
 </tr>
@@ -875,13 +990,13 @@ Note
 <td>url</td>
 <td>artwork</td>
 <td>P373</td>
-<td>P138i_has_representation</td>
-<td>related</td>
+<td>P129i_is_subject_of (E73_Information_Object)</td>
+<td>subject_of.digitally_carried_by (DigitalObject, classified_as aat:300264578)</td>
 <td>lido:resourceWrap/lido:resourceSet</td>
 </tr>
 <tr class="even">
 <td><strong>appears_in_catalogue</strong></td>
-<td>Appears in catalogue / Kommt im Katalog vor</td>
+<td>Appears in exhibition catalogue / Kommt im Ausstellungskatalog vor</td>
 <td>wikibase-item</td>
 <td>artwork</td>
 <td>P1343</td>
@@ -895,11 +1010,6 @@ Note
 <section id="controlled-vocabularies" class="level3">
 <h3 class="anchored" data-anchor-id="controlled-vocabularies">Controlled vocabularies</h3>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Vocabulary</th>
@@ -924,6 +1034,11 @@ Note
 <td>External identifier</td>
 </tr>
 <tr class="even">
+<td>ULAN, ORCID, ROR, DOI</td>
+<td>Persons and organizations, see <a href="#identifiers">Identifiers</a></td>
+<td>External identifier</td>
+</tr>
+<tr class="odd">
 <td>Wikidata</td>
 <td>Cross-reference for all entity types (<code>wikidata_qid</code>)</td>
 <td>External identifier</td>
@@ -939,11 +1054,6 @@ Note
 <h3 class="anchored" data-anchor-id="terms-materials-object-types-places-organizations">Terms: materials, object types, places, organizations</h3>
 <p>Materials, object types, places and organizations are items of their own. They are listed in <a href="import/term.csv">import/term.csv</a>, one row per term.</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>CSV column</th>
@@ -973,6 +1083,11 @@ Note
 <td>optional, for materials and object types</td>
 </tr>
 <tr class="odd">
+<td><code>ulan_id</code>, <code>ror_id</code>, <code>doi</code></td>
+<td>ULAN ID, ROR ID, DOI</td>
+<td>optional, for organizations only, see <a href="#identifiers">Identifiers</a></td>
+</tr>
+<tr class="even">
 <td><code>wikidata_qid</code></td>
 <td>Wikidata item (<code>wikidata_qid</code>)</td>
 <td>optional</td>
@@ -982,7 +1097,7 @@ Note
 </section>
 <section id="csv-source-fields" class="level3">
 <h3 class="anchored" data-anchor-id="csv-source-fields">CSV source fields</h3>
-<p>The artworks are loaded from <a href="import/artwork.csv">import/artwork.csv</a>, one row per artwork. Persons and terms are referenced by ID from <a href="import/person.csv">import/person.csv</a> and <a href="import/term.csv">import/term.csv</a>.</p>
+<p>The artworks are loaded from <a href="import/artwork.csv">import/artwork.csv</a>, one row per artwork. Productions and terms are referenced by ID from <a href="import/production.csv">import/production.csv</a> and <a href="import/term.csv">import/term.csv</a>.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -1018,76 +1133,64 @@ Note
 <td>ID from <code>term.csv</code> with <code>term_type</code> <code>object_type</code>; the loader adds it as a second <code>Type</code> statement next to the class <code>artwork</code>, and does not use the separate <code>object_type</code> property</td>
 </tr>
 <tr class="even">
-<td><code>creator_id</code></td>
-<td>Creator (<code>creator</code>)</td>
+<td><code>production_id</code></td>
+<td>Produced by (<code>produced_by</code>)</td>
 <td>Yes</td>
-<td>ID from <code>person.csv</code></td>
+<td>ID from <code>production.csv</code></td>
 </tr>
 <tr class="odd">
-<td><code>date_created</code></td>
-<td>Date of creation (<code>inception</code>)</td>
-<td>Yes</td>
-<td><code>YYYY</code>, <code>YYYY-MM</code> or <code>YYYY-MM-DD</code>; a range such as <code>1997-98</code> is loaded with its start year and a warning</td>
-</tr>
-<tr class="even">
 <td><code>material_ids</code></td>
 <td>Material (<code>made_from_material</code>)</td>
 <td>Yes</td>
 <td><code>;</code>-separated IDs from <code>term.csv</code> with <code>term_type</code> <code>material</code>, one statement each</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>height_cm</code></td>
 <td>Height (<code>height</code>)</td>
 <td>Yes</td>
 <td>centimetres</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>width_cm</code></td>
 <td>Width (<code>width</code>)</td>
 <td>Yes</td>
 <td>centimetres</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>depth_cm</code></td>
 <td>Depth (<code>depth</code>)</td>
 <td>No</td>
 <td>centimetres</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>inventory_number</code></td>
 <td>Inventory no. (<code>inventory_number</code>)</td>
 <td>No</td>
 <td>museum or collection ID</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>current_location_id</code></td>
 <td>location (<code>location</code>)</td>
 <td>No</td>
 <td>ID from <code>term.csv</code> with <code>term_type</code> <code>place</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>image_url</code></td>
 <td>Image (<code>image_url</code>)</td>
 <td>No</td>
 <td>image URL</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>iconclass_notations</code></td>
 <td>Iconclass (<code>iconclass</code>)</td>
 <td>No</td>
 <td><code>;</code>-separated notations</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>wikidata_qid</code></td>
 <td>Wikidata item (<code>wikidata_qid</code>)</td>
 <td>No</td>
 <td></td>
-</tr>
-<tr class="odd">
-<td><code>date_text</code></td>
-<td>Date of creation (as stated) (<code>date_text</code>)</td>
-<td>No</td>
-<td>date exactly as printed in the source</td>
 </tr>
 <tr class="even">
 <td><code>object_type_text</code></td>
@@ -1104,15 +1207,39 @@ Note
 </tbody>
 </table>
 <p>The <code>*_text</code> fields keep the source wording, so a reviewer can compare it with the normalised statements.</p>
-<p>Fields in the model without a column in <code>artwork.csv</code> (<code>main_subject</code>, <code>depicts</code>, <code>part_of_series</code>, <code>catalog_code</code>, <code>current_owner</code>, <code>commons_category</code>) are defined in the Wikibase but not loaded yet. The link to an exhibition comes from <code>exhibition-item.csv</code> and the link to a catalogue from <code>scan-location.csv</code>.</p>
+<p>Fields in the model without a column in <code>artwork.csv</code> (<code>main_subject</code>, <code>depicts</code>, <code>part_of_series</code>, <code>catalog_code</code>, <code>current_owner</code>, <code>commons_category</code>) are defined in the Wikibase but not loaded yet. The link to an exhibition comes from <code>exhibition-item.csv</code> and the link to an exhibition catalogue from <code>scan-location.csv</code>.</p>
 </section>
 </section>
-<section id="item-in-exhibition" class="level2">
-<h2 class="anchored" data-anchor-id="item-in-exhibition">Item in Exhibition</h2>
-<p>An artwork is linked to an exhibition with an <strong><code>Exhibited at</code></strong> statement on the artwork. The details that only the exhibition catalogue knows (catalogue number, catalogue page, the title as printed, a note) are added to that statement as qualifiers. There is no separate exhibition item. The model is the association between the <a href="#artwork">Artwork</a> and <a href="#exhibition">Exhibition</a> models.</p>
-<section id="why-qualifiers-instead-of-a-separate-item" class="level3">
-<h3 class="anchored" data-anchor-id="why-qualifiers-instead-of-a-separate-item">Why qualifiers instead of a separate item?</h3>
-<p>The catalogue details belong to one artwork in one exhibition. Qualifiers on the <code>Exhibited at</code> statement keep them next to the statement, work for artworks that appear in several exhibitions (one statement per exhibition), and follow the usual Wikidata pattern for exhibition history (P608).</p>
+<section id="production" class="level2">
+<h2 class="anchored" data-anchor-id="production">Production</h2>
+<p>A production is the activity in which an artwork or work was made. It sits between the makers and the object: the object points to its production with <code>Produced by</code>, and the production records who made it, when and where. This is the pattern of CIDOC CRM (E12 Production) and <a href="https://linked.art/model/object/production/">Linked Art</a>. In LIDO it is an event of the type Production.</p>
+<p>Materials stay on the object, because CIDOC CRM (P45) and Linked Art (<code>made_of</code>) describe what the object consists of, not what was used to make it.</p>
+<section id="class" class="level3">
+<h3 class="anchored" data-anchor-id="class">Class</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>Label (EN / DE)</th>
+<th>Wikidata</th>
+<th>CIDOC CRM</th>
+<th>Linked Art</th>
+<th>LIDO</th>
+<th>AAT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>production</strong></td>
+<td>production / Herstellung</td>
+<td></td>
+<td>E12_Production</td>
+<td>Production</td>
+<td>lido:eventType = Production (lido00007)</td>
+<td><a href="http://vocab.getty.edu/aat/300054713">300054713</a></td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="properties-1" class="level3">
 <h3 class="anchored" data-anchor-id="properties-1">Properties</h3>
@@ -1141,13 +1268,501 @@ Note
 </thead>
 <tbody>
 <tr class="odd">
+<td><strong>produced_by</strong></td>
+<td>Produced by / Hergestellt durch</td>
+<td>wikibase-item</td>
+<td>artwork, work</td>
+<td></td>
+<td>P108i_was_produced_by (E12_Production)</td>
+<td>produced_by</td>
+<td>lido:eventSet/lido:event (eventType Production)</td>
+</tr>
+<tr class="even">
+<td><strong>creator</strong></td>
+<td>Creator / Urheber/in</td>
+<td>wikibase-item</td>
+<td>production</td>
+<td>P170</td>
+<td>P14_carried_out_by (E39_Actor)</td>
+<td>carried_out_by</td>
+<td>lido:eventSet (Production)/lido:eventActor</td>
+</tr>
+<tr class="odd">
+<td><strong>inception</strong></td>
+<td>Date of creation / Entstehungsdatum</td>
+<td>time</td>
+<td>production</td>
+<td>P571</td>
+<td>P4_has_time-span (E52_Time-Span)</td>
+<td>timespan</td>
+<td>lido:eventSet (Production)/lido:eventDate</td>
+</tr>
+<tr class="even">
+<td><strong>date_text</strong></td>
+<td>Date of creation (as stated) / Entstehungsdatum (Angabe)</td>
+<td>string</td>
+<td>production</td>
+<td></td>
+<td>P4_has_time-span &gt; P1_is_identified_by (E41_Appellation)</td>
+<td>timespan.identified_by (Name)</td>
+<td>lido:eventDate/lido:displayDate</td>
+</tr>
+<tr class="odd">
+<td><strong>location</strong></td>
+<td>location / Standort</td>
+<td>wikibase-item</td>
+<td>artwork, work, natural_object, production, exhibition</td>
+<td>P1071</td>
+<td>P7_took_place_at (E53_Place)</td>
+<td>took_place_at</td>
+<td>lido:eventSet/lido:event/lido:eventPlace/lido:place</td>
+</tr>
+<tr class="even">
+<td><strong>start_date</strong></td>
+<td>Start date / Beginn</td>
+<td>time</td>
+<td>exhibition, production</td>
+<td>P580</td>
+<td>P4_has_time-span &gt; P82a_begin_of_the_begin</td>
+<td>timespan.begin_of_the_begin</td>
+<td>lido:eventDate/lido:date/lido:earliestDate</td>
+</tr>
+<tr class="odd">
+<td><strong>end_date</strong></td>
+<td>End date / Ende</td>
+<td>time</td>
+<td>exhibition, production</td>
+<td>P582</td>
+<td>P4_has_time-span &gt; P82b_end_of_the_end</td>
+<td>timespan.end_of_the_end</td>
+<td>lido:eventDate/lido:date/lido:latestDate</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="csv-source-fields-1" class="level3">
+<h3 class="anchored" data-anchor-id="csv-source-fields-1">CSV source fields</h3>
+<p><a href="import/production.csv">import/production.csv</a>, one row per production. Several objects may point to the same production, for example the parts of a series made together. Linked Art has no separate records for productions, so the <a href="#linked-art-export">export</a> repeats the production in each object.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>CSV column</th>
+<th>Wikibase property (model key)</th>
+<th>Required</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>production_id</code></td>
+<td>local ID (<code>local_id</code>)</td>
+<td>Yes</td>
+<td>for example <code>PRD001</code></td>
+</tr>
+<tr class="even">
+<td><code>label</code></td>
+<td>item label</td>
+<td>Yes</td>
+<td>for example “Production of Duck Pond Bar”</td>
+</tr>
+<tr class="odd">
+<td><code>creator_ids</code></td>
+<td>Creator (<code>creator</code>)</td>
+<td>No</td>
+<td><code>;</code>-separated IDs from <code>person.csv</code>, or of an <code>organization</code> in <code>term.csv</code></td>
+</tr>
+<tr class="even">
+<td><code>date_created</code></td>
+<td>Date of creation (<code>inception</code>)</td>
+<td>No</td>
+<td><code>YYYY</code>, <code>YYYY-MM</code>, <code>YYYY-MM-DD</code> or a decade such as <code>1970s</code></td>
+</tr>
+<tr class="odd">
+<td><code>start_date</code>, <code>end_date</code></td>
+<td>Start date (<code>start_date</code>), End date (<code>end_date</code>)</td>
+<td>No</td>
+<td>used instead of <code>date_created</code> when the production spans several years: 1988-89 is <code>1988</code> and <code>1989</code></td>
+</tr>
+<tr class="even">
+<td><code>date_text</code></td>
+<td>Date of creation (as stated) (<code>date_text</code>)</td>
+<td>No</td>
+<td>date exactly as printed in the source</td>
+</tr>
+<tr class="odd">
+<td><code>place_id</code></td>
+<td>location (<code>location</code>)</td>
+<td>No</td>
+<td>place of the production, ID from <code>term.csv</code> with <code>term_type</code> <code>place</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="change-from-version-0.1" class="level3">
+<h3 class="anchored" data-anchor-id="change-from-version-0.1">Change from version 0.1</h3>
+<p>Creator and date were statements on the artwork. The loader removes them there when it updates an existing artwork. A SPARQL query now goes through the production (property numbers are those of the local Wikibase, see <code>wikibase-ids.json</code>):</p>
+<pre class="sparql"><code># version 0.1:  ?artwork wdt:&lt;creator&gt; ?person .
+?artwork wdt:&lt;produced_by&gt;/wdt:&lt;creator&gt; ?person .</code></pre>
+<p>For an upload to Wikidata the two steps have to be joined again, because Wikidata records the creator (P170) and the date (P571) on the artwork.</p>
+</section>
+</section>
+<section id="work" class="level2">
+<h2 class="anchored" data-anchor-id="work">Work</h2>
+<p>A work is a human-made item in an exhibition that is not an artwork, for example documentation, a publication on display or a non-art print. What kind of work it is, is given by its object type from <code>term.csv</code>. A work has the same production, material and location properties as an artwork.</p>
+<p>A book that <em>documents</em> an exhibition is an <a href="#exhibition-catalogue">exhibition catalogue</a>. A book that is <em>shown in</em> an exhibition is a work.</p>
+<section id="class-1" class="level3">
+<h3 class="anchored" data-anchor-id="class-1">Class</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>Label (EN / DE)</th>
+<th>Wikidata</th>
+<th>CIDOC CRM</th>
+<th>Linked Art</th>
+<th>LIDO</th>
+<th>AAT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>work</strong></td>
+<td>work / Werk</td>
+<td><a href="http://www.wikidata.org/entity/Q8205328">Q8205328</a></td>
+<td>E22_Human-Made_Object</td>
+<td>HumanMadeObject</td>
+<td>lido:category = Man-made object</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="properties-2" class="level3">
+<h3 class="anchored" data-anchor-id="properties-2">Properties</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Label (EN / DE)</th>
+<th>Wikibase datatype</th>
+<th>Used on</th>
+<th>Wikidata</th>
+<th>CIDOC CRM</th>
+<th>Linked Art</th>
+<th>LIDO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>title</strong></td>
+<td>Title / Titel</td>
+<td>monolingualtext</td>
+<td>artwork, work, exhibition, catalogue</td>
+<td>P1476</td>
+<td>P102_has_title (E35_Title)</td>
+<td>identified_by (Name, classified_as aat:300404670)</td>
+<td>lido:titleWrap/lido:titleSet/lido:appellationValue</td>
+</tr>
+<tr class="even">
+<td><strong>produced_by</strong></td>
+<td>Produced by / Hergestellt durch</td>
+<td>wikibase-item</td>
+<td>artwork, work</td>
+<td></td>
+<td>P108i_was_produced_by (E12_Production)</td>
+<td>produced_by</td>
+<td>lido:eventSet/lido:event (eventType Production)</td>
+</tr>
+<tr class="odd">
+<td><strong>made_from_material</strong></td>
+<td>Material / Material</td>
+<td>wikibase-item</td>
+<td>artwork, work</td>
+<td>P186</td>
+<td>P45_consists_of (E57_Material)</td>
+<td>made_of</td>
+<td>lido:eventMaterialsTech/lido:materialsTech</td>
+</tr>
+<tr class="even">
+<td><strong>height</strong></td>
+<td>Height / Höhe</td>
+<td>quantity</td>
+<td>artwork, work, natural_object</td>
+<td>P2048</td>
+<td>P43_has_dimension (E54_Dimension, type height)</td>
+<td>dimension (classified_as height)</td>
+<td>lido:objectMeasurementsSet (measurementType height)</td>
+</tr>
+<tr class="odd">
+<td><strong>width</strong></td>
+<td>Width / Breite</td>
+<td>quantity</td>
+<td>artwork, work, natural_object</td>
+<td>P2049</td>
+<td>P43_has_dimension (E54_Dimension, type width)</td>
+<td>dimension (classified_as width)</td>
+<td>lido:objectMeasurementsSet (measurementType width)</td>
+</tr>
+<tr class="even">
+<td><strong>depth</strong></td>
+<td>Depth / Tiefe</td>
+<td>quantity</td>
+<td>artwork, work, natural_object</td>
+<td>P5524</td>
+<td>P43_has_dimension (E54_Dimension, type depth)</td>
+<td>dimension (classified_as depth)</td>
+<td>lido:objectMeasurementsSet (measurementType depth)</td>
+</tr>
+<tr class="odd">
+<td><strong>inventory_number</strong></td>
+<td>Inventory no. / Inventarnummer</td>
+<td>string</td>
+<td>artwork, work, natural_object</td>
+<td>P217</td>
+<td>P1_is_identified_by (E42_Identifier, type inventory number)</td>
+<td>identified_by (Identifier, classified_as inventory number)</td>
+<td>lido:repositorySet/lido:workID</td>
+</tr>
+<tr class="even">
+<td><strong>location</strong></td>
+<td>location / Standort</td>
+<td>wikibase-item</td>
+<td>artwork, work, natural_object, production, exhibition</td>
+<td>P276</td>
+<td>P55_has_current_location (E53_Place)</td>
+<td>current_location</td>
+<td>lido:repositorySet/lido:repositoryLocation</td>
+</tr>
+<tr class="odd">
+<td><strong>image_url</strong></td>
+<td>Image / Bild</td>
+<td>url</td>
+<td>artwork, work, natural_object, catalogue</td>
+<td>P6500</td>
+<td>P138i_has_representation (E36_Visual_Item)</td>
+<td>representation (VisualItem, digitally_shown_by)</td>
+<td>lido:resourceWrap/lido:resourceSet/lido:resourceRepresentation/lido:linkResource</td>
+</tr>
+<tr class="even">
 <td><strong>exhibited_at</strong></td>
 <td>Exhibited at / Ausgestellt in</td>
 <td>wikibase-item</td>
-<td>artwork</td>
+<td>artwork, work, natural_object</td>
 <td>P608</td>
-<td>P9i_forms_part_of (E7_Activity)</td>
-<td>part_of / shown_at</td>
+<td>P16i_was_used_for (E7_Activity)</td>
+<td>member_of (Set that is used_specific_object of the exhibition)</td>
+<td>lido:eventSet/lido:event</td>
+</tr>
+<tr class="odd">
+<td><strong>doi</strong></td>
+<td>DOI / DOI</td>
+<td>external-id</td>
+<td>person, organization, work, catalogue</td>
+<td>P356</td>
+<td>P1_is_identified_by (E42_Identifier)</td>
+<td>identified_by (Identifier)</td>
+<td>lido:actorID / lido:objectID (type DOI)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="csv-source-fields-2" class="level3">
+<h3 class="anchored" data-anchor-id="csv-source-fields-2">CSV source fields</h3>
+<p><a href="import/work.csv">import/work.csv</a>, one row per work. <code>work_id</code> (for example <code>WRK001</code>) and <code>title</code> are required. The other columns are the same as in <a href="#artwork"><code>artwork.csv</code></a>, plus <code>doi</code>. The file has no rows yet.</p>
+</section>
+</section>
+<section id="natural-object" class="level2">
+<h2 class="anchored" data-anchor-id="natural-object">Natural object</h2>
+<p>A natural object is an item in an exhibition that was not made by humans, for example a rock, a mineral, an animal or a plant. It has no production and no creator. What it is (quartz, red fox) is given by its object type from <code>term.csv</code>, where the term can carry an AAT ID and a Wikidata item.</p>
+<p>CIDOC CRM has separate classes for these objects: E20 Biological Object for animals and plants, and the general E19 Physical Object for the others. Linked Art uses <code>HumanMadeObject</code> for them as well. Its <a href="https://linked.art/api/1.0/schema_docs/object/">schema</a> defines that class as “a human-made object, part thereof, or a natural object with value imbued through interaction with human culture”, so the AAT type “natural objects” is what tells them apart in Linked Art.</p>
+<section id="class-2" class="level3">
+<h3 class="anchored" data-anchor-id="class-2">Class</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>Label (EN / DE)</th>
+<th>Wikidata</th>
+<th>CIDOC CRM</th>
+<th>Linked Art</th>
+<th>LIDO</th>
+<th>AAT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>natural_object</strong></td>
+<td>natural object / Naturobjekt</td>
+<td><a href="http://www.wikidata.org/entity/Q1970309">Q1970309</a></td>
+<td>E19_Physical_Object (E20_Biological_Object for animals and plants)</td>
+<td>HumanMadeObject (classified_as aat:300404125)</td>
+<td>lido:category = Natural object</td>
+<td><a href="http://vocab.getty.edu/aat/300404125">300404125</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="properties-3" class="level3">
+<h3 class="anchored" data-anchor-id="properties-3">Properties</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Label (EN / DE)</th>
+<th>Wikibase datatype</th>
+<th>Used on</th>
+<th>Wikidata</th>
+<th>CIDOC CRM</th>
+<th>Linked Art</th>
+<th>LIDO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>height</strong></td>
+<td>Height / Höhe</td>
+<td>quantity</td>
+<td>artwork, work, natural_object</td>
+<td>P2048</td>
+<td>P43_has_dimension (E54_Dimension, type height)</td>
+<td>dimension (classified_as height)</td>
+<td>lido:objectMeasurementsSet (measurementType height)</td>
+</tr>
+<tr class="even">
+<td><strong>width</strong></td>
+<td>Width / Breite</td>
+<td>quantity</td>
+<td>artwork, work, natural_object</td>
+<td>P2049</td>
+<td>P43_has_dimension (E54_Dimension, type width)</td>
+<td>dimension (classified_as width)</td>
+<td>lido:objectMeasurementsSet (measurementType width)</td>
+</tr>
+<tr class="odd">
+<td><strong>depth</strong></td>
+<td>Depth / Tiefe</td>
+<td>quantity</td>
+<td>artwork, work, natural_object</td>
+<td>P5524</td>
+<td>P43_has_dimension (E54_Dimension, type depth)</td>
+<td>dimension (classified_as depth)</td>
+<td>lido:objectMeasurementsSet (measurementType depth)</td>
+</tr>
+<tr class="even">
+<td><strong>inventory_number</strong></td>
+<td>Inventory no. / Inventarnummer</td>
+<td>string</td>
+<td>artwork, work, natural_object</td>
+<td>P217</td>
+<td>P1_is_identified_by (E42_Identifier, type inventory number)</td>
+<td>identified_by (Identifier, classified_as inventory number)</td>
+<td>lido:repositorySet/lido:workID</td>
+</tr>
+<tr class="odd">
+<td><strong>location</strong></td>
+<td>location / Standort</td>
+<td>wikibase-item</td>
+<td>artwork, work, natural_object, production, exhibition</td>
+<td>P276</td>
+<td>P55_has_current_location (E53_Place)</td>
+<td>current_location</td>
+<td>lido:repositorySet/lido:repositoryLocation</td>
+</tr>
+<tr class="even">
+<td><strong>image_url</strong></td>
+<td>Image / Bild</td>
+<td>url</td>
+<td>artwork, work, natural_object, catalogue</td>
+<td>P6500</td>
+<td>P138i_has_representation (E36_Visual_Item)</td>
+<td>representation (VisualItem, digitally_shown_by)</td>
+<td>lido:resourceWrap/lido:resourceSet/lido:resourceRepresentation/lido:linkResource</td>
+</tr>
+<tr class="odd">
+<td><strong>exhibited_at</strong></td>
+<td>Exhibited at / Ausgestellt in</td>
+<td>wikibase-item</td>
+<td>artwork, work, natural_object</td>
+<td>P608</td>
+<td>P16i_was_used_for (E7_Activity)</td>
+<td>member_of (Set that is used_specific_object of the exhibition)</td>
+<td>lido:eventSet/lido:event</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="csv-source-fields-3" class="level3">
+<h3 class="anchored" data-anchor-id="csv-source-fields-3">CSV source fields</h3>
+<p><a href="import/natural-object.csv">import/natural-object.csv</a>, one row per object. <code>natural_object_id</code> (for example <code>NAT001</code>) and <code>label_en</code> are required. Natural objects have a label instead of a title. The other columns are the same as in <a href="#artwork"><code>artwork.csv</code></a>. The file has no rows yet.</p>
+</section>
+</section>
+<section id="item-in-exhibition" class="level2">
+<h2 class="anchored" data-anchor-id="item-in-exhibition">Item in Exhibition</h2>
+<p>An artwork, <a href="#work">work</a> or <a href="#natural-object">natural object</a> is linked to an exhibition with an <strong><code>Exhibited at</code></strong> statement on the object. The details that only the exhibition catalogue knows (catalogue number, catalogue page, the title as printed, a note) are added to that statement as qualifiers. There is no separate exhibition item. The model is the association between these objects and the <a href="#exhibition">Exhibition</a> model. In Linked Art the exhibited objects are members of a <code>Set</code>, and the exhibition points to that set with <code>used_specific_object</code>.</p>
+<section id="why-qualifiers-instead-of-a-separate-item" class="level3">
+<h3 class="anchored" data-anchor-id="why-qualifiers-instead-of-a-separate-item">Why qualifiers instead of a separate item?</h3>
+<p>The catalogue details belong to one object in one exhibition. Qualifiers on the <code>Exhibited at</code> statement keep them next to the statement, work for objects that appear in several exhibitions (one statement per exhibition), and follow the usual Wikidata pattern for exhibition history (P608).</p>
+</section>
+<section id="properties-4" class="level3">
+<h3 class="anchored" data-anchor-id="properties-4">Properties</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Label (EN / DE)</th>
+<th>Wikibase datatype</th>
+<th>Used on</th>
+<th>Wikidata</th>
+<th>CIDOC CRM</th>
+<th>Linked Art</th>
+<th>LIDO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>exhibited_at</strong></td>
+<td>Exhibited at / Ausgestellt in</td>
+<td>wikibase-item</td>
+<td>artwork, work, natural_object</td>
+<td>P608</td>
+<td>P16i_was_used_for (E7_Activity)</td>
+<td>member_of (Set that is used_specific_object of the exhibition)</td>
 <td>lido:eventSet/lido:event</td>
 </tr>
 <tr class="even">
@@ -1195,7 +1810,7 @@ Note
 </section>
 <section id="example" class="level3">
 <h3 class="anchored" data-anchor-id="example">Example</h3>
-<p>Baldessari catalogue (Sprengel Museum Hannover), artwork <code>ART002</code>:</p>
+<p>Baldessari exhibition catalogue (Sprengel Museum Hannover), artwork <code>ART002</code>:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1217,7 +1832,7 @@ Note
 </section>
 <section id="csv-template" class="level3">
 <h3 class="anchored" data-anchor-id="csv-template">CSV template</h3>
-<p><a href="import/exhibition-item.csv">import/exhibition-item.csv</a> lists which artwork was shown in which exhibition. The loader turns each row into an <code>Exhibited at</code> statement on the artwork, with the catalogue columns as qualifiers.</p>
+<p><a href="import/exhibition-item.csv">import/exhibition-item.csv</a> lists which object was shown in which exhibition. The loader turns each row into an <code>Exhibited at</code> statement on the object, with the catalogue columns as qualifiers.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1233,9 +1848,9 @@ Note
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>artwork_id</code></td>
-<td>the artwork item</td>
-<td>ID from <code>artwork.csv</code></td>
+<td><code>item_id</code></td>
+<td>the artwork, work or natural object</td>
+<td>ID from <code>artwork.csv</code>, <code>work.csv</code> or <code>natural-object.csv</code></td>
 </tr>
 <tr class="even">
 <td><code>exhibition_id</code></td>
@@ -1322,9 +1937,9 @@ Note
 </section>
 <section id="exhibition" class="level2">
 <h2 class="anchored" data-anchor-id="exhibition">Exhibition</h2>
-<p>An exhibition is a temporary presentation of artworks at a venue. The artworks point to the exhibition with <code>Exhibited at</code>; the exhibition points to its catalogues with <code>Exhibition catalogue</code>.</p>
-<section id="class" class="level3">
-<h3 class="anchored" data-anchor-id="class">Class</h3>
+<p>An exhibition is a temporary presentation of artworks and other objects at a venue. The objects point to the exhibition with <code>Exhibited at</code>; the exhibition points to its exhibition catalogues with <code>Exhibition catalogue</code>.</p>
+<section id="class-3" class="level3">
+<h3 class="anchored" data-anchor-id="class-3">Class</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1334,6 +1949,7 @@ Note
 <th>CIDOC CRM</th>
 <th>Linked Art</th>
 <th>LIDO</th>
+<th>AAT</th>
 </tr>
 </thead>
 <tbody>
@@ -1342,14 +1958,15 @@ Note
 <td>exhibition / Ausstellung</td>
 <td><a href="http://www.wikidata.org/entity/Q464980">Q464980</a></td>
 <td>E7_Activity</td>
-<td>Activity</td>
-<td>lido:eventType = Exhibition (lido00045)</td>
+<td>Activity (classified_as aat:300054766)</td>
+<td>lido:eventType = Exhibition (lido00225)</td>
+<td><a href="http://vocab.getty.edu/aat/300054766">300054766</a></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="properties-2" class="level3">
-<h3 class="anchored" data-anchor-id="properties-2">Properties</h3>
+<section id="properties-5" class="level3">
+<h3 class="anchored" data-anchor-id="properties-5">Properties</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 12%">
@@ -1378,27 +1995,27 @@ Note
 <td><strong>title</strong></td>
 <td>Title / Titel</td>
 <td>monolingualtext</td>
-<td>artwork, exhibition, catalogue</td>
+<td>artwork, work, exhibition, catalogue</td>
 <td>P1476</td>
 <td>P102_has_title (E35_Title)</td>
-<td>identified_by (Name, classified_as title)</td>
+<td>identified_by (Name, classified_as aat:300404670)</td>
 <td>lido:titleWrap/lido:titleSet/lido:appellationValue</td>
 </tr>
 <tr class="even">
 <td><strong>location</strong></td>
 <td>location / Standort</td>
 <td>wikibase-item</td>
-<td>artwork, exhibition</td>
+<td>artwork, work, natural_object, production, exhibition</td>
 <td>P276</td>
-<td>P55_has_current_location (E53_Place)</td>
-<td>current_location</td>
-<td>lido:repositorySet/lido:repositoryLocation</td>
+<td>P7_took_place_at (E53_Place)</td>
+<td>took_place_at</td>
+<td>lido:eventSet/lido:event/lido:eventPlace/lido:place</td>
 </tr>
 <tr class="odd">
 <td><strong>start_date</strong></td>
 <td>Start date / Beginn</td>
 <td>time</td>
-<td>exhibition</td>
+<td>exhibition, production</td>
 <td>P580</td>
 <td>P4_has_time-span &gt; P82a_begin_of_the_begin</td>
 <td>timespan.begin_of_the_begin</td>
@@ -1408,11 +2025,31 @@ Note
 <td><strong>end_date</strong></td>
 <td>End date / Ende</td>
 <td>time</td>
-<td>exhibition</td>
+<td>exhibition, production</td>
 <td>P582</td>
 <td>P4_has_time-span &gt; P82b_end_of_the_end</td>
 <td>timespan.end_of_the_end</td>
 <td>lido:eventDate/lido:date/lido:latestDate</td>
+</tr>
+<tr class="odd">
+<td><strong>organizer</strong></td>
+<td>Organizer / Veranstalter</td>
+<td>wikibase-item</td>
+<td>exhibition</td>
+<td>P664</td>
+<td>P14_carried_out_by (E39_Actor)</td>
+<td>carried_out_by</td>
+<td>lido:eventSet/lido:event/lido:eventActor</td>
+</tr>
+<tr class="even">
+<td><strong>part_of_exhibition</strong></td>
+<td>Part of exhibition / Teil der Ausstellung</td>
+<td>wikibase-item</td>
+<td>exhibition</td>
+<td>P361</td>
+<td>P9i_forms_part_of (E7_Activity)</td>
+<td>part_of</td>
+<td>lido:eventSet/lido:event/lido:relatedEventSet</td>
 </tr>
 <tr class="odd">
 <td><strong>exhibition_catalogue</strong></td>
@@ -1427,6 +2064,121 @@ Note
 </tbody>
 </table>
 <p>The shared properties <code>local_id</code>, <code>instance_of</code> and <code>wikidata_qid</code> are listed <a href="#shared-properties">above</a>.</p>
+</section>
+<section id="exhibition-location" class="level3">
+<h3 class="anchored" data-anchor-id="exhibition-location">Physical location</h3>
+<p>The Wikibase property <code>location</code> is used on objects and on exhibitions, as Wikidata does with P276, and on productions. The other schemas distinguish the two cases: an object <em>has</em> a location, an activity <em>takes place</em> at one. An export must therefore choose the mapping by the class of the item. In <code>wikibase-model.json</code>, <code>equivalents</code> holds the default mapping and <code>equivalents_by_class</code> overrides it for a class.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><code>location</code> on</th>
+<th>CIDOC CRM</th>
+<th>Linked Art</th>
+<th>LIDO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>artwork, work, natural object</td>
+<td>P55_has_current_location</td>
+<td><code>current_location</code></td>
+<td><code>lido:repositorySet/lido:repositoryLocation</code></td>
+</tr>
+<tr class="even">
+<td>exhibition, production</td>
+<td>P7_took_place_at</td>
+<td><code>took_place_at</code></td>
+<td><code>lido:eventSet/lido:event/lido:eventPlace/lido:place</code></td>
+</tr>
+</tbody>
+</table>
+<p>In all three schemas the value is a place (E53_Place, <code>Place</code>, <code>lido:place</code>). The following rules come from the Linked Art <a href="https://linked.art/model/exhibition/">exhibition</a> and <a href="https://linked.art/model/place/">place</a> models:</p>
+<ul>
+<li>The venue is the site, not the institution. A museum that organises the exhibition is a separate <code>Group</code>, linked with <code>carried_out_by</code> (<code>organizer</code> in this model).</li>
+<li>An exhibition shown at several venues has one item per venue (<code>EXH001</code> in Hannover, <code>EXH002</code> in Dresden). Both point to the travelling exhibition <code>EXH003</code> with <code>Part of exhibition</code>. The travelling exhibition has the overall dates but no venue and no objects of its own. An exhibition that others are part of gets the type <a href="http://vocab.getty.edu/aat/300054773">AAT 300054773</a> “traveling exhibitions” in the export.</li>
+<li>The type of the activity is <a href="http://vocab.getty.edu/aat/300054766">AAT 300054766</a> “exhibitions (events)”. The LIDO event type <a href="http://terminology.lido-schema.org/lido00225">lido00225</a> is an exact match for it.</li>
+</ul>
+<p><code>EXH001</code> in Linked Art, as written by the <a href="#linked-art-export">export</a>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"@context"</span><span class="fu">:</span> <span class="st">"https://linked.art/ns/v1/linked-art.json"</span><span class="fu">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH001.json"</span><span class="fu">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Activity"</span><span class="fu">,</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span><span class="fu">,</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"identified_by"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Name"</span><span class="fu">,</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"classified_as"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"http://vocab.getty.edu/aat/300404670"</span><span class="fu">,</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Type"</span><span class="fu">,</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Primary Name"</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"content"</span><span class="fu">:</span> <span class="st">"BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Identifier"</span><span class="fu">,</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"classified_as"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"http://vocab.getty.edu/aat/300435704"</span><span class="fu">,</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Type"</span><span class="fu">,</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"System-Assigned Number"</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"content"</span><span class="fu">:</span> <span class="st">"EXH001"</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"equivalent"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"http://www.wikidata.org/entity/Q141747732"</span><span class="fu">,</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Activity"</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"classified_as"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"http://vocab.getty.edu/aat/300054766"</span><span class="fu">,</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Type"</span><span class="fu">,</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Exhibiting"</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"timespan"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"TimeSpan"</span><span class="fu">,</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"begin_of_the_begin"</span><span class="fu">:</span> <span class="st">"1999-09-26T00:00:00Z"</span><span class="fu">,</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"end_of_the_end"</span><span class="fu">:</span> <span class="st">"2000-01-02T23:59:59Z"</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"took_place_at"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/place/PLC001.json"</span><span class="fu">,</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Place"</span><span class="fu">,</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Sprengel Museum Hannover"</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"carried_out_by"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/group/ORG002.json"</span><span class="fu">,</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Group"</span><span class="fu">,</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Sprengel Museum Hannover"</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"part_of"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH003.json"</span><span class="fu">,</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Activity"</span><span class="fu">,</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"used_specific_object"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/set/EXH001-objects.json"</span><span class="fu">,</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Set"</span><span class="fu">,</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Objects in BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="example-1" class="level3">
 <h3 class="anchored" data-anchor-id="example-1">Example</h3>
@@ -1457,7 +2209,15 @@ Note
 </tr>
 <tr class="even">
 <td>location</td>
-<td><code>PLC001</code> (Sprengel Museum Hannover)</td>
+<td><code>PLC001</code> (Sprengel Museum Hannover, the place)</td>
+</tr>
+<tr class="odd">
+<td>Organizer</td>
+<td><code>ORG002</code> (Sprengel Museum Hannover, the organization)</td>
+</tr>
+<tr class="even">
+<td>Part of exhibition</td>
+<td><code>EXH003</code> (travelling exhibition)</td>
 </tr>
 <tr class="odd">
 <td>Exhibition catalogue</td>
@@ -1466,8 +2226,8 @@ Note
 </tbody>
 </table>
 </section>
-<section id="csv-source-fields-1" class="level3">
-<h3 class="anchored" data-anchor-id="csv-source-fields-1">CSV source fields</h3>
+<section id="csv-source-fields-4" class="level3">
+<h3 class="anchored" data-anchor-id="csv-source-fields-4">CSV source fields</h3>
 <p>The exhibitions are loaded from <a href="import/exhibition.csv">import/exhibition.csv</a>, one row per exhibition.</p>
 <table class="caption-top table">
 <colgroup>
@@ -1516,6 +2276,18 @@ Note
 <td>ID from <code>term.csv</code> with <code>term_type</code> <code>place</code></td>
 </tr>
 <tr class="even">
+<td><code>organizer_ids</code></td>
+<td>Organizer (<code>organizer</code>)</td>
+<td>No</td>
+<td><code>;</code>-separated IDs of an <code>organization</code> in <code>term.csv</code> or from <code>person.csv</code>. A museum that is both organizer and venue has two rows in <code>term.csv</code>, one as <code>organization</code> and one as <code>place</code></td>
+</tr>
+<tr class="odd">
+<td><code>part_of_id</code></td>
+<td>Part of exhibition (<code>part_of_exhibition</code>)</td>
+<td>No</td>
+<td>ID of the travelling exhibition, also a row in <code>exhibition.csv</code>; one level only</td>
+</tr>
+<tr class="even">
 <td><code>wikidata_qid</code></td>
 <td>Wikidata item (<code>wikidata_qid</code>)</td>
 <td>No</td>
@@ -1523,7 +2295,7 @@ Note
 </tr>
 </tbody>
 </table>
-<p><code>Exhibition catalogue</code> has no column here. The loader adds it from the <code>exhibition_id</code> column of <code>catalogue.csv</code>, after the catalogues are loaded.</p>
+<p><code>Exhibition catalogue</code> has no column here. The loader adds it from the <code>exhibition_id</code> column of <code>catalogue.csv</code>, after the exhibition catalogues are loaded.</p>
 </section>
 <section id="not-yet-modelled" class="level3">
 <h3 class="anchored" data-anchor-id="not-yet-modelled">Not yet modelled</h3>
@@ -1553,36 +2325,31 @@ Note
 <td>P1_is_identified_by</td>
 </tr>
 <tr class="even">
-<td>Organizer</td>
-<td>P664</td>
-<td>P14_carried_out_by</td>
-</tr>
-<tr class="odd">
 <td>Country</td>
 <td>P17</td>
 <td>P7_took_place_at</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Language</td>
 <td>P407</td>
 <td>P72_has_language</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Theme</td>
 <td>P921</td>
 <td>P129_is_about</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Sponsor</td>
 <td>P859</td>
 <td>none</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Number of visitors</td>
 <td>P1174</td>
 <td>none</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Commons category</td>
 <td>P373</td>
 <td>P1_is_identified_by</td>
@@ -1593,9 +2360,9 @@ Note
 </section>
 <section id="artist" class="level2">
 <h2 class="anchored" data-anchor-id="artist">Artist</h2>
-<p>Artists, catalogue authors and other people are items of the class <code>person</code>. The class is deliberately small: a name (the item label) and identifiers. Biographical data stays in Wikidata and is reachable through <code>wikidata_qid</code>.</p>
-<section id="class-1" class="level3">
-<h3 class="anchored" data-anchor-id="class-1">Class</h3>
+<p>Artists, authors of exhibition catalogues and other people are items of the class <code>person</code>. The class is deliberately small: a name (the item label) and identifiers. Biographical data stays in Wikidata and is reachable through <code>wikidata_qid</code>.</p>
+<section id="class-4" class="level3">
+<h3 class="anchored" data-anchor-id="class-4">Class</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1605,6 +2372,7 @@ Note
 <th>CIDOC CRM</th>
 <th>Linked Art</th>
 <th>LIDO</th>
+<th>AAT</th>
 </tr>
 </thead>
 <tbody>
@@ -1615,12 +2383,13 @@ Note
 <td>E21_Person</td>
 <td>Person</td>
 <td>lido:actorType = person</td>
+<td></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="properties-3" class="level3">
-<h3 class="anchored" data-anchor-id="properties-3">Properties</h3>
+<section id="properties-6" class="level3">
+<h3 class="anchored" data-anchor-id="properties-6">Properties</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 12%">
@@ -1655,9 +2424,39 @@ Note
 <td>equivalent / identified_by</td>
 <td>lido:actorID (type GND)</td>
 </tr>
+<tr class="even">
+<td><strong>ulan_id</strong></td>
+<td>ULAN ID / ULAN-ID</td>
+<td>external-id</td>
+<td>person, organization</td>
+<td>P245</td>
+<td>P1_is_identified_by (E42_Identifier)</td>
+<td>equivalent</td>
+<td>lido:actorID (type ULAN)</td>
+</tr>
+<tr class="odd">
+<td><strong>orcid_id</strong></td>
+<td>ORCID iD / ORCID iD</td>
+<td>external-id</td>
+<td>person</td>
+<td>P496</td>
+<td>P1_is_identified_by (E42_Identifier)</td>
+<td>identified_by (Identifier)</td>
+<td>lido:actorID (type ORCID)</td>
+</tr>
+<tr class="even">
+<td><strong>doi</strong></td>
+<td>DOI / DOI</td>
+<td>external-id</td>
+<td>person, organization, work, catalogue</td>
+<td>P356</td>
+<td>P1_is_identified_by (E42_Identifier)</td>
+<td>identified_by (Identifier)</td>
+<td>lido:actorID / lido:objectID (type DOI)</td>
+</tr>
 </tbody>
 </table>
-<p>The shared properties <code>local_id</code>, <code>instance_of</code> and <code>wikidata_qid</code> are listed <a href="#shared-properties">above</a>. A person is used as <code>creator</code> of an artwork and as <code>author</code> of a catalogue.</p>
+<p>The shared properties <code>local_id</code>, <code>instance_of</code> and <code>wikidata_qid</code> are listed <a href="#shared-properties">above</a>. A person is used as <code>creator</code> of a <a href="#production">production</a> and as <code>author</code> of an exhibition catalogue. A person can also be the <code>organizer</code> of an exhibition.</p>
 </section>
 <section id="example-2" class="level3">
 <h3 class="anchored" data-anchor-id="example-2">Example</h3>
@@ -1682,11 +2481,15 @@ Note
 <td>GND ID</td>
 <td>118506153</td>
 </tr>
+<tr class="even">
+<td>ULAN ID</td>
+<td><a href="http://vocab.getty.edu/ulan/500098854">500098854</a></td>
+</tr>
 </tbody>
 </table>
 </section>
-<section id="csv-source-fields-2" class="level3">
-<h3 class="anchored" data-anchor-id="csv-source-fields-2">CSV source fields</h3>
+<section id="csv-source-fields-5" class="level3">
+<h3 class="anchored" data-anchor-id="csv-source-fields-5">CSV source fields</h3>
 <p>The persons are loaded from <a href="import/person.csv">import/person.csv</a>, one row per person.</p>
 <table class="caption-top table">
 <thead>
@@ -1717,8 +2520,82 @@ Note
 <td>GND ID (<code>gnd_id</code>)</td>
 <td>optional</td>
 </tr>
+<tr class="odd">
+<td><code>ulan_id</code></td>
+<td>ULAN ID (<code>ulan_id</code>)</td>
+<td>optional</td>
+</tr>
+<tr class="even">
+<td><code>orcid_id</code></td>
+<td>ORCID iD (<code>orcid_id</code>)</td>
+<td>optional</td>
+</tr>
+<tr class="odd">
+<td><code>doi</code></td>
+<td>DOI (<code>doi</code>)</td>
+<td>optional</td>
+</tr>
 </tbody>
 </table>
+</section>
+<section id="identifiers" class="level3">
+<h3 class="anchored" data-anchor-id="identifiers">Identifiers for persons and organizations</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Identifier</th>
+<th>Persons</th>
+<th>Organizations</th>
+<th>Format</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>GND (<code>gnd_id</code>)</td>
+<td>yes</td>
+<td>no</td>
+<td><code>118506153</code></td>
+<td>German authority file</td>
+</tr>
+<tr class="even">
+<td>ULAN (<code>ulan_id</code>)</td>
+<td>yes</td>
+<td>yes</td>
+<td><code>500098854</code></td>
+<td>artists, museums and other art institutions</td>
+</tr>
+<tr class="odd">
+<td>ORCID (<code>orcid_id</code>)</td>
+<td>yes</td>
+<td>no</td>
+<td><code>0000-0002-1825-0097</code></td>
+<td>living researchers, curators and authors</td>
+</tr>
+<tr class="even">
+<td>ROR (<code>ror_id</code>)</td>
+<td>no</td>
+<td>yes</td>
+<td><code>04aj4c181</code></td>
+<td>research organizations</td>
+</tr>
+<tr class="odd">
+<td>DOI (<code>doi</code>)</td>
+<td>yes</td>
+<td>yes</td>
+<td><code>10.13039/501100001659</code></td>
+<td>mostly for works and exhibition catalogues; organizations can have one in the Crossref Funder Registry</td>
+</tr>
+</tbody>
+</table>
+<p>Identifiers are entered without the URL prefix. The format is the <code>pattern</code> in <code>wikibase-model.json</code>. The loader and <code>portability/build.py</code> reject values that do not match it, and the loader also checks the ORCID check digit. Organizations are rows in <code>term.csv</code> with <code>term_type</code> <code>organization</code>.</p>
 </section>
 <section id="not-yet-modelled-1" class="level3">
 <h3 class="anchored" data-anchor-id="not-yet-modelled-1">Not yet modelled</h3>
@@ -1763,16 +2640,11 @@ Note
 <td>P2_has_type (E55_Type)</td>
 </tr>
 <tr class="odd">
-<td>Getty ULAN</td>
-<td>P245</td>
-<td>P1_is_identified_by (E42_Identifier)</td>
-</tr>
-<tr class="even">
 <td>VIAF</td>
 <td>P214</td>
 <td>P1_is_identified_by (E42_Identifier)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>ISNI</td>
 <td>P213</td>
 <td>P1_is_identified_by (E42_Identifier)</td>
@@ -1781,9 +2653,9 @@ Note
 </table>
 </section>
 </section>
-<section id="catalogue" class="level2">
-<h2 class="anchored" data-anchor-id="catalogue">Catalogue</h2>
-<p>A catalogue is a published book, for example the one that accompanies an exhibition. Catalogues are also the source of the artwork records: each artwork records the catalogue it was taken from.</p>
+<section id="exhibition-catalogue" class="level2">
+<h2 class="anchored" data-anchor-id="exhibition-catalogue">Exhibition catalogue</h2>
+<p>An exhibition catalogue is a published book that documents an exhibition. Exhibition catalogues are also the source of the artwork records: each artwork records the exhibition catalogue it was taken from. In the CSV files, the ID map and the SQL schema the class has the short key <code>catalogue</code>.</p>
 <section id="classes-1" class="level3">
 <h3 class="anchored" data-anchor-id="classes-1">Classes</h3>
 <table class="caption-top table">
@@ -1795,16 +2667,18 @@ Note
 <th>CIDOC CRM</th>
 <th>Linked Art</th>
 <th>LIDO</th>
+<th>AAT</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><strong>catalogue</strong></td>
-<td>catalogue / Katalog</td>
-<td><a href="http://www.wikidata.org/entity/Q2352616">Q2352616</a></td>
+<td>exhibition catalogue / Ausstellungskatalog</td>
+<td><a href="http://www.wikidata.org/entity/Q780605">Q780605</a></td>
 <td>E31_Document</td>
-<td>LinguisticObject</td>
+<td>LinguisticObject (classified_as aat:300026096)</td>
 <td></td>
+<td><a href="http://vocab.getty.edu/aat/300026096">300026096</a></td>
 </tr>
 <tr class="even">
 <td><strong>organization</strong></td>
@@ -1813,12 +2687,13 @@ Note
 <td>E74_Group</td>
 <td>Group</td>
 <td>lido:actorType = corporation</td>
+<td></td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="properties-4" class="level3">
-<h3 class="anchored" data-anchor-id="properties-4">Properties</h3>
+<section id="properties-7" class="level3">
+<h3 class="anchored" data-anchor-id="properties-7">Properties</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 12%">
@@ -1847,23 +2722,33 @@ Note
 <td><strong>title</strong></td>
 <td>Title / Titel</td>
 <td>monolingualtext</td>
-<td>artwork, exhibition, catalogue</td>
+<td>artwork, work, exhibition, catalogue</td>
 <td>P1476</td>
 <td>P102_has_title (E35_Title)</td>
-<td>identified_by (Name, classified_as title)</td>
+<td>identified_by (Name, classified_as aat:300404670)</td>
 <td>lido:titleWrap/lido:titleSet/lido:appellationValue</td>
 </tr>
 <tr class="even">
 <td><strong>image_url</strong></td>
 <td>Image / Bild</td>
 <td>url</td>
-<td>artwork, catalogue</td>
+<td>artwork, work, natural_object, catalogue</td>
 <td>P6500</td>
 <td>P138i_has_representation (E36_Visual_Item)</td>
 <td>representation (VisualItem, digitally_shown_by)</td>
 <td>lido:resourceWrap/lido:resourceSet/lido:resourceRepresentation/lido:linkResource</td>
 </tr>
 <tr class="odd">
+<td><strong>doi</strong></td>
+<td>DOI / DOI</td>
+<td>external-id</td>
+<td>person, organization, work, catalogue</td>
+<td>P356</td>
+<td>P1_is_identified_by (E42_Identifier)</td>
+<td>identified_by (Identifier)</td>
+<td>lido:actorID / lido:objectID (type DOI)</td>
+</tr>
+<tr class="even">
 <td><strong>subtitle</strong></td>
 <td>Subtitle / Untertitel</td>
 <td>string</td>
@@ -1873,17 +2758,17 @@ Note
 <td></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>author</strong></td>
 <td>Author / Autor</td>
 <td>wikibase-item</td>
 <td>catalogue</td>
 <td>P50</td>
-<td>E39_Actor</td>
-<td>created_by</td>
+<td>P94i_was_created_by &gt; E65_Creation &gt; P14_carried_out_by</td>
+<td>created_by.carried_out_by</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>publisher</strong></td>
 <td>Publisher / Verleger</td>
 <td>wikibase-item</td>
@@ -1893,7 +2778,7 @@ Note
 <td></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>publication_date</strong></td>
 <td>Publication date / Erscheinungsdatum</td>
 <td>time</td>
@@ -1903,7 +2788,7 @@ Note
 <td></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>isbn13</strong></td>
 <td>ISBN-13 / ISBN-13</td>
 <td>external-id</td>
@@ -1913,7 +2798,7 @@ Note
 <td></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>dnb_edition_id</strong></td>
 <td>DNB edition ID / DNB-Nummer</td>
 <td>external-id</td>
@@ -1923,7 +2808,7 @@ Note
 <td></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><strong>described_at_url</strong></td>
 <td>Described at URL / Beschrieben unter URL</td>
 <td>url</td>
@@ -1933,9 +2818,9 @@ Note
 <td></td>
 <td></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><strong>catalogue_of</strong></td>
-<td>Catalogue of / Katalog zu</td>
+<td>Exhibition catalogue of / Ausstellungskatalog zu</td>
 <td>wikibase-item</td>
 <td>catalogue</td>
 <td>P921</td>
@@ -1947,9 +2832,9 @@ Note
 </table>
 <p>The shared properties <code>local_id</code>, <code>instance_of</code> and <code>wikidata_qid</code> are listed <a href="#shared-properties">above</a>.</p>
 </section>
-<section id="csv-source-fields-3" class="level3">
-<h3 class="anchored" data-anchor-id="csv-source-fields-3">CSV source fields</h3>
-<p>The fields above are loaded from <a href="import/catalogue.csv">import/catalogue.csv</a> (one row per catalogue) by the notebook <code>catalogues/wikibase-artwork-load.ipynb</code>.</p>
+<section id="csv-source-fields-6" class="level3">
+<h3 class="anchored" data-anchor-id="csv-source-fields-6">CSV source fields</h3>
+<p>The fields above are loaded from <a href="import/catalogue.csv">import/catalogue.csv</a> (one row per exhibition catalogue) by the notebook <code>catalogues/wikibase-artwork-load.ipynb</code>.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1972,7 +2857,7 @@ Note
 <tr class="even">
 <td>(class)</td>
 <td>Type (<code>instance_of</code>)</td>
-<td>the class item <code>catalogue</code>, equivalent to Wikidata Q2352616</td>
+<td>the class item <code>exhibition catalogue</code>, equivalent to Wikidata Q780605</td>
 </tr>
 <tr class="odd">
 <td><code>title</code></td>
@@ -2010,32 +2895,37 @@ Note
 <td>Wikidata P1292; used instead of GND, because the DNB gives books an IDN, not a GND ID</td>
 </tr>
 <tr class="even">
+<td><code>doi</code></td>
+<td>DOI (<code>doi</code>)</td>
+<td>optional, without the <code>https://doi.org/</code> prefix</td>
+</tr>
+<tr class="odd">
 <td><code>described_at_url</code></td>
 <td>Described at URL (<code>described_at_url</code>)</td>
 <td>for example <code>https://d-nb.info/957409494</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>image_url</code></td>
 <td>Image (<code>image_url</code>)</td>
 <td>cover image URL (optional)</td>
 </tr>
-<tr class="even">
-<td><code>exhibition_id</code></td>
-<td>Catalogue of (<code>catalogue_of</code>)</td>
-<td>links the catalogue to its exhibition from <code>exhibition.csv</code>; the exhibition gets the inverse statement Exhibition catalogue (<code>exhibition_catalogue</code>)</td>
-</tr>
 <tr class="odd">
+<td><code>exhibition_id</code></td>
+<td>Exhibition catalogue of (<code>catalogue_of</code>)</td>
+<td>links the exhibition catalogue to its exhibitions from <code>exhibition.csv</code> (several IDs separated by <code>;</code>, for one that covers more than one venue); each exhibition gets the inverse statement Exhibition catalogue (<code>exhibition_catalogue</code>)</td>
+</tr>
+<tr class="even">
 <td><code>wikidata_qid</code></td>
 <td>Wikidata item (<code>wikidata_qid</code>)</td>
 <td>optional</td>
 </tr>
 </tbody>
 </table>
-<p>The first entry, <code>CAT001</code>, is the catalogue of the exhibition <code>EXH001</code> (“BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999”), DNB record <a href="https://d-nb.info/957409494">957409494</a>. The artworks point to the same exhibition with <code>Exhibited at</code>, so the exhibition item connects the artworks and the catalogue.</p>
+<p>The first entry, <code>CAT001</code>, is the exhibition catalogue of the exhibition <code>EXH001</code> (“BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999”), DNB record <a href="https://d-nb.info/957409494">957409494</a>. The artworks point to the same exhibition with <code>Exhibited at</code>, so the exhibition item connects the artworks and the exhibition catalogue.</p>
 </section>
-<section id="which-catalogue-an-artwork-appears-in-and-where" class="level3">
-<h3 class="anchored" data-anchor-id="which-catalogue-an-artwork-appears-in-and-where">Which catalogue an artwork appears in, and where</h3>
-<p>Each artwork records the catalogue it appears in with an <code>Appears in catalogue</code> statement. For the Baldessari artworks this is <code>CAT001</code>, because that is the catalogue the records were taken from. The statements come from <a href="import/scan-location.csv">import/scan-location.csv</a>, one row per artwork and catalogue (and per page, once pages are known). The columns after <code>catalogue_id</code> are optional. When they are filled in, they let a reviewer check the extraction against the scan. An artwork on several pages has several rows. The loader turns each row into a statement on the artwork (pointing to the catalogue item) with the other columns as qualifiers.</p>
+<section id="which-exhibition-catalogue-an-artwork-appears-in-and-where" class="level3">
+<h3 class="anchored" data-anchor-id="which-exhibition-catalogue-an-artwork-appears-in-and-where">Which exhibition catalogue an artwork appears in, and where</h3>
+<p>Each artwork records the exhibition catalogue it appears in with an <code>Appears in exhibition catalogue</code> statement. For the Baldessari artworks this is <code>CAT001</code>, because that is the one the records were taken from. The statements come from <a href="import/scan-location.csv">import/scan-location.csv</a>, one row per artwork and exhibition catalogue (and per page, once pages are known). The columns after <code>catalogue_id</code> are optional. When they are filled in, they let a reviewer check the extraction against the scan. An artwork on several pages has several rows. The loader turns each row into a statement on the artwork (pointing to the exhibition catalogue item) with the other columns as qualifiers.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 12%">
@@ -2062,7 +2952,7 @@ Note
 <tbody>
 <tr class="odd">
 <td><strong>appears_in_catalogue</strong></td>
-<td>Appears in catalogue / Kommt im Katalog vor</td>
+<td>Appears in exhibition catalogue / Kommt im Ausstellungskatalog vor</td>
 <td>wikibase-item</td>
 <td>artwork</td>
 <td>P1343</td>
@@ -2077,7 +2967,7 @@ Note
 <td>qualifier</td>
 <td></td>
 <td>P3_has_note (E62_String, scan page)</td>
-<td>part_of (Canvas)</td>
+<td></td>
 <td></td>
 </tr>
 <tr class="odd">
@@ -2087,7 +2977,7 @@ Note
 <td>qualifier</td>
 <td></td>
 <td>P3_has_note (E62_String, region)</td>
-<td>FragmentSelector</td>
+<td></td>
 <td></td>
 </tr>
 <tr class="even">
@@ -2143,7 +3033,7 @@ Note
 </tr>
 <tr class="even">
 <td><code>catalogue_id</code></td>
-<td>Appears in catalogue (<code>appears_in_catalogue</code>)</td>
+<td>Appears in exhibition catalogue (<code>appears_in_catalogue</code>)</td>
 <td>ID from <code>catalogue.csv</code></td>
 </tr>
 <tr class="odd">
@@ -2176,16 +3066,138 @@ Note
 <p><strong>Region format.</strong> <code>scan_region</code> uses the W3C Media Fragments syntax <code>xywh=percent:x,y,width,height</code>, for example <code>xywh=percent:10,20,40,8</code>. Percent values refer to the page size, so they stay valid for any image resolution. <code>xywh=pixel:x,y,width,height</code> is also accepted. The same syntax is used by IIIF and the Web Annotation model, so the regions can later be shown on a viewer without conversion. The corners from hOCR (<code>bbox x0 y0 x1 y1</code>) or ALTO (<code>HPOS</code>, <code>VPOS</code>, <code>WIDTH</code>, <code>HEIGHT</code>) have to be converted to x, y, width, height first.</p>
 <p>The rows in <code>scan-location.csv</code> currently only link every artwork to <code>CAT001</code>. Pages, regions, extraction method and review status will be added when the extraction data (plan B) is ready.</p>
 </section>
-<section id="best-practices-for-catalogue-records" class="level3">
-<h3 class="anchored" data-anchor-id="best-practices-for-catalogue-records">Best practices for catalogue records</h3>
+<section id="best-practices-for-exhibition-catalogue-records" class="level3">
+<h3 class="anchored" data-anchor-id="best-practices-for-exhibition-catalogue-records">Best practices for exhibition catalogue records</h3>
 <ol type="1">
 <li><strong>Use Wikidata items</strong>: link to existing Wikidata items for authors and organizations to enable cross-institutional discovery.</li>
 <li><strong>ISBN validation</strong>: ISBN-13 numbers must have a valid check digit. Use the format with hyphens (978-X-XXXX-XXXX-X) for readability.</li>
 <li><strong>Publication dates</strong>: use ISO 8601 (YYYY-MM-DD) where precise dates are available, or just YYYY for year-only precision.</li>
-<li><strong>Multilingual titles</strong>: where a catalogue is published in several languages, add further title statements as monolingual text.</li>
+<li><strong>Multilingual titles</strong>: where an exhibition catalogue is published in several languages, add further title statements as monolingual text.</li>
 <li><strong>URL persistence</strong>: prefer persistent URLs (DOI or similar) over temporary web links for <code>described_at_url</code>.</li>
 </ol>
 </section>
+</section>
+<section id="linked-art-export" class="level2">
+<h2 class="anchored" data-anchor-id="linked-art-export">Linked Art export</h2>
+<p><code>portability/build_linked_art.py</code> writes the CSV data as <a href="https://linked.art/">Linked Art</a> JSON-LD, one file per record, into <code>data-models/linked-art/</code>. For step-by-step instructions see the <a href="../Documentation/linked-art-nanopub.html">guide</a>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Folder</th>
+<th>Records</th>
+<th>Linked Art class</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>object/</code></td>
+<td>artworks, works, natural objects</td>
+<td><code>HumanMadeObject</code> with its <code>Production</code></td>
+</tr>
+<tr class="even">
+<td><code>event/</code></td>
+<td>exhibitions</td>
+<td><code>Activity</code></td>
+</tr>
+<tr class="odd">
+<td><code>set/</code></td>
+<td>the objects shown in an exhibition</td>
+<td><code>Set</code></td>
+</tr>
+<tr class="even">
+<td><code>text/</code></td>
+<td>exhibition catalogues</td>
+<td><code>LinguisticObject</code></td>
+</tr>
+<tr class="odd">
+<td><code>image/</code></td>
+<td>visual content of artworks with an Iconclass notation</td>
+<td><code>VisualItem</code></td>
+</tr>
+<tr class="even">
+<td><code>person/</code>, <code>group/</code>, <code>place/</code>, <code>concept/</code></td>
+<td>persons, organizations, places, materials and object types</td>
+<td><code>Person</code>, <code>Group</code>, <code>Place</code>, <code>Material</code>, <code>Type</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code>python data-models/portability/build_linked_art.py</code></pre>
+<p>Before anything is written, every record is validated against the official <a href="https://linked.art/api/1.0/schema_docs/">Linked Art 1.0 JSON schemas</a>, and every link between records is checked. A property that the script does not know stops the export, so a new property cannot be left out by accident. The schemas are downloaded once and kept in <code>local/linked-art-schema/</code>.</p>
+<p>Points to know:</p>
+<ul>
+<li><strong>Dates.</strong> A year becomes the span from 1 January to 31 December, a range runs from the start of its first year to the end of its last. The date as printed is the name of the time span.</li>
+<li><strong>Details of a showing.</strong> Catalogue number, page, title as exhibited and note are recorded on an embedded activity (<code>used_for</code>) that is part of the exhibition.</li>
+<li><strong>Appears in exhibition catalogue.</strong> The schemas allow only embedded text here, not a link, so the export writes a bibliography statement.</li>
+<li><strong>Not exported.</strong> Publisher, publication date, subtitle, ISBN, DNB number and web page of an exhibition catalogue have no Linked Art mapping in this model. Scan page, scan region, extraction method and review status describe the work process, not the artwork.</li>
+</ul>
+</section>
+<section id="nanopublication" class="level2">
+<h2 class="anchored" data-anchor-id="nanopublication">Nanopublication</h2>
+<p>A <a href="https://nanopub.net/">nanopublication</a> is a small, citable statement in RDF that carries its own provenance. <code>portability/build_nanopub.py</code> writes one for each exhibition listed in the script, at present only <code>EXH001</code>. It uses the same data and the same CIDOC CRM terms as the <a href="#linked-art-export">Linked Art export</a>. For step-by-step instructions see the <a href="../Documentation/linked-art-nanopub.html#create-the-nanopublication">guide</a>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Content for <code>EXH001</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Assertion</td>
+<td>title, dates, venue, organizer, travelling exhibition, links to Wikidata</td>
+</tr>
+<tr class="even">
+<td>Provenance</td>
+<td>who makes the statement, the sources, and which parts are not named in them</td>
+</tr>
+<tr class="odd">
+<td>Publication info</td>
+<td>creator (ORCID), date, licence (CC0) and, once signed, the signature</td>
+</tr>
+</tbody>
+</table>
+<p>The objects shown are not part of the assertion, because nanopublications are meant to be small.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>python data-models/portability/build_nanopub.py</code></td>
+<td><code>data-models/nanopub/EXH001.trig</code>, an unsigned draft with a temporary address</td>
+</tr>
+<tr class="even">
+<td>the same with <code>--setup</code></td>
+<td>creates the signing key, needed once per person</td>
+</tr>
+<tr class="odd">
+<td>the same with <code>--publish-test</code></td>
+<td>signs the draft, sends it to the test server and keeps the signed copy in <code>data-models/nanopub/test/</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Signing key.</strong> It is stored in <code>.nanopub</code> in the home folder. The private key <code>id_rsa</code> must not be shared or added to the repository.</li>
+<li><strong>Address.</strong> Signing gives the nanopublication an address that contains a checksum of its content. Every change to the data therefore gives a new address.</li>
+<li><strong>Test copies</strong> are marked as <code>npx:ExampleNanopub</code>. Their address works on the <a href="https://test.registry.knowledgepixels.com/np/">test server</a> only.</li>
+<li><strong>Final publication.</strong> The script has no option for it. A published nanopublication can be retracted or superseded, but not changed, so the exhibition records have to be final and the Linked Art records online first.</li>
+</ul>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">Related standards and references</h2>
@@ -2918,7 +3930,8 @@ Note
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -2927,8 +3940,69 @@ Note
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -2942,6 +4016,7 @@ Note
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -3104,44 +4179,54 @@ Note
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -3240,6 +4325,9 @@ Note
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
@@ -3250,7 +4338,7 @@ Note
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/edit/main/data-models/data-models.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/479fc85">479fc85</a></p>
+<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/dd8dbdd">dd8dbdd</a></p>
 </div>
   </div>
 </footer>

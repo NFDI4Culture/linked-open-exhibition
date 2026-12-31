@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.19">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -76,14 +76,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../../">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-172ba59bd5e0b52282274ba0c0cc16fc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-48eea8e06ff06eb442a2daacfce5ac08.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -116,19 +117,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">Linked Open Exhibition</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -178,6 +178,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="../../data-models/portability/er-model.html">
  <span class="dropdown-text">Portability: ER Model, DTD, SQL</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../Documentation/linked-art-nanopub.html">
+ <span class="dropdown-text">Guide: Linked Art and Nanopublications</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -215,6 +219,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -223,7 +228,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -232,10 +237,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#paths-and-shared-code" id="toc-paths-and-shared-code" class="nav-link" data-scroll-target="#paths-and-shared-code">Paths and shared code</a></li>
   <li><a href="#ocr" id="toc-ocr" class="nav-link" data-scroll-target="#ocr">1. OCR</a></li>
   <li><a href="#ocr-quality" id="toc-ocr-quality" class="nav-link" data-scroll-target="#ocr-quality">2. OCR quality</a></li>
-  <li><a href="#text-and-chunks" id="toc-text-and-chunks" class="nav-link" data-scroll-target="#text-and-chunks">3. Text and chunks</a></li>
+  <li><a href="#text-blocks" id="toc-text-blocks" class="nav-link" data-scroll-target="#text-blocks">3. Text blocks</a></li>
   <li><a href="#extract-entries-with-the-llm" id="toc-extract-entries-with-the-llm" class="nav-link" data-scroll-target="#extract-entries-with-the-llm">4. Extract entries with the LLM</a></li>
-  <li><a href="#clean-up-and-merge-duplicates" id="toc-clean-up-and-merge-duplicates" class="nav-link" data-scroll-target="#clean-up-and-merge-duplicates">5. Clean up and merge duplicates</a></li>
-  <li><a href="#source-page" id="toc-source-page" class="nav-link" data-scroll-target="#source-page">6. Source page</a></li>
+  <li><a href="#clean-up" id="toc-clean-up" class="nav-link" data-scroll-target="#clean-up">5. Clean up</a></li>
+  <li><a href="#source-region-and-check-against-the-print" id="toc-source-region-and-check-against-the-print" class="nav-link" data-scroll-target="#source-region-and-check-against-the-print">6. Source region and check against the print</a></li>
   <li><a href="#artists-object-types-and-materials" id="toc-artists-object-types-and-materials" class="nav-link" data-scroll-target="#artists-object-types-and-materials">7. Artists, object types and materials</a></li>
   <li><a href="#write-the-csvs" id="toc-write-the-csvs" class="nav-link" data-scroll-target="#write-the-csvs">8. Write the CSVs</a></li>
   <li><a href="#validate" id="toc-validate" class="nav-link" data-scroll-target="#validate">9. Validate</a></li>
@@ -245,7 +250,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="toc-actions"><ul><li><a href="https://github.dev/NFDI4Culture/linked-open-exhibition/blob/main/catalogues/catalogue-extraction/catalogue-ocr-llm-extraction.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -313,14 +318,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>How it works</strong></p>
 <ol type="1">
 <li><strong>OCR</strong>: Tesseract reads the page images and writes plain text plus hOCR (text with page positions).</li>
-<li><strong>Chunking</strong>: the text is cut into overlapping chunks of about 800 words, with page numbers tracked.</li>
-<li><strong>Extraction</strong>: a local LLM (via <a href="https://ollama.com">Ollama</a>) finds the catalogue entries in each chunk and returns them as JSON. Every chunk and every raw reply is saved, so a missed or wrong entry can be traced back to the exact text the model saw.</li>
-<li><strong>Clean-up</strong>: duplicates from the chunk overlap are merged, each entry is matched to its PDF page, and artist details are looked up on Wikidata.</li>
+<li><strong>Blocks</strong>: the OCR’s positions and type sizes are used to pick out the blocks of small type on each page (captions and list entries), leaving out the running text. Each block keeps its page and its position.</li>
+<li><strong>Extraction</strong>: a local LLM (via <a href="https://ollama.com">Ollama</a>) reads one block at a time and returns the artwork entries in it as JSON. It never sees the running text or another page, so an entry’s values can only come from its own block. Every block and every raw reply is saved, so a missed or wrong entry can be traced back to the exact text the model saw.</li>
+<li><strong>Clean-up</strong>: values are normalised and checked against the block they came from, and artist details are looked up on Wikidata. Entries are never merged: the same work printed on two pages gives two rows, each marked for review.</li>
 <li><strong>Output and validation</strong>: the data-model CSV and a QuickStatements CSV are written. Rows that need a human check are marked <code>[?]</code> in <code>notes</code>.</li>
 <li><strong>Review (optional)</strong>: a browser app shows each entry next to its page, with the extracted values boxed, for correcting, adding or deleting entries.</li>
 </ol>
-<p>Nothing is sent to an external AI service. The only network access is to Wikidata, for artist details, and that can be turned off.</p>
-<p><strong>To run it on a new catalogue:</strong> check the setup (below), edit the <strong>Parameters</strong> cell, then <em>Run All</em>. If a run is interrupted, run it again: OCR results and finished LLM chunks are reused.</p>
+<p>With the default settings (local Ollama), nothing is sent to an external AI service. The only network access is to Wikidata, for artist details, and that can be turned off.</p>
+<p><strong>To run it on a new catalogue:</strong> check the setup (below), edit the <strong>Parameters</strong> cell, then <em>Run All</em>. If a run is interrupted, run it again: OCR results and finished LLM blocks are reused.</p>
 <p><strong>Setup (once per computer)</strong></p>
 <table class="caption-top table">
 <thead>
@@ -396,15 +401,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="co"># ── LLM ──────────────────────────────────────────────────────────────────────</span></span>
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>ollama_model  <span class="op">=</span> <span class="st">"qwen2.5:14b"</span></span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>ollama_url    <span class="op">=</span> <span class="st">"http://localhost:11434"</span></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>chunk_words   <span class="op">=</span> <span class="dv">800</span>      <span class="co"># words per chunk sent to the LLM</span></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>overlap_words <span class="op">=</span> <span class="dv">100</span>      <span class="co"># words repeated between chunks, so entries on a boundary aren't cut</span></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>max_chunks    <span class="op">=</span> <span class="va">None</span>     <span class="co"># e.g. 5 for a quick test run; None = whole catalogue</span></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Wikidata ─────────────────────────────────────────────────────────────────</span></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>use_wikidata <span class="op">=</span> <span class="va">True</span>      <span class="co"># look up artist details (cached, so re-runs work offline)</span></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Review ───────────────────────────────────────────────────────────────────</span></span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>open_review_app <span class="op">=</span> <span class="va">False</span>  <span class="co"># True = open the review app (section 11) when the run finishes</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>llm_api_key_env <span class="op">=</span> <span class="st">""</span>     <span class="co"># "" = local Ollama. To use a hosted OpenAI-compatible service instead (this SENDS THE OCR TEXT</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>                         <span class="co"># to that service), name the environment variable (or .env entry) that holds its key, e.g.</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>                         <span class="co"># "OPENROUTER_API_KEY" with ollama_url = "https://openrouter.ai/api/v1" and</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>                         <span class="co"># ollama_model = a model ID of that service</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>max_blocks    <span class="op">=</span> <span class="va">None</span>     <span class="co"># e.g. 5 for a quick test run; None = whole catalogue</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Layout ───────────────────────────────────────────────────────────────────</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>caption_size_ratio <span class="op">=</span> <span class="fl">0.85</span>   <span class="co"># entries are looked for in text set smaller than the running text: lines whose type</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>                            <span class="co"># size is at most this share of the body type size. 0 = use all text (for catalogues</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>                            <span class="co"># that print their entries in body-size type, or that have no running text)</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>block_gap          <span class="op">=</span> <span class="fl">2.0</span>    <span class="co"># lines further apart than this many line heights start a new block</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Wikidata ─────────────────────────────────────────────────────────────────</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>use_wikidata <span class="op">=</span> <span class="va">True</span>      <span class="co"># look up artist details (cached, so re-runs work offline)</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="co"># ── Review ───────────────────────────────────────────────────────────────────</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>open_review_app <span class="op">=</span> <span class="va">False</span>  <span class="co"># True = open the review app (section 11) when the run finishes</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="check-the-setup" class="level2">
@@ -412,44 +425,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Stops with a list of what’s missing and how to install it. The spell checker is optional: without it the OCR quality score is skipped.</p>
 <div id="cell-04" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> shutil</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> subprocess</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> urllib.request</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>problems <span class="op">=</span> []</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> need(binary, how):</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> shutil.which(binary):</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">True</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    problems.append(<span class="ss">f"</span><span class="sc">{</span>binary<span class="sc">}</span><span class="ss"> not found: </span><span class="sc">{</span>how<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">False</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>need(<span class="st">"pdftoppm"</span>, <span class="st">"Linux: sudo apt install poppler-utils · macOS: brew install poppler"</span>)</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> need(<span class="st">"tesseract"</span>, <span class="st">"Linux: sudo apt install tesseract-ocr · macOS: brew install tesseract tesseract-lang"</span>):</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    installed <span class="op">=</span> subprocess.run([<span class="st">"tesseract"</span>, <span class="st">"--list-langs"</span>], capture_output<span class="op">=</span><span class="va">True</span>, text<span class="op">=</span><span class="va">True</span>).stdout.split()[<span class="dv">1</span>:]</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    missing_langs <span class="op">=</span> [lang <span class="cf">for</span> lang <span class="kw">in</span> ocr_languages.split(<span class="st">"+"</span>) <span class="cf">if</span> lang <span class="kw">not</span> <span class="kw">in</span> installed]</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> missing_langs:   <span class="co"># only fatal if OCR has to run (checked in section 1)</span></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"WARNING: Tesseract language data missing for </span><span class="sc">{</span>missing_langs<span class="sc">}</span><span class="ss">: "</span></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>              <span class="ss">f"Linux: sudo apt install </span><span class="sc">{</span><span class="st">' '</span><span class="sc">.</span>join(<span class="st">'tesseract-ocr-'</span> <span class="op">+</span> l <span class="cf">for</span> l <span class="kw">in</span> missing_langs)<span class="sc">}</span><span class="ss"> · macOS: brew install tesseract-lang"</span>)</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="im">import</span> bs4, lxml  <span class="co"># noqa: F401</span></span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ImportError</span>:</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    problems.append(<span class="st">"Python packages missing: pip install beautifulsoup4 lxml"</span>)</span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> urllib.request.urlopen(<span class="ss">f"</span><span class="sc">{</span>ollama_url<span class="sc">}</span><span class="ss">/api/tags"</span>, timeout<span class="op">=</span><span class="dv">10</span>) <span class="im">as</span> r:</span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>        models <span class="op">=</span> {m[<span class="st">"name"</span>] <span class="cf">for</span> m <span class="kw">in</span> json.load(r)[<span class="st">"models"</span>]}</span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> ollama_model <span class="kw">not</span> <span class="kw">in</span> models <span class="kw">and</span> <span class="ss">f"</span><span class="sc">{</span>ollama_model<span class="sc">}</span><span class="ss">:latest"</span> <span class="kw">not</span> <span class="kw">in</span> models:</span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>        problems.append(<span class="ss">f"Ollama model '</span><span class="sc">{</span>ollama_model<span class="sc">}</span><span class="ss">' not downloaded: ollama pull </span><span class="sc">{</span>ollama_model<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">OSError</span>:</span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    problems.append(<span class="ss">f"Ollama is not running at </span><span class="sc">{</span>ollama_url<span class="sc">}</span><span class="ss">: install it from https://ollama.com and start it"</span>)</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> problems:</span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="st">"Setup incomplete:</span><span class="ch">\n</span><span class="st">  - "</span> <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">  - "</span>.join(problems))</span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>have_aspell <span class="op">=</span> <span class="bu">bool</span>(shutil.which(<span class="st">"aspell"</span>))</span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Setup OK."</span> <span class="op">+</span> (<span class="st">""</span> <span class="cf">if</span> have_aspell <span class="cf">else</span> <span class="st">" (aspell not found: the OCR quality score will be skipped)"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> shutil</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> subprocess</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> urllib.request</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>problems <span class="op">=</span> []</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> need(binary, how):</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> shutil.which(binary):</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">True</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    problems.append(<span class="ss">f"</span><span class="sc">{</span>binary<span class="sc">}</span><span class="ss"> not found: </span><span class="sc">{</span>how<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">False</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>need(<span class="st">"pdftoppm"</span>, <span class="st">"Linux: sudo apt install poppler-utils · macOS: brew install poppler"</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> need(<span class="st">"tesseract"</span>, <span class="st">"Linux: sudo apt install tesseract-ocr · macOS: brew install tesseract tesseract-lang"</span>):</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    installed <span class="op">=</span> subprocess.run([<span class="st">"tesseract"</span>, <span class="st">"--list-langs"</span>], capture_output<span class="op">=</span><span class="va">True</span>, text<span class="op">=</span><span class="va">True</span>).stdout.split()[<span class="dv">1</span>:]</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    missing_langs <span class="op">=</span> [lang <span class="cf">for</span> lang <span class="kw">in</span> ocr_languages.split(<span class="st">"+"</span>) <span class="cf">if</span> lang <span class="kw">not</span> <span class="kw">in</span> installed]</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> missing_langs:   <span class="co"># only fatal if OCR has to run (checked in section 1)</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"WARNING: Tesseract language data missing for </span><span class="sc">{</span>missing_langs<span class="sc">}</span><span class="ss">: "</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>              <span class="ss">f"Linux: sudo apt install </span><span class="sc">{</span><span class="st">' '</span><span class="sc">.</span>join(<span class="st">'tesseract-ocr-'</span> <span class="op">+</span> l <span class="cf">for</span> l <span class="kw">in</span> missing_langs)<span class="sc">}</span><span class="ss"> · macOS: brew install tesseract-lang"</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="im">import</span> bs4, lxml  <span class="co"># noqa: F401</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">ImportError</span>:</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    problems.append(<span class="st">"Python packages missing: pip install beautifulsoup4 lxml"</span>)</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> llm_api_key_env:   <span class="co"># hosted OpenAI-compatible service: only the key can be checked here</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>        <span class="im">from</span> dotenv <span class="im">import</span> find_dotenv, load_dotenv</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>        load_dotenv(find_dotenv(usecwd<span class="op">=</span><span class="va">True</span>))   <span class="co"># the repository's .env, if there is one</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">ImportError</span>:</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>        <span class="cf">pass</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> os.environ.get(llm_api_key_env):</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>        problems.append(<span class="ss">f"</span><span class="sc">{</span>llm_api_key_env<span class="sc">}</span><span class="ss"> is not set: export it, or add it to the repository's .env file"</span>)</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> urllib.request.urlopen(<span class="ss">f"</span><span class="sc">{</span>ollama_url<span class="sc">}</span><span class="ss">/api/tags"</span>, timeout<span class="op">=</span><span class="dv">10</span>) <span class="im">as</span> r:</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>            models <span class="op">=</span> {m[<span class="st">"name"</span>] <span class="cf">for</span> m <span class="kw">in</span> json.load(r)[<span class="st">"models"</span>]}</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> ollama_model <span class="kw">not</span> <span class="kw">in</span> models <span class="kw">and</span> <span class="ss">f"</span><span class="sc">{</span>ollama_model<span class="sc">}</span><span class="ss">:latest"</span> <span class="kw">not</span> <span class="kw">in</span> models:</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>            problems.append(<span class="ss">f"Ollama model '</span><span class="sc">{</span>ollama_model<span class="sc">}</span><span class="ss">' not downloaded: ollama pull </span><span class="sc">{</span>ollama_model<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">OSError</span>:</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>        problems.append(<span class="ss">f"Ollama is not running at </span><span class="sc">{</span>ollama_url<span class="sc">}</span><span class="ss">: install it from https://ollama.com and start it"</span>)</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> problems:</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="st">"Setup incomplete:</span><span class="ch">\n</span><span class="st">  - "</span> <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">  - "</span>.join(problems))</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>have_aspell <span class="op">=</span> <span class="bu">bool</span>(shutil.which(<span class="st">"aspell"</span>))</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Setup OK."</span> <span class="op">+</span> (<span class="st">""</span> <span class="cf">if</span> have_aspell <span class="cf">else</span> <span class="st">" (aspell not found: the OCR quality score will be skipped)"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="paths-and-shared-code" class="level2">
@@ -460,45 +483,47 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> difflib</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> hashlib</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> urllib.parse</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> bs4 <span class="im">import</span> BeautifulSoup, XMLParsedAsHTMLWarning</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>, category<span class="op">=</span>XMLParsedAsHTMLWarning)   <span class="co"># hOCR is XHTML; lxml's HTML parser is intended</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>pdf_path <span class="op">=</span> Path(catalogue_pdf).expanduser().resolve()</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> pdf_path.exists():</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(<span class="ss">f"Catalogue PDF not found: </span><span class="sc">{</span>pdf_path<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>stem <span class="op">=</span> pdf_path.stem</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>out  <span class="op">=</span> Path(output_dir).expanduser().resolve() <span class="cf">if</span> output_dir <span class="cf">else</span> pdf_path.with_name(<span class="ss">f"</span><span class="sc">{</span>stem<span class="sc">}</span><span class="ss">-output"</span>)</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>out.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>PAGES_DIR     <span class="op">=</span> out <span class="op">/</span> <span class="st">"pages"</span></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>OCR_TXT       <span class="op">=</span> out <span class="op">/</span> <span class="ss">f"</span><span class="sc">{</span>stem<span class="sc">}</span><span class="ss">.txt"</span></span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>OCR_HOCR      <span class="op">=</span> out <span class="op">/</span> <span class="ss">f"</span><span class="sc">{</span>stem<span class="sc">}</span><span class="ss">.hocr"</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>LLM_LOG       <span class="op">=</span> out <span class="op">/</span> <span class="ss">f"</span><span class="sc">{</span>stem<span class="sc">}</span><span class="ss">-llm-log.json"</span>          <span class="co"># every chunk, its pages and the raw LLM reply</span></span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>OUT_CSV       <span class="op">=</span> out <span class="op">/</span> <span class="ss">f"</span><span class="sc">{</span>stem<span class="sc">}</span><span class="ss">-artworks.csv"</span>          <span class="co"># data-model CSV (main output)</span></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>OUT_QS        <span class="op">=</span> out <span class="op">/</span> <span class="ss">f"</span><span class="sc">{</span>stem<span class="sc">}</span><span class="ss">-quickstatements.csv"</span>   <span class="co"># Wikidata P-number columns</span></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>WIKIDATA_CACHE <span class="op">=</span> out <span class="op">/</span> <span class="st">"wikidata-cache.json"</span></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_repo_root():</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> d <span class="kw">in</span> [Path.cwd(), <span class="op">*</span>Path.cwd().parents]:</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (d <span class="op">/</span> <span class="st">"scripts"</span> <span class="op">/</span> <span class="st">"extract_artworks.py"</span>).exists():</span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> d</span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(<span class="st">"scripts/extract_artworks.py not found: open this notebook from inside the linked-open-exhibition repository"</span>)</span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>REPO_ROOT <span class="op">=</span> find_repo_root()</span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(REPO_ROOT <span class="op">/</span> <span class="st">"scripts"</span>))</span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> extract_artworks <span class="im">import</span> CSV_COLUMNS  <span class="co"># noqa: E402</span></span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> validate_csv <span class="im">import</span> validate         <span class="co"># noqa: E402</span></span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> stem <span class="op">!=</span> <span class="st">"baldessari-sprengel"</span> <span class="kw">and</span> exhibition_qid <span class="op">==</span> <span class="st">"Q141747732"</span>:</span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"WARNING: the exhibition parameters are still the Baldessari example. Update them for this catalogue.</span><span class="ch">\n</span><span class="st">"</span>)</span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Catalogue : </span><span class="sc">{</span>pdf_path<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Output    : </span><span class="sc">{</span>out<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statistics</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> urllib.parse</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> warnings</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> bs4 <span class="im">import</span> BeautifulSoup, XMLParsedAsHTMLWarning</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>warnings.filterwarnings(<span class="st">"ignore"</span>, category<span class="op">=</span>XMLParsedAsHTMLWarning)   <span class="co"># hOCR is XHTML; lxml's HTML parser is intended</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>pdf_path <span class="op">=</span> Path(catalogue_pdf).expanduser().resolve()</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> pdf_path.exists():</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(<span class="ss">f"Catalogue PDF not found: </span><span class="sc">{</span>pdf_path<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>stem <span class="op">=</span> pdf_path.stem</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>out  <span class="op">=</span> Path(output_dir).expanduser().resolve() <span class="cf">if</span> output_dir <span class="cf">else</span> pdf_path.with_name(<span class="ss">f"</span><span class="sc">{</span>stem<span class="sc">}</span><span class="ss">-output"</span>)</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>out.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>PAGES_DIR     <span class="op">=</span> out <span class="op">/</span> <span class="st">"pages"</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>OCR_TXT       <span class="op">=</span> out <span class="op">/</span> <span class="ss">f"</span><span class="sc">{</span>stem<span class="sc">}</span><span class="ss">.txt"</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>OCR_HOCR      <span class="op">=</span> out <span class="op">/</span> <span class="ss">f"</span><span class="sc">{</span>stem<span class="sc">}</span><span class="ss">.hocr"</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>LLM_LOG       <span class="op">=</span> out <span class="op">/</span> <span class="ss">f"</span><span class="sc">{</span>stem<span class="sc">}</span><span class="ss">-llm-log.json"</span>          <span class="co"># every block, its page and position, and the raw LLM reply</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>OUT_CSV       <span class="op">=</span> out <span class="op">/</span> <span class="ss">f"</span><span class="sc">{</span>stem<span class="sc">}</span><span class="ss">-artworks.csv"</span>          <span class="co"># data-model CSV (main output)</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>OUT_QS        <span class="op">=</span> out <span class="op">/</span> <span class="ss">f"</span><span class="sc">{</span>stem<span class="sc">}</span><span class="ss">-quickstatements.csv"</span>   <span class="co"># Wikidata P-number columns</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>OUT_REGIONS   <span class="op">=</span> out <span class="op">/</span> <span class="ss">f"</span><span class="sc">{</span>stem<span class="sc">}</span><span class="ss">-regions.csv"</span>           <span class="co"># for each row of the main CSV: page, position and text of its block</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>WIKIDATA_CACHE <span class="op">=</span> out <span class="op">/</span> <span class="st">"wikidata-cache.json"</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_repo_root():</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> d <span class="kw">in</span> [Path.cwd(), <span class="op">*</span>Path.cwd().parents]:</span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (d <span class="op">/</span> <span class="st">"scripts"</span> <span class="op">/</span> <span class="st">"extract_artworks.py"</span>).exists():</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> d</span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(<span class="st">"scripts/extract_artworks.py not found: open this notebook from inside the linked-open-exhibition repository"</span>)</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>REPO_ROOT <span class="op">=</span> find_repo_root()</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(REPO_ROOT <span class="op">/</span> <span class="st">"scripts"</span>))</span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> extract_artworks <span class="im">import</span> CSV_COLUMNS  <span class="co"># noqa: E402</span></span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> validate_csv <span class="im">import</span> validate         <span class="co"># noqa: E402</span></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> stem <span class="op">!=</span> <span class="st">"baldessari-sprengel"</span> <span class="kw">and</span> exhibition_qid <span class="op">==</span> <span class="st">"Q141747732"</span>:</span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"WARNING: the exhibition parameters are still the Baldessari example. Update them for this catalogue.</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Catalogue : </span><span class="sc">{</span>pdf_path<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Output    : </span><span class="sc">{</span>out<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="ocr" class="level2">
@@ -566,158 +591,179 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>quality_score <span class="op">=</span> ocr_quality() <span class="cf">if</span> have_aspell <span class="cf">else</span> <span class="va">None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="text-and-chunks" class="level2">
-<h2 class="anchored" data-anchor-id="text-and-chunks">3. Text and chunks</h2>
-<p>Reads the hOCR in Tesseract’s own reading order (block, then paragraph, then line), which keeps multi-column pages in the right order. Line breaks are kept, because they help the LLM see where one entry ends and the next begins. The text is then cut into chunks of about <code>chunk_words</code> words, each overlapping the previous one by <code>overlap_words</code> words. Each chunk records which PDF pages it covers.</p>
+<section id="text-blocks" class="level2">
+<h2 class="anchored" data-anchor-id="text-blocks">3. Text blocks</h2>
+<p>Reads every line of the hOCR with its position and type size, then groups the lines of each page into blocks: lines in the same column that are no more than <code>block_gap</code> line heights apart. In a catalogue with essays, the entries are the captions and lists set in smaller type, so only lines at most <code>caption_size_ratio</code> of the body type size are used. The body size is the usual size of the long lines in the whole document. Set <code>caption_size_ratio = 0</code> to use all text.</p>
+<p>Each block keeps its PDF page and its position on the page (<code>bbox</code>, in the pixels of the page image), so every extracted entry can be traced back to where it is printed. Blocks never cross a page.</p>
 <div id="cell-12" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>LINE_CLASSES <span class="op">=</span> [<span class="st">"ocr_line"</span>, <span class="st">"ocr_caption"</span>, <span class="st">"ocr_header"</span>, <span class="st">"ocr_textfloat"</span>]</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> read_hocr():</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Returns {page number: [paragraph, …]}, each paragraph a list of lines."""</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    soup <span class="op">=</span> BeautifulSoup(OCR_HOCR.read_bytes(), <span class="st">"lxml"</span>)</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    pages <span class="op">=</span> {}</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> page_no, page <span class="kw">in</span> <span class="bu">enumerate</span>(soup.find_all(<span class="st">"div"</span>, class_<span class="op">=</span><span class="st">"ocr_page"</span>), start<span class="op">=</span><span class="dv">1</span>):</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        paragraphs <span class="op">=</span> []</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> par <span class="kw">in</span> page.find_all(<span class="st">"p"</span>, class_<span class="op">=</span><span class="st">"ocr_par"</span>):</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>            lines <span class="op">=</span> []</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> line <span class="kw">in</span> par.find_all(<span class="st">"span"</span>, class_<span class="op">=</span>LINE_CLASSES):</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>                text <span class="op">=</span> <span class="st">" "</span>.join(w.get_text(strip<span class="op">=</span><span class="va">True</span>) <span class="cf">for</span> w <span class="kw">in</span> line.find_all(<span class="st">"span"</span>, class_<span class="op">=</span><span class="st">"ocrx_word"</span>)).strip()</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> text:</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>                    lines.append(text)</span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> lines:</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>                paragraphs.append(lines)</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        pages[page_no] <span class="op">=</span> paragraphs</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> read_hocr():</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Returns {page number: [line, …]}, each line {"text", "bbox": (x0, y0, x1, y1), "size": type size or None}."""</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    soup <span class="op">=</span> BeautifulSoup(OCR_HOCR.read_bytes(), <span class="st">"lxml"</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    pages <span class="op">=</span> {}</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> page_no, page <span class="kw">in</span> <span class="bu">enumerate</span>(soup.find_all(<span class="st">"div"</span>, class_<span class="op">=</span><span class="st">"ocr_page"</span>), start<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        lines <span class="op">=</span> []</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> line <span class="kw">in</span> page.find_all(<span class="st">"span"</span>, class_<span class="op">=</span>LINE_CLASSES):</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>            text <span class="op">=</span> <span class="st">" "</span>.join(w.get_text(strip<span class="op">=</span><span class="va">True</span>) <span class="cf">for</span> w <span class="kw">in</span> line.find_all(<span class="st">"span"</span>, class_<span class="op">=</span><span class="st">"ocrx_word"</span>)).strip()</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>            box <span class="op">=</span> re.search(<span class="vs">r"bbox </span><span class="kw">(</span><span class="dv">\d</span><span class="op">+</span><span class="kw">)</span><span class="vs"> </span><span class="kw">(</span><span class="dv">\d</span><span class="op">+</span><span class="kw">)</span><span class="vs"> </span><span class="kw">(</span><span class="dv">\d</span><span class="op">+</span><span class="kw">)</span><span class="vs"> </span><span class="kw">(</span><span class="dv">\d</span><span class="op">+</span><span class="kw">)</span><span class="vs">"</span>, line.get(<span class="st">"title"</span>, <span class="st">""</span>))</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>            size <span class="op">=</span> re.search(<span class="vs">r"x_size </span><span class="kw">(</span><span class="pp">[</span><span class="dv">\d</span><span class="pp">.]</span><span class="op">+</span><span class="kw">)</span><span class="vs">"</span>, line.get(<span class="st">"title"</span>, <span class="st">""</span>))</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> text <span class="kw">and</span> box:</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>                lines.append({<span class="st">"text"</span>: text, <span class="st">"bbox"</span>: <span class="bu">tuple</span>(<span class="bu">map</span>(<span class="bu">int</span>, box.groups())),</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>                              <span class="st">"size"</span>: <span class="bu">float</span>(size.group(<span class="dv">1</span>)) <span class="cf">if</span> size <span class="cf">else</span> <span class="va">None</span>})</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        pages[page_no] <span class="op">=</span> lines</span>
 <span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pages</span>
 <span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_chunks(pages, size, overlap):</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Groups lines into chunks of about `size` words. Returns [{"text", "pages"}]."""</span></span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    units <span class="op">=</span> []                                  <span class="co"># (page, line); "" marks a paragraph break</span></span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> page_no, paragraphs <span class="kw">in</span> pages.items():</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>        units.append((page_no, <span class="ss">f"[page </span><span class="sc">{</span>page_no<span class="sc">}</span><span class="ss">]"</span>))</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> lines <span class="kw">in</span> paragraphs:</span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>            units <span class="op">+=</span> [(page_no, line) <span class="cf">for</span> line <span class="kw">in</span> lines] <span class="op">+</span> [(page_no, <span class="st">""</span>)]</span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    chunks, current, n_words <span class="op">=</span> [], [], <span class="dv">0</span></span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> unit <span class="kw">in</span> units:</span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>        current.append(unit)</span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>        n_words <span class="op">+=</span> <span class="bu">len</span>(unit[<span class="dv">1</span>].split())</span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> n_words <span class="op">&gt;=</span> size:</span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>            chunks.append(current)</span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>            tail, tail_words <span class="op">=</span> [], <span class="dv">0</span>             <span class="co"># carry the last `overlap` words into the next chunk</span></span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> u <span class="kw">in</span> <span class="bu">reversed</span>(current):</span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> tail_words <span class="op">&gt;=</span> overlap:</span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">break</span></span>
-<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>                tail.insert(<span class="dv">0</span>, u)</span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>                tail_words <span class="op">+=</span> <span class="bu">len</span>(u[<span class="dv">1</span>].split())</span>
-<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>            current, n_words <span class="op">=</span> tail, tail_words</span>
-<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">any</span>(line <span class="cf">for</span> _, line <span class="kw">in</span> current):</span>
-<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>        chunks.append(current)</span>
-<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [{<span class="st">"text"</span>: re.sub(<span class="vs">r"</span><span class="ch">\n</span><span class="op">{3,}</span><span class="vs">"</span>, <span class="st">"</span><span class="ch">\n\n</span><span class="st">"</span>, <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>.join(line <span class="cf">for</span> _, line <span class="kw">in</span> c)).strip(),</span>
-<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>             <span class="st">"pages"</span>: <span class="bu">sorted</span>({p <span class="cf">for</span> p, _ <span class="kw">in</span> c})} <span class="cf">for</span> c <span class="kw">in</span> chunks]</span>
-<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parse_pages(spec, last):</span>
-<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>    wanted <span class="op">=</span> <span class="bu">set</span>()</span>
-<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> part <span class="kw">in</span> <span class="bu">filter</span>(<span class="va">None</span>, (x.strip() <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">str</span>(spec).split(<span class="st">","</span>))):</span>
-<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>        a, _, b <span class="op">=</span> part.partition(<span class="st">"-"</span>)</span>
-<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>        wanted.update(<span class="bu">range</span>(<span class="bu">int</span>(a), <span class="bu">int</span>(b <span class="kw">or</span> a) <span class="op">+</span> <span class="dv">1</span>))</span>
-<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> wanted <span class="kw">or</span> <span class="bu">set</span>(<span class="bu">range</span>(<span class="dv">1</span>, last <span class="op">+</span> <span class="dv">1</span>))</span>
-<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>pages <span class="op">=</span> read_hocr()</span>
-<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>page_texts <span class="op">=</span> {p: <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>.join(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>.join(lines) <span class="cf">for</span> lines <span class="kw">in</span> paras) <span class="cf">for</span> p, paras <span class="kw">in</span> pages.items()}</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_blocks(page_no, lines, max_size):</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Groups a page's lines into blocks: same column, and at most block_gap line heights apart."""</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    blocks <span class="op">=</span> []</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    small <span class="op">=</span> [l <span class="cf">for</span> l <span class="kw">in</span> lines <span class="cf">if</span> max_size <span class="kw">is</span> <span class="va">None</span> <span class="kw">or</span> (l[<span class="st">"size"</span>] <span class="kw">or</span> <span class="dv">0</span>) <span class="op">&lt;=</span> max_size]</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> <span class="bu">sorted</span>(small, key<span class="op">=</span><span class="kw">lambda</span> l: (l[<span class="st">"bbox"</span>][<span class="dv">1</span>], l[<span class="st">"bbox"</span>][<span class="dv">0</span>])):</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>        x0, y0, x1, y1 <span class="op">=</span> line[<span class="st">"bbox"</span>]</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>        height <span class="op">=</span> line[<span class="st">"size"</span>] <span class="kw">or</span> (y1 <span class="op">-</span> y0)</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>        home <span class="op">=</span> <span class="bu">next</span>((b <span class="cf">for</span> b <span class="kw">in</span> <span class="bu">reversed</span>(blocks)</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>                     <span class="cf">if</span> <span class="bu">min</span>(x1, b[<span class="st">"bbox"</span>][<span class="dv">2</span>]) <span class="op">&gt;</span> <span class="bu">max</span>(x0, b[<span class="st">"bbox"</span>][<span class="dv">0</span>])               <span class="co"># overlaps the block's column</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>                     <span class="kw">and</span> y0 <span class="op">-</span> b[<span class="st">"lines"</span>][<span class="op">-</span><span class="dv">1</span>][<span class="st">"bbox"</span>][<span class="dv">3</span>] <span class="op">&lt;=</span> block_gap <span class="op">*</span> height), <span class="va">None</span>)   <span class="co"># and is close below it</span></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> home:</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>            home[<span class="st">"lines"</span>].append(line)</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>            bx0, by0, bx1, by1 <span class="op">=</span> home[<span class="st">"bbox"</span>]</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>            home[<span class="st">"bbox"</span>] <span class="op">=</span> (<span class="bu">min</span>(bx0, x0), <span class="bu">min</span>(by0, y0), <span class="bu">max</span>(bx1, x1), <span class="bu">max</span>(by1, y1))</span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>            blocks.append({<span class="st">"page"</span>: page_no, <span class="st">"bbox"</span>: line[<span class="st">"bbox"</span>], <span class="st">"lines"</span>: [line]})</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> b <span class="kw">in</span> blocks:</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>        b[<span class="st">"text"</span>] <span class="op">=</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>.join(l[<span class="st">"text"</span>] <span class="cf">for</span> l <span class="kw">in</span> b.pop(<span class="st">"lines"</span>))</span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [b <span class="cf">for</span> b <span class="kw">in</span> blocks <span class="cf">if</span> <span class="bu">len</span>(re.findall(<span class="vs">r"</span><span class="pp">[^</span><span class="dv">\W\d</span><span class="pp">_]</span><span class="op">{2,}</span><span class="vs">"</span>, b[<span class="st">"text"</span>])) <span class="op">&gt;=</span> <span class="dv">2</span>]   <span class="co"># drops page numbers and specks</span></span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parse_pages(spec, last):</span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>    wanted <span class="op">=</span> <span class="bu">set</span>()</span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> part <span class="kw">in</span> <span class="bu">filter</span>(<span class="va">None</span>, (x.strip() <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">str</span>(spec).split(<span class="st">","</span>))):</span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>        a, _, b <span class="op">=</span> part.partition(<span class="st">"-"</span>)</span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>        wanted.update(<span class="bu">range</span>(<span class="bu">int</span>(a), <span class="bu">int</span>(b <span class="kw">or</span> a) <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> wanted <span class="kw">or</span> <span class="bu">set</span>(<span class="bu">range</span>(<span class="dv">1</span>, last <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>pages <span class="op">=</span> read_hocr()</span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>long_lines <span class="op">=</span> [l[<span class="st">"size"</span>] <span class="cf">for</span> lines <span class="kw">in</span> pages.values() <span class="cf">for</span> l <span class="kw">in</span> lines <span class="cf">if</span> l[<span class="st">"size"</span>] <span class="kw">and</span> <span class="bu">len</span>(l[<span class="st">"text"</span>].split()) <span class="op">&gt;=</span> <span class="dv">6</span>]</span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>body_size <span class="op">=</span> statistics.median(long_lines) <span class="cf">if</span> long_lines <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>max_size <span class="op">=</span> body_size <span class="op">*</span> caption_size_ratio <span class="cf">if</span> body_size <span class="kw">and</span> caption_size_ratio <span class="cf">else</span> <span class="va">None</span></span>
 <span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>selected <span class="op">=</span> parse_pages(catalogue_pages, <span class="bu">max</span>(pages))</span>
-<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>chunks <span class="op">=</span> make_chunks({p: v <span class="cf">for</span> p, v <span class="kw">in</span> pages.items() <span class="cf">if</span> p <span class="kw">in</span> selected}, chunk_words, overlap_words)</span>
-<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(pages)<span class="sc">}</span><span class="ss"> pages (</span><span class="sc">{</span><span class="bu">len</span>(selected <span class="op">&amp;</span> <span class="bu">set</span>(pages))<span class="sc">}</span><span class="ss"> selected) · "</span></span>
-<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span><span class="bu">sum</span>(<span class="bu">len</span>(page_texts[p].split()) <span class="cf">for</span> p <span class="kw">in</span> selected <span class="op">&amp;</span> <span class="bu">set</span>(pages))<span class="sc">:,}</span><span class="ss"> words · </span><span class="sc">{</span><span class="bu">len</span>(chunks)<span class="sc">}</span><span class="ss"> chunks"</span>)</span>
-<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> max_chunks:</span>
-<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a>    chunks <span class="op">=</span> chunks[:max_chunks]</span>
-<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Test run: only the first </span><span class="sc">{</span><span class="bu">len</span>(chunks)<span class="sc">}</span><span class="ss"> chunks"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>blocks <span class="op">=</span> [b <span class="cf">for</span> p <span class="kw">in</span> <span class="bu">sorted</span>(selected <span class="op">&amp;</span> <span class="bu">set</span>(pages)) <span class="cf">for</span> b <span class="kw">in</span> make_blocks(p, pages[p], max_size)]</span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(pages)<span class="sc">}</span><span class="ss"> pages (</span><span class="sc">{</span><span class="bu">len</span>(selected <span class="op">&amp;</span> <span class="bu">set</span>(pages))<span class="sc">}</span><span class="ss"> selected) · "</span></span>
+<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a>      <span class="op">+</span> (<span class="ss">f"body type size </span><span class="sc">{</span>body_size<span class="sc">:g}</span><span class="ss">, using lines up to </span><span class="sc">{</span>max_size<span class="sc">:g}</span><span class="ss">"</span> <span class="cf">if</span> max_size <span class="cf">else</span> <span class="st">"using all text"</span>)</span>
+<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a>      <span class="op">+</span> <span class="ss">f" · </span><span class="sc">{</span><span class="bu">len</span>(blocks)<span class="sc">}</span><span class="ss"> blocks on </span><span class="sc">{</span><span class="bu">len</span>({b[<span class="st">'page'</span>] <span class="cf">for</span> b <span class="kw">in</span> blocks})<span class="sc">}</span><span class="ss"> pages"</span>)</span>
+<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> blocks:</span>
+<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"No blocks found: try caption_size_ratio = 0 to use all text."</span>)</span>
+<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> max_blocks:</span>
+<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a>    blocks <span class="op">=</span> blocks[:max_blocks]</span>
+<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Test run: only the first </span><span class="sc">{</span><span class="bu">len</span>(blocks)<span class="sc">}</span><span class="ss"> blocks"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="extract-entries-with-the-llm" class="level2">
 <h2 class="anchored" data-anchor-id="extract-entries-with-the-llm">4. Extract entries with the LLM</h2>
-<p>Each chunk goes to the model with the instructions below. The model replies in JSON, with temperature 0, so re-runs give the same result. Everything is logged to <code>&lt;name&gt;-llm-log.json</code>: the chunk text, its pages, the raw reply and the parsed entries. Chunks that already succeeded with the same model and prompt are reused, so an interrupted run picks up where it stopped. <strong>Delete the log to force a full re-run.</strong></p>
-<p>If entries are being missed, look in the log for the chunk that contains them before changing the prompt.</p>
+<p>Each block goes to the model on its own, with the instructions below. The model replies in JSON, with temperature 0, so re-runs give the same result. It is told to use only what is printed in the block and to return nothing for blocks that aren’t artwork entries (footnotes, credits, lists of exhibitions). Everything is logged to <code>&lt;name&gt;-llm-log.json</code>: the block’s text, page and position, the raw reply and the parsed entries. Blocks that already succeeded with the same model and prompt are reused, so an interrupted run picks up where it stopped. <strong>Delete the log to force a full re-run.</strong></p>
+<p>If entries are being missed, look in the log for the block that contains them before changing the prompt. If the block isn’t in the log at all, it was left out in section 3: check <code>caption_size_ratio</code> and <code>block_gap</code>.</p>
 <div id="cell-14" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>artist_hint <span class="op">=</span> (<span class="ss">f"The catalogue is for a solo exhibition of </span><span class="sc">{</span>artist_name<span class="sc">}</span><span class="ss">; leave artist null unless an entry names someone else. "</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>               <span class="cf">if</span> artist_name <span class="cf">else</span> <span class="st">"The catalogue covers several artists; give the artist named for each entry. "</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>artist_hint <span class="op">=</span> (<span class="ss">f"The catalogue is for a solo exhibition of </span><span class="sc">{</span>artist_name<span class="sc">}</span><span class="ss">; leave artist null unless the block names someone else as the artist. "</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>               <span class="cf">if</span> artist_name <span class="cf">else</span> <span class="st">"The catalogue covers several artists; give the artist named in the block. "</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>PROMPT <span class="op">=</span> <span class="ss">f"""You read OCR text from a printed exhibition catalogue and find the catalogue entries in it.</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ss">A catalogue entry describes one exhibited artwork and lists some of: catalogue number, artist, title, date,</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="ss">technique or materials, dimensions, lender or collection, inventory number.</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="sc">{</span>artist_hint<span class="sc">}</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="ss">Ignore essays, interviews, biographies, bibliographies, exhibition histories and photo credits. A title that is</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="ss">only mentioned in running text is not an entry. The text has OCR errors; correct obvious ones in the values you</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="ss">return, but never invent information that is not in the text.</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="ss">Reply with JSON only, in this form: </span><span class="ch">{{</span><span class="ss">"entries": [ ... ]</span><span class="ch">}}</span><span class="ss"> (an empty list if there are no entries).</span></span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="ss">Each entry is an object with these keys (use null when the catalogue doesn't give the value):</span></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="ss">  "catalogue_number": string, as printed</span></span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="ss">  "artist": string</span></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="ss">  "title": string, in the language printed (if the title is given in two languages, use the first)</span></span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="ss">  "title_language": ISO 639-1 code of the title, e.g. "en", "de"</span></span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="ss">  "date": string, year or range as printed, e.g. "1994" or "1990-1992"</span></span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="ss">  "object_type": string in English, e.g. "painting", "photograph", "print", "sculpture", "installation", "video"</span></span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="ss">  "materials": list of strings, as printed, e.g. ["Fotografie", "Acrylfarbe", "Leinwand"]</span></span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="ss">  "height_cm", "width_cm", "depth_cm": numbers in centimetres (first dimension is height unless stated otherwise)</span></span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="ss">  "collection": string, the owner or lender line, e.g. "Courtesy Sonnabend Gallery, New York"</span></span>
-<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="ss">  "inventory_number": string</span></span>
-<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="ss">"""</span></span>
-<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>PROMPT_ID <span class="op">=</span> hashlib.sha1(<span class="ss">f"</span><span class="sc">{</span>ollama_model<span class="sc">}</span><span class="ch">\n</span><span class="sc">{</span>PROMPT<span class="sc">}</span><span class="ss">"</span>.encode()).hexdigest()[:<span class="dv">12</span>]</span>
-<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ask_llm(text):</span>
-<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>    body <span class="op">=</span> {<span class="st">"model"</span>: ollama_model, <span class="st">"system"</span>: PROMPT, <span class="st">"prompt"</span>: text, <span class="st">"stream"</span>: <span class="va">False</span>, <span class="st">"format"</span>: <span class="st">"json"</span>,</span>
-<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>            <span class="st">"options"</span>: {<span class="st">"temperature"</span>: <span class="dv">0</span>, <span class="st">"num_ctx"</span>: <span class="dv">8192</span>}}</span>
-<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>    req <span class="op">=</span> urllib.request.Request(<span class="ss">f"</span><span class="sc">{</span>ollama_url<span class="sc">}</span><span class="ss">/api/generate"</span>, data<span class="op">=</span>json.dumps(body).encode(),</span>
-<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>                                 headers<span class="op">=</span>{<span class="st">"Content-Type"</span>: <span class="st">"application/json"</span>})</span>
-<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> urllib.request.urlopen(req, timeout<span class="op">=</span><span class="dv">900</span>) <span class="im">as</span> r:</span>
-<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> json.load(r)[<span class="st">"response"</span>]</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>PROMPT <span class="op">=</span> <span class="ss">f"""You read one block of OCR text from a page of a printed exhibition catalogue: a caption or list entry set in small type.</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ss">Decide whether the block describes exhibited artworks, and if it does, return them.</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="ss">An artwork entry gives a title and usually some of: catalogue number, artist, date, technique or materials,</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="ss">dimensions, lender or collection, inventory number. A block usually holds one artwork. If it holds several (for</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="ss">example two titles that share one line of materials), return one entry for each and repeat the shared values.</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="sc">{</span>artist_hint<span class="sc">}</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="ss">Use only what is printed in this block. When the block does not give a value, use null: never fill a value in from</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="ss">your own knowledge and never guess. Return an empty list if the block is something else: running text, a footnote,</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="ss">a bibliography or exhibition-history line, a photo credit on its own. A photographer named in a photo credit is</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="ss">not the artist. The text has OCR errors; correct obvious ones in the values you return.</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="ss">Reply with JSON only, in this form: </span><span class="ch">{{</span><span class="ss">"entries": [ ... ]</span><span class="ch">}}</span><span class="ss"> (an empty list if there are no entries).</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="ss">Each entry is an object with these keys:</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a><span class="ss">  "catalogue_number": string: a number that labels the entry in the catalogue's own numbering, usually printed</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="ss">           before the title. Many catalogues print none: then null. A year, a number inside a title or an</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="ss">           address, a dimension or a page number is not a catalogue number</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="ss">  "artist": string</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="ss">  "title": string, in the language printed; a title that runs over several lines is one title (if the title is</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="ss">           given in two languages, use the first)</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="ss">  "title_language": ISO 639-1 code of the title</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="ss">  "date": string, the year or range of years as printed</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="ss">  "object_type": string in English: painting, photograph, print, drawing, collage, sculpture, installation,</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="ss">           video, mixed media, or another short term</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a><span class="ss">  "materials": list of strings, as printed: every technique and material the block names, in each language given</span></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a><span class="ss">  "height_cm", "width_cm", "depth_cm": numbers in centimetres as printed, not converted from inches (first</span></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a><span class="ss">           dimension is height unless stated otherwise; null if the block says the dimensions vary)</span></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a><span class="ss">  "collection": string, the owner, lender or courtesy line as printed</span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a><span class="ss">  "inventory_number": string</span></span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a><span class="ss">"""</span></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>PROMPT_ID <span class="op">=</span> hashlib.sha1(<span class="ss">f"</span><span class="sc">{</span>ollama_model<span class="sc">}</span><span class="ch">\n</span><span class="sc">{</span>PROMPT<span class="sc">}</span><span class="ss">"</span>.encode()).hexdigest()[:<span class="dv">12</span>]</span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parse_reply(reply):</span>
-<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> json.loads(reply)</span>
-<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">isinstance</span>(data, <span class="bu">dict</span>):</span>
-<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>        data <span class="op">=</span> data.get(<span class="st">"entries"</span>, <span class="bu">next</span>((v <span class="cf">for</span> v <span class="kw">in</span> data.values() <span class="cf">if</span> <span class="bu">isinstance</span>(v, <span class="bu">list</span>)), []))</span>
-<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> <span class="bu">isinstance</span>(data, <span class="bu">list</span>):</span>
-<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"reply is not a list of entries"</span>)</span>
-<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [e <span class="cf">for</span> e <span class="kw">in</span> data <span class="cf">if</span> <span class="bu">isinstance</span>(e, <span class="bu">dict</span>)]</span>
-<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>log_by_key <span class="op">=</span> {}</span>
-<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> LLM_LOG.exists():</span>
-<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>    log_by_key <span class="op">=</span> {e[<span class="st">"key"</span>]: e <span class="cf">for</span> e <span class="kw">in</span> json.loads(LLM_LOG.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>)) <span class="cf">if</span> e.get(<span class="st">"status"</span>) <span class="op">==</span> <span class="st">"ok"</span>}</span>
-<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>llm_log <span class="op">=</span> []</span>
-<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, chunk <span class="kw">in</span> <span class="bu">enumerate</span>(chunks, start<span class="op">=</span><span class="dv">1</span>):</span>
-<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>    key <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>PROMPT_ID<span class="sc">}</span><span class="ss">-</span><span class="sc">{</span>hashlib<span class="sc">.</span>sha1(chunk[<span class="st">'text'</span>].encode())<span class="sc">.</span>hexdigest()[:<span class="dv">12</span>]<span class="sc">}</span><span class="ss">"</span></span>
-<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>    entry <span class="op">=</span> log_by_key.get(key)</span>
-<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> entry:</span>
-<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>        status <span class="op">=</span> <span class="st">"reused"</span></span>
-<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
-<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>        entry <span class="op">=</span> {<span class="st">"key"</span>: key, <span class="st">"chunk"</span>: i, <span class="st">"pages"</span>: chunk[<span class="st">"pages"</span>], <span class="st">"input"</span>: chunk[<span class="st">"text"</span>],</span>
-<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"status"</span>: <span class="st">""</span>, <span class="st">"reply"</span>: <span class="st">""</span>, <span class="st">"entries"</span>: []}</span>
-<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span>:</span>
-<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a>            entry[<span class="st">"reply"</span>] <span class="op">=</span> ask_llm(chunk[<span class="st">"text"</span>])</span>
-<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>            entry[<span class="st">"entries"</span>] <span class="op">=</span> parse_reply(entry[<span class="st">"reply"</span>])</span>
-<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a>            entry[<span class="st">"status"</span>] <span class="op">=</span> <span class="st">"ok"</span></span>
-<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a>        <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:  <span class="co"># keep going; failed chunks are retried on the next run</span></span>
-<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>            entry[<span class="st">"status"</span>] <span class="op">=</span> <span class="ss">f"failed: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">"</span></span>
-<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>        status <span class="op">=</span> entry[<span class="st">"status"</span>]</span>
-<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a>    entry[<span class="st">"chunk"</span>] <span class="op">=</span> i</span>
-<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a>    llm_log.append(entry)</span>
-<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a>    LLM_LOG.write_text(json.dumps(llm_log, ensure_ascii<span class="op">=</span><span class="va">False</span>, indent<span class="op">=</span><span class="dv">1</span>), encoding<span class="op">=</span><span class="st">"utf-8"</span>)</span>
-<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  chunk </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span><span class="bu">len</span>(chunks)<span class="sc">}</span><span class="ss"> (pages </span><span class="sc">{</span>chunk[<span class="st">'pages'</span>][<span class="dv">0</span>]<span class="sc">}</span><span class="ss">–</span><span class="sc">{</span>chunk[<span class="st">'pages'</span>][<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss">): "</span></span>
-<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"</span><span class="sc">{</span>status<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span><span class="bu">len</span>(entry[<span class="st">'entries'</span>])<span class="sc">}</span><span class="ss"> entries"</span>)</span>
-<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a>failed <span class="op">=</span> [e[<span class="st">"chunk"</span>] <span class="cf">for</span> e <span class="kw">in</span> llm_log <span class="cf">if</span> <span class="kw">not</span> e[<span class="st">"status"</span>].startswith(<span class="st">"ok"</span>)]</span>
-<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a>raw_entries <span class="op">=</span> [<span class="bu">dict</span>(e, _chunk<span class="op">=</span>log[<span class="st">"chunk"</span>]) <span class="cf">for</span> log <span class="kw">in</span> llm_log <span class="cf">for</span> e <span class="kw">in</span> log[<span class="st">"entries"</span>]]</span>
-<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="sc">{</span><span class="bu">len</span>(raw_entries)<span class="sc">}</span><span class="ss"> entries from </span><span class="sc">{</span><span class="bu">len</span>(llm_log)<span class="sc">}</span><span class="ss"> chunks"</span> <span class="op">+</span></span>
-<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a>      (<span class="ss">f" · </span><span class="sc">{</span><span class="bu">len</span>(failed)<span class="sc">}</span><span class="ss"> chunks FAILED: </span><span class="sc">{</span>failed<span class="sc">}</span><span class="ss"> (run this cell again to retry)"</span> <span class="cf">if</span> failed <span class="cf">else</span> <span class="st">""</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ask_llm(text):</span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>    headers <span class="op">=</span> {<span class="st">"Content-Type"</span>: <span class="st">"application/json"</span>}</span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> llm_api_key_env:   <span class="co"># OpenAI-compatible chat API (e.g. OpenRouter)</span></span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>        url <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>ollama_url<span class="sc">.</span>rstrip(<span class="st">'/'</span>)<span class="sc">}</span><span class="ss">/chat/completions"</span></span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>        headers[<span class="st">"Authorization"</span>] <span class="op">=</span> <span class="ss">f"Bearer </span><span class="sc">{</span>os<span class="sc">.</span>environ[llm_api_key_env]<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>        body <span class="op">=</span> {<span class="st">"model"</span>: ollama_model, <span class="st">"temperature"</span>: <span class="dv">0</span>, <span class="st">"response_format"</span>: {<span class="st">"type"</span>: <span class="st">"json_object"</span>},</span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>                <span class="st">"messages"</span>: [{<span class="st">"role"</span>: <span class="st">"system"</span>, <span class="st">"content"</span>: PROMPT}, {<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: text}]}</span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>        url <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>ollama_url<span class="sc">}</span><span class="ss">/api/generate"</span></span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>        body <span class="op">=</span> {<span class="st">"model"</span>: ollama_model, <span class="st">"system"</span>: PROMPT, <span class="st">"prompt"</span>: text, <span class="st">"stream"</span>: <span class="va">False</span>, <span class="st">"format"</span>: <span class="st">"json"</span>,</span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>                <span class="st">"options"</span>: {<span class="st">"temperature"</span>: <span class="dv">0</span>, <span class="st">"num_ctx"</span>: <span class="dv">8192</span>}}</span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>    req <span class="op">=</span> urllib.request.Request(url, data<span class="op">=</span>json.dumps(body).encode(), headers<span class="op">=</span>headers)</span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> urllib.request.urlopen(req, timeout<span class="op">=</span><span class="dv">900</span>) <span class="im">as</span> r:</span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>        reply <span class="op">=</span> json.load(r)</span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> reply[<span class="st">"choices"</span>][<span class="dv">0</span>][<span class="st">"message"</span>][<span class="st">"content"</span>] <span class="cf">if</span> llm_api_key_env <span class="cf">else</span> reply[<span class="st">"response"</span>]</span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parse_reply(reply):</span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> json.loads(reply)</span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">isinstance</span>(data, <span class="bu">dict</span>):</span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>        data <span class="op">=</span> data.get(<span class="st">"entries"</span>, <span class="bu">next</span>((v <span class="cf">for</span> v <span class="kw">in</span> data.values() <span class="cf">if</span> <span class="bu">isinstance</span>(v, <span class="bu">list</span>)), []))</span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> <span class="bu">isinstance</span>(data, <span class="bu">list</span>):</span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"reply is not a list of entries"</span>)</span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [e <span class="cf">for</span> e <span class="kw">in</span> data <span class="cf">if</span> <span class="bu">isinstance</span>(e, <span class="bu">dict</span>)]</span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a>log_by_key <span class="op">=</span> {}</span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> LLM_LOG.exists():</span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>    log_by_key <span class="op">=</span> {e[<span class="st">"key"</span>]: e <span class="cf">for</span> e <span class="kw">in</span> json.loads(LLM_LOG.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>)) <span class="cf">if</span> e.get(<span class="st">"status"</span>) <span class="op">==</span> <span class="st">"ok"</span>}</span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a>llm_log <span class="op">=</span> []</span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, block <span class="kw">in</span> <span class="bu">enumerate</span>(blocks, start<span class="op">=</span><span class="dv">1</span>):</span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a>    key <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>PROMPT_ID<span class="sc">}</span><span class="ss">-</span><span class="sc">{</span>hashlib<span class="sc">.</span>sha1(block[<span class="st">'text'</span>].encode())<span class="sc">.</span>hexdigest()[:<span class="dv">12</span>]<span class="sc">}</span><span class="ss">-p</span><span class="sc">{</span>block[<span class="st">'page'</span>]<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a>    entry <span class="op">=</span> log_by_key.get(key)</span>
+<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> entry:</span>
+<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a>        status <span class="op">=</span> <span class="st">"reused"</span></span>
+<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a>        entry <span class="op">=</span> {<span class="st">"key"</span>: key, <span class="st">"block"</span>: i, <span class="st">"page"</span>: block[<span class="st">"page"</span>], <span class="st">"bbox"</span>: block[<span class="st">"bbox"</span>], <span class="st">"input"</span>: block[<span class="st">"text"</span>],</span>
+<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"status"</span>: <span class="st">""</span>, <span class="st">"reply"</span>: <span class="st">""</span>, <span class="st">"entries"</span>: []}</span>
+<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span>:</span>
+<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a>            entry[<span class="st">"reply"</span>] <span class="op">=</span> ask_llm(block[<span class="st">"text"</span>])</span>
+<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a>            entry[<span class="st">"entries"</span>] <span class="op">=</span> parse_reply(entry[<span class="st">"reply"</span>])</span>
+<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a>            entry[<span class="st">"status"</span>] <span class="op">=</span> <span class="st">"ok"</span></span>
+<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a>        <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:  <span class="co"># keep going; failed blocks are retried on the next run</span></span>
+<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a>            entry[<span class="st">"status"</span>] <span class="op">=</span> <span class="ss">f"failed: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a>        status <span class="op">=</span> entry[<span class="st">"status"</span>]</span>
+<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a>    entry[<span class="st">"block"</span>] <span class="op">=</span> i</span>
+<span id="cb8-84"><a href="#cb8-84" aria-hidden="true" tabindex="-1"></a>    llm_log.append(entry)</span>
+<span id="cb8-85"><a href="#cb8-85" aria-hidden="true" tabindex="-1"></a>    LLM_LOG.write_text(json.dumps(llm_log, ensure_ascii<span class="op">=</span><span class="va">False</span>, indent<span class="op">=</span><span class="dv">1</span>), encoding<span class="op">=</span><span class="st">"utf-8"</span>)</span>
+<span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  block </span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span><span class="bu">len</span>(blocks)<span class="sc">}</span><span class="ss"> (page </span><span class="sc">{</span>block[<span class="st">'page'</span>]<span class="sc">}</span><span class="ss">): </span><span class="sc">{</span>status<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span><span class="bu">len</span>(entry[<span class="st">'entries'</span>])<span class="sc">}</span><span class="ss"> entries"</span></span>
+<span id="cb8-87"><a href="#cb8-87" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f" · </span><span class="sc">{</span>block[<span class="st">'text'</span>]<span class="sc">.</span>splitlines()[<span class="dv">0</span>][:<span class="dv">50</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-88"><a href="#cb8-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-89"><a href="#cb8-89" aria-hidden="true" tabindex="-1"></a>failed <span class="op">=</span> [e[<span class="st">"block"</span>] <span class="cf">for</span> e <span class="kw">in</span> llm_log <span class="cf">if</span> <span class="kw">not</span> e[<span class="st">"status"</span>].startswith((<span class="st">"ok"</span>, <span class="st">"reused"</span>))]</span>
+<span id="cb8-90"><a href="#cb8-90" aria-hidden="true" tabindex="-1"></a>raw_entries <span class="op">=</span> [<span class="bu">dict</span>(e, _block<span class="op">=</span>log[<span class="st">"block"</span>]) <span class="cf">for</span> log <span class="kw">in</span> llm_log <span class="cf">for</span> e <span class="kw">in</span> log[<span class="st">"entries"</span>]]</span>
+<span id="cb8-91"><a href="#cb8-91" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="sc">{</span><span class="bu">len</span>(raw_entries)<span class="sc">}</span><span class="ss"> entries from </span><span class="sc">{</span><span class="bu">len</span>(llm_log)<span class="sc">}</span><span class="ss"> blocks"</span> <span class="op">+</span></span>
+<span id="cb8-92"><a href="#cb8-92" aria-hidden="true" tabindex="-1"></a>      (<span class="ss">f" · </span><span class="sc">{</span><span class="bu">len</span>(failed)<span class="sc">}</span><span class="ss"> blocks FAILED: </span><span class="sc">{</span>failed<span class="sc">}</span><span class="ss"> (run this cell again to retry)"</span> <span class="cf">if</span> failed <span class="cf">else</span> <span class="st">""</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="clean-up-and-merge-duplicates" class="level2">
-<h2 class="anchored" data-anchor-id="clean-up-and-merge-duplicates">5. Clean up and merge duplicates</h2>
-<p>Values are normalised: numbers become numbers, and materials become lists. Because chunks overlap, the same entry is often extracted twice, sometimes once complete and once cut off. Two entries are merged only if they come from neighbouring chunks, have the same title, and <strong>don’t disagree on catalogue number, date or dimensions</strong>. That way, different works with the same title (e.g.&nbsp;several <em>Untitled</em>) stay separate.</p>
+<section id="clean-up" class="level2">
+<h2 class="anchored" data-anchor-id="clean-up">5. Clean up</h2>
+<p>Values are normalised: numbers become numbers, and materials become lists. Entries without a title are dropped. <strong>Entries are not merged.</strong> Each row describes one artwork as one block prints it. If the same work is printed in two places (a plate and an illustration in an essay, say), there are two rows, and both are marked for review in section 8.</p>
 <div id="cell-16" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>FIELDS <span class="op">=</span> [<span class="st">"catalogue_number"</span>, <span class="st">"artist"</span>, <span class="st">"title"</span>, <span class="st">"title_language"</span>, <span class="st">"date"</span>, <span class="st">"object_type"</span>, <span class="st">"materials"</span>,</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>          <span class="st">"height_cm"</span>, <span class="st">"width_cm"</span>, <span class="st">"depth_cm"</span>, <span class="st">"collection"</span>, <span class="st">"inventory_number"</span>]</span>
@@ -731,7 +777,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> clean(e):</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    rec <span class="op">=</span> {<span class="st">"_chunks"</span>: {e[<span class="st">"_chunk"</span>]}}</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    rec <span class="op">=</span> {<span class="st">"_block"</span>: e[<span class="st">"_block"</span>]}</span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> f <span class="kw">in</span> FIELDS:</span>
 <span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>        v <span class="op">=</span> e.get(f)</span>
 <span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> f <span class="kw">in</span> (<span class="st">"height_cm"</span>, <span class="st">"width_cm"</span>, <span class="st">"depth_cm"</span>):</span>
@@ -744,76 +790,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> v <span class="kw">and</span> v.lower() <span class="kw">in</span> (<span class="st">"null"</span>, <span class="st">"none"</span>, <span class="st">"n/a"</span>, <span class="st">"unknown"</span>):</span>
 <span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>                v <span class="op">=</span> <span class="va">None</span></span>
 <span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>        rec[f] <span class="op">=</span> v</span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rec</span>
-<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> norm(v):</span>
-<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">isinstance</span>(v, <span class="bu">list</span>):</span>
-<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>        v <span class="op">=</span> <span class="st">" "</span>.join(<span class="bu">map</span>(<span class="bu">str</span>, v))</span>
-<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> re.sub(<span class="vs">r"</span><span class="pp">[^0-9a-zà-ÿß]</span><span class="op">+</span><span class="vs">"</span>, <span class="st">" "</span>, <span class="bu">str</span>(v).lower()).strip()</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>    number <span class="op">=</span> rec[<span class="st">"catalogue_number"</span>]   <span class="co"># models tend to fill this with a year or a piece of the title</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> number <span class="kw">and</span> (<span class="kw">not</span> re.search(<span class="vs">r"</span><span class="dv">\d</span><span class="vs">"</span>, number) <span class="kw">or</span> <span class="bu">len</span>(number) <span class="op">&gt;</span> <span class="dv">12</span></span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>                   <span class="kw">or</span> number <span class="kw">in</span> re.findall(<span class="vs">r"</span><span class="dv">\d</span><span class="op">{4}</span><span class="vs">"</span>, rec[<span class="st">"date"</span>] <span class="kw">or</span> <span class="st">""</span>)                              <span class="co"># it is the year</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>                   <span class="kw">or</span> re.search(<span class="vs">rf"</span><span class="kw">(</span><span class="fu">?&lt;</span><span class="vs">!</span><span class="dv">\w</span><span class="kw">)</span><span class="sc">{</span>re<span class="sc">.</span>escape(number)<span class="sc">}</span><span class="ex">(</span><span class="fu">?!</span><span class="dv">\w</span><span class="ex">)</span><span class="vs">"</span>, rec[<span class="st">"title"</span>] <span class="kw">or</span> <span class="st">""</span>)):       <span class="co"># it is a word of the title</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>        rec[<span class="st">"catalogue_number"</span>] <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rec</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> filled(v):</span>
-<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> v <span class="kw">not</span> <span class="kw">in</span> (<span class="va">None</span>, <span class="st">""</span>, [])</span>
-<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> norm(v):</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">isinstance</span>(v, <span class="bu">list</span>):</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>        v <span class="op">=</span> <span class="st">" "</span>.join(<span class="bu">map</span>(<span class="bu">str</span>, v))</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> re.sub(<span class="vs">r"</span><span class="pp">[^0-9a-zà-ÿß]</span><span class="op">+</span><span class="vs">"</span>, <span class="st">" "</span>, <span class="bu">str</span>(v).lower()).strip()</span>
 <span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>KEY_FIELDS <span class="op">=</span> [<span class="st">"catalogue_number"</span>, <span class="st">"date"</span>, <span class="st">"height_cm"</span>, <span class="st">"width_cm"</span>]   <span class="co"># differing materials wording etc. doesn't block a merge</span></span>
-<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> same_work(a, b):</span>
-<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> norm(a[<span class="st">"title"</span>]) <span class="op">!=</span> norm(b[<span class="st">"title"</span>]):</span>
-<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">False</span></span>
-<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">min</span>(<span class="bu">abs</span>(x <span class="op">-</span> y) <span class="cf">for</span> x <span class="kw">in</span> a[<span class="st">"_chunks"</span>] <span class="cf">for</span> y <span class="kw">in</span> b[<span class="st">"_chunks"</span>]) <span class="op">&gt;</span> <span class="dv">1</span>:</span>
-<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">False</span></span>
-<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">all</span>(norm(a[f]) <span class="op">==</span> norm(b[f]) <span class="cf">for</span> f <span class="kw">in</span> KEY_FIELDS <span class="cf">if</span> filled(a[f]) <span class="kw">and</span> filled(b[f]))</span>
-<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>records <span class="op">=</span> []</span>
-<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rec <span class="kw">in</span> (clean(e) <span class="cf">for</span> e <span class="kw">in</span> raw_entries):</span>
-<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> rec[<span class="st">"title"</span>]:</span>
-<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
-<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>    twin <span class="op">=</span> <span class="bu">next</span>((r <span class="cf">for</span> r <span class="kw">in</span> records <span class="cf">if</span> same_work(r, rec)), <span class="va">None</span>)</span>
-<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> twin:</span>
-<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> f <span class="kw">in</span> FIELDS:</span>
-<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> filled(twin[f]) <span class="kw">and</span> filled(rec[f]):</span>
-<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a>                twin[f] <span class="op">=</span> rec[f]</span>
-<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a>        twin[<span class="st">"_chunks"</span>] <span class="op">|=</span> rec[<span class="st">"_chunks"</span>]</span>
-<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
-<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a>        records.append(rec)</span>
-<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(records)<span class="sc">}</span><span class="ss"> entries after merging (</span><span class="sc">{</span><span class="bu">len</span>(raw_entries)<span class="sc">}</span><span class="ss"> extracted)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> filled(v):</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> v <span class="kw">not</span> <span class="kw">in</span> (<span class="va">None</span>, <span class="st">""</span>, [])</span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>records <span class="op">=</span> [rec <span class="cf">for</span> rec <span class="kw">in</span> (clean(e) <span class="cf">for</span> e <span class="kw">in</span> raw_entries) <span class="cf">if</span> rec[<span class="st">"title"</span>]]</span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(records)<span class="sc">}</span><span class="ss"> entries with a title (</span><span class="sc">{</span><span class="bu">len</span>(raw_entries)<span class="sc">}</span><span class="ss"> extracted)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="source-page" class="level2">
-<h2 class="anchored" data-anchor-id="source-page">6. Source page</h2>
-<p>Finds the PDF page each entry is printed on (<code>source_page</code>) by searching for its title in the pages of the chunk it came from. It tries an exact match first, then a fuzzy match on single lines to allow for OCR errors. Titles can also appear in essays, so pages with dimensions on them are preferred. These are <strong>PDF page numbers</strong> (the <code>page-NN.png</code> images), not the numbers printed in the catalogue.</p>
+<section id="source-region-and-check-against-the-print" class="level2">
+<h2 class="anchored" data-anchor-id="source-region-and-check-against-the-print">6. Source region and check against the print</h2>
+<p>Each entry takes its page (<code>source_page</code>) and position from the block it was read from. These are <strong>PDF page numbers</strong> (the <code>page-NN.png</code> images), not the numbers printed in the catalogue.</p>
+<p>The entry’s numbers are then checked against the block’s text: every dimension and every year the model returned must be printed there. An entry that fails is marked <code>[?]</code>, because the model may have converted a unit, misread a digit or made the value up.</p>
 <div id="cell-18" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>DIMENSION_RE <span class="op">=</span> re.<span class="bu">compile</span>(<span class="vs">r"</span><span class="dv">\d</span><span class="op">+</span><span class="pp">[.,]</span><span class="op">?</span><span class="dv">\d</span><span class="op">*</span><span class="dv">\s</span><span class="op">*</span><span class="pp">[x×]</span><span class="dv">\s</span><span class="op">*</span><span class="dv">\d</span><span class="op">+</span><span class="cf">|</span><span class="dv">\b</span><span class="vs">cm</span><span class="dv">\b</span><span class="vs">"</span>, re.IGNORECASE)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_page(title, candidates):</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> norm(title)</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(t) <span class="op">&lt;</span> <span class="dv">3</span>:</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    exact <span class="op">=</span> [p <span class="cf">for</span> p <span class="kw">in</span> candidates <span class="cf">if</span> t <span class="kw">in</span> norm(page_texts.get(p, <span class="st">""</span>))]</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> exact:</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="bu">next</span>((p <span class="cf">for</span> p <span class="kw">in</span> exact <span class="cf">if</span> DIMENSION_RE.search(page_texts[p])), exact[<span class="dv">0</span>])</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    best, best_score <span class="op">=</span> <span class="va">None</span>, <span class="fl">0.0</span></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> p <span class="kw">in</span> candidates:</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> line <span class="kw">in</span> page_texts.get(p, <span class="st">""</span>).splitlines():</span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>            score <span class="op">=</span> difflib.SequenceMatcher(<span class="va">None</span>, t, norm(line)).ratio()</span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> score <span class="op">&gt;</span> best_score:</span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>                best, best_score <span class="op">=</span> p, score</span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> best <span class="cf">if</span> best_score <span class="op">&gt;=</span> <span class="fl">0.75</span> <span class="cf">else</span> <span class="va">None</span></span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>chunk_pages <span class="op">=</span> {log[<span class="st">"chunk"</span>]: log[<span class="st">"pages"</span>] <span class="cf">for</span> log <span class="kw">in</span> llm_log}</span>
-<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rec <span class="kw">in</span> records:</span>
-<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    nearby <span class="op">=</span> <span class="bu">sorted</span>({p <span class="cf">for</span> c <span class="kw">in</span> rec[<span class="st">"_chunks"</span>] <span class="cf">for</span> p <span class="kw">in</span> chunk_pages[c]})</span>
-<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>    rec[<span class="st">"source_page"</span>] <span class="op">=</span> find_page(rec[<span class="st">"title"</span>], nearby) <span class="kw">or</span> find_page(rec[<span class="st">"title"</span>], <span class="bu">sorted</span>(page_texts))</span>
-<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Source page found for </span><span class="sc">{</span><span class="bu">sum</span>(<span class="dv">1</span> <span class="cf">for</span> r <span class="kw">in</span> records <span class="cf">if</span> r[<span class="st">'source_page'</span>])<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span><span class="bu">len</span>(records)<span class="sc">}</span><span class="ss"> entries"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> printed(number, text):</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""True if the number is printed in the text, with a decimal point or a decimal comma."""</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    pattern <span class="op">=</span> re.escape(<span class="ss">f"</span><span class="sc">{</span>number<span class="sc">:g}</span><span class="ss">"</span>).replace(<span class="vs">r"</span><span class="ch">\.</span><span class="vs">"</span>, <span class="st">"[.,]"</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> re.search(<span class="vs">rf"</span><span class="kw">(</span><span class="fu">?&lt;</span><span class="vs">!</span><span class="pp">[</span><span class="dv">\d</span><span class="pp">.,]</span><span class="kw">)</span><span class="sc">{</span>pattern<span class="sc">}</span><span class="ex">(</span><span class="fu">?!</span><span class="pp">[.,]</span><span class="op">?</span><span class="dv">\d</span><span class="ex">)</span><span class="vs">"</span>, text) <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>block_of <span class="op">=</span> {log[<span class="st">"block"</span>]: log <span class="cf">for</span> log <span class="kw">in</span> llm_log}</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rec <span class="kw">in</span> records:</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    block <span class="op">=</span> block_of[rec[<span class="st">"_block"</span>]]</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    rec[<span class="st">"source_page"</span>], rec[<span class="st">"_bbox"</span>], rec[<span class="st">"_text"</span>] <span class="op">=</span> block[<span class="st">"page"</span>], block[<span class="st">"bbox"</span>], block[<span class="st">"input"</span>]</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    missing <span class="op">=</span> [f.replace(<span class="st">"_cm"</span>, <span class="st">""</span>) <span class="cf">for</span> f <span class="kw">in</span> (<span class="st">"height_cm"</span>, <span class="st">"width_cm"</span>, <span class="st">"depth_cm"</span>)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>               <span class="cf">if</span> rec[f] <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> <span class="kw">not</span> printed(rec[f], block[<span class="st">"input"</span>])]</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    missing <span class="op">+=</span> [<span class="ss">f"year </span><span class="sc">{</span>y<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> y <span class="kw">in</span> re.findall(<span class="vs">r"</span><span class="dv">\d</span><span class="op">{4}</span><span class="vs">"</span>, rec[<span class="st">"date"</span>] <span class="kw">or</span> <span class="st">""</span>) <span class="cf">if</span> y <span class="kw">not</span> <span class="kw">in</span> block[<span class="st">"input"</span>]]</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    rec[<span class="st">"_not_printed"</span>] <span class="op">=</span> missing</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">sum</span>(<span class="dv">1</span> <span class="cf">for</span> r <span class="kw">in</span> records <span class="cf">if</span> <span class="kw">not</span> r[<span class="st">'_not_printed'</span>])<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span><span class="bu">len</span>(records)<span class="sc">}</span><span class="ss"> entries have all their numbers printed in their block"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="artists-object-types-and-materials" class="level2">
@@ -953,8 +973,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><strong><code>&lt;name&gt;-artworks.csv</code></strong>: the main output, in the data-model columns of <code>scripts/extract_artworks.py</code>.</li>
 <li><strong><code>&lt;name&gt;-quickstatements.csv</code></strong>: the same entries with Wikidata property columns, for QuickStatements (<code>CREATE</code> = new item).</li>
+<li><strong><code>&lt;name&gt;-regions.csv</code></strong>: for each row of the main CSV, the page, position and text of the block it was read from.</li>
 </ul>
-<p>The <code>notes</code> column marks rows that need a human check with <code>[?]</code>. The validator counts these rows below. Reasons include: - no date, materials or dimensions, which suggests a title mentioned in the text rather than a real entry - source page not found - the same title appears on another page (often an illustration caption repeating a catalogue entry) - artist matched by name only</p>
+<p>The <code>notes</code> column marks rows that need a human check with <code>[?]</code>. The validator counts these rows below. Reasons include: - no date, materials or dimensions, which suggests a title mentioned in the text rather than a real entry - a dimension or year that is not printed in the entry’s block - the same title appears in another block (often an illustration caption repeating a catalogue entry) - artist matched by name only</p>
 <div id="cell-23" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> as_text(v):</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">""</span> <span class="cf">if</span> v <span class="kw">is</span> <span class="va">None</span> <span class="cf">else</span> <span class="ss">f"</span><span class="sc">{</span>v<span class="sc">:g}</span><span class="ss">"</span> <span class="cf">if</span> <span class="bu">isinstance</span>(v, <span class="bu">float</span>) <span class="cf">else</span> <span class="bu">str</span>(v)</span>
@@ -964,8 +985,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    notes <span class="op">=</span> <span class="bu">list</span>(rec[<span class="st">"review"</span>])</span>
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> (rec[<span class="st">"date"</span>] <span class="kw">or</span> rec[<span class="st">"materials"</span>] <span class="kw">or</span> rec[<span class="st">"height_cm"</span>] <span class="kw">or</span> rec[<span class="st">"width_cm"</span>]):</span>
 <span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        notes.append(<span class="st">"no date, materials or dimensions: may be a title mentioned in the text, not an entry"</span>)</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> rec[<span class="st">"source_page"</span>]:</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>        notes.append(<span class="st">"source page not found"</span>)</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> rec[<span class="st">"_not_printed"</span>]:</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>        notes.append(<span class="ss">f"not printed in the entry's block: </span><span class="sc">{</span><span class="st">', '</span><span class="sc">.</span>join(rec[<span class="st">'_not_printed'</span>])<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> rec.get(<span class="st">"_same_title_pages"</span>):</span>
 <span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>        notes.append(<span class="ss">f"same title also on p. </span><span class="sc">{</span><span class="st">', '</span><span class="sc">.</span>join(<span class="bu">map</span>(<span class="bu">str</span>, rec[<span class="st">'_same_title_pages'</span>]))<span class="sc">}</span><span class="ss">: duplicate or a different work?"</span>)</span>
 <span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"[?] "</span> <span class="op">+</span> <span class="st">"; "</span>.join(notes) <span class="cf">if</span> notes <span class="cf">else</span> <span class="st">""</span></span>
@@ -1025,7 +1046,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb13-67"><a href="#cb13-67" aria-hidden="true" tabindex="-1"></a>    }</span>
 <span id="cb13-68"><a href="#cb13-68" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-69"><a href="#cb13-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-70"><a href="#cb13-70" aria-hidden="true" tabindex="-1"></a>records.sort(key<span class="op">=</span><span class="kw">lambda</span> r: (r[<span class="st">"source_page"</span>] <span class="kw">or</span> <span class="dv">10</span><span class="op">**</span><span class="dv">6</span>, <span class="bu">min</span>(r[<span class="st">"_chunks"</span>])))</span>
+<span id="cb13-70"><a href="#cb13-70" aria-hidden="true" tabindex="-1"></a>records.sort(key<span class="op">=</span><span class="kw">lambda</span> r: (r[<span class="st">"source_page"</span>], r[<span class="st">"_block"</span>]))</span>
 <span id="cb13-71"><a href="#cb13-71" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rec <span class="kw">in</span> records:</span>
 <span id="cb13-72"><a href="#cb13-72" aria-hidden="true" tabindex="-1"></a>    rec[<span class="st">"_same_title_pages"</span>] <span class="op">=</span> <span class="bu">sorted</span>({o[<span class="st">"source_page"</span>] <span class="kw">or</span> <span class="st">"?"</span> <span class="cf">for</span> o <span class="kw">in</span> records</span>
 <span id="cb13-73"><a href="#cb13-73" aria-hidden="true" tabindex="-1"></a>                                       <span class="cf">if</span> o <span class="kw">is</span> <span class="kw">not</span> rec <span class="kw">and</span> norm(o[<span class="st">"title"</span>]) <span class="op">==</span> norm(rec[<span class="st">"title"</span>])}, key<span class="op">=</span><span class="bu">str</span>)</span>
@@ -1040,8 +1061,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb13-82"><a href="#cb13-82" aria-hidden="true" tabindex="-1"></a>    w.writeheader()</span>
 <span id="cb13-83"><a href="#cb13-83" aria-hidden="true" tabindex="-1"></a>    w.writerows(qs_row(r) <span class="cf">for</span> r <span class="kw">in</span> records)</span>
 <span id="cb13-84"><a href="#cb13-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-85"><a href="#cb13-85" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>OUT_CSV<span class="sc">.</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">len</span>(records)<span class="sc">}</span><span class="ss"> rows"</span>)</span>
-<span id="cb13-86"><a href="#cb13-86" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>OUT_QS<span class="sc">.</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">len</span>(records)<span class="sc">}</span><span class="ss"> rows"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-85"><a href="#cb13-85" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(OUT_REGIONS, <span class="st">"w"</span>, newline<span class="op">=</span><span class="st">""</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
+<span id="cb13-86"><a href="#cb13-86" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> csv.writer(f)</span>
+<span id="cb13-87"><a href="#cb13-87" aria-hidden="true" tabindex="-1"></a>    w.writerow([<span class="st">"row"</span>, <span class="st">"source_page"</span>, <span class="st">"x0"</span>, <span class="st">"y0"</span>, <span class="st">"x1"</span>, <span class="st">"y1"</span>, <span class="st">"block_text"</span>])</span>
+<span id="cb13-88"><a href="#cb13-88" aria-hidden="true" tabindex="-1"></a>    w.writerows([n, r[<span class="st">"source_page"</span>], <span class="op">*</span>r[<span class="st">"_bbox"</span>], r[<span class="st">"_text"</span>]] <span class="cf">for</span> n, r <span class="kw">in</span> <span class="bu">enumerate</span>(records, start<span class="op">=</span><span class="dv">1</span>))</span>
+<span id="cb13-89"><a href="#cb13-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-90"><a href="#cb13-90" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>OUT_CSV<span class="sc">.</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">len</span>(records)<span class="sc">}</span><span class="ss"> rows"</span>)</span>
+<span id="cb13-91"><a href="#cb13-91" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>OUT_QS<span class="sc">.</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">len</span>(records)<span class="sc">}</span><span class="ss"> rows"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="validate" class="level2">
@@ -1057,10 +1083,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="cell-27" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>to_review <span class="op">=</span> [(r[<span class="st">"source_page"</span>], r[<span class="st">"title"</span>], review_notes(r)) <span class="cf">for</span> r <span class="kw">in</span> records <span class="cf">if</span> review_notes(r)]</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="bu">len</span>(to_review)<span class="sc">}</span><span class="ss"> of </span><span class="sc">{</span><span class="bu">len</span>(records)<span class="sc">}</span><span class="ss"> rows to review"</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>      <span class="op">+</span> (<span class="ss">f" · </span><span class="sc">{</span><span class="bu">len</span>(failed)<span class="sc">}</span><span class="ss"> LLM chunks failed: re-run section 4"</span> <span class="cf">if</span> failed <span class="cf">else</span> <span class="st">""</span>) <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>      <span class="op">+</span> (<span class="ss">f" · </span><span class="sc">{</span><span class="bu">len</span>(failed)<span class="sc">}</span><span class="ss"> LLM blocks failed: re-run section 4"</span> <span class="cf">if</span> failed <span class="cf">else</span> <span class="st">""</span>) <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> page, title, note <span class="kw">in</span> to_review:</span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  p.</span><span class="sc">{</span>page <span class="kw">or</span> <span class="st">'?'</span><span class="sc">:&lt;4}</span><span class="ss"> </span><span class="sc">{</span>title[:<span class="dv">55</span>]<span class="sc">:&lt;55}</span><span class="ss"> </span><span class="sc">{</span>note[<span class="dv">4</span>:]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Outputs in </span><span class="sc">{</span>out<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Blocks that print dimensions look like captions; one that gave no entry was probably missed by the model.</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>missed <span class="op">=</span> [log <span class="cf">for</span> log <span class="kw">in</span> llm_log <span class="cf">if</span> <span class="kw">not</span> log[<span class="st">"entries"</span>] <span class="kw">and</span> re.search(<span class="vs">r"</span><span class="dv">\d\s</span><span class="op">*</span><span class="pp">[x×]</span><span class="dv">\s</span><span class="op">*</span><span class="dv">\d</span><span class="vs">"</span>, log[<span class="st">"input"</span>])]</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> missed:</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="sc">{</span><span class="bu">len</span>(missed)<span class="sc">}</span><span class="ss"> blocks print dimensions but gave no entry: check them and add the entries by hand"</span>)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> log <span class="kw">in</span> missed:</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  p.</span><span class="sc">{</span>log[<span class="st">'page'</span>]<span class="sc">:&lt;4}</span><span class="ss"> </span><span class="sc">{</span>log[<span class="st">'input'</span>]<span class="sc">.</span>splitlines()[<span class="dv">0</span>][:<span class="dv">70</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Outputs in </span><span class="sc">{</span>out<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="review-in-the-browser-optional" class="level2">
@@ -1799,7 +1831,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1808,8 +1841,69 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1823,6 +1917,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1985,44 +2080,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -2121,6 +2226,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
@@ -2131,7 +2239,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/NFDI4Culture/linked-open-exhibition/blob/main/catalogues/catalogue-extraction/catalogue-ocr-llm-extraction.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/479fc85">479fc85</a></p>
+<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/dd8dbdd">dd8dbdd</a></p>
 </div>
   </div>
 </footer>

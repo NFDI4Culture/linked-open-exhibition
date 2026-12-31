@@ -1,0 +1,62 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix la: <https://linked.art/ns/terms/> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix this: <http://purl.org/nanopub/temp/np/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+this:provenance {
+    this:assertion rdfs:comment "Title, dates and venue follow the sources. The organizer is not named in them; the project team recorded the museum that hosted the exhibition. The travelling exhibition was derived from the record of the exhibition catalogue, which lists both venues."@en ;
+        prov:wasAttributedTo <https://orcid.org/0000-0002-8579-9717> ;
+        prov:wasDerivedFrom <http://www.wikidata.org/entity/Q141747732>,
+            <https://d-nb.info/957409494> .
+}
+
+this:Head {
+    this: a np:Nanopublication ;
+        np:hasAssertion this:assertion ;
+        np:hasProvenance this:provenance ;
+        np:hasPublicationInfo this:pubinfo .
+}
+
+this:assertion {
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH001.json> a crm:E7_Activity ;
+        rdfs:label "BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999" ;
+        crm:P14_carried_out_by <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/group/ORG002.json> ;
+        crm:P2_has_type <http://vocab.getty.edu/aat/300054766> ;
+        crm:P4_has_time-span this:timespan ;
+        crm:P7_took_place_at <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/place/PLC001.json> ;
+        crm:P9i_forms_part_of <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH003.json> ;
+        la:equivalent <http://www.wikidata.org/entity/Q141747732> .
+
+    this:timespan a crm:E52_Time-Span ;
+        crm:P82a_begin_of_the_begin "1999-09-26T00:00:00+00:00"^^xsd:dateTime ;
+        crm:P82b_end_of_the_end "2000-01-02T23:59:59+00:00"^^xsd:dateTime .
+
+    <http://vocab.getty.edu/aat/300054766> a crm:E55_Type ;
+        rdfs:label "Exhibiting" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH003.json> a crm:E7_Activity ;
+        rdfs:label "BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999" .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/group/ORG002.json> a crm:E74_Group ;
+        rdfs:label "Sprengel Museum Hannover" ;
+        la:equivalent <http://www.wikidata.org/entity/Q510144> .
+
+    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/place/PLC001.json> a crm:E53_Place ;
+        rdfs:label "Sprengel Museum Hannover" ;
+        la:equivalent <http://www.wikidata.org/entity/Q510144> .
+}
+
+this:pubinfo {
+    this: rdfs:label "Exhibition: BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999" ;
+        dcterms:created "2026-12-31T11:04:21+00:00"^^xsd:dateTime ;
+        dcterms:creator <https://orcid.org/0000-0002-8579-9717> ;
+        dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> .
+
+    <https://orcid.org/0000-0002-8579-9717> foaf:name "Simon Worthington" .
+}
+

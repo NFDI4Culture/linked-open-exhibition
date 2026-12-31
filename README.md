@@ -27,6 +27,8 @@ DNB SRU API → MARC21-XML → CSV → Wikibase → SPARQL → Quarto website
 
 Helper notebooks: `00_sparql_health_check.ipynb`, `00_wikibase_bot_test.ipynb`
 
+The exhibition data can also be exported as **Linked Art** records and as a **nanopublication**. See the guide [Creating Linked Art and Nanopublications](Documentation/linked-art-nanopub.qmd).
+
 ---
 
 ## Getting started
@@ -34,7 +36,7 @@ Helper notebooks: `00_sparql_health_check.ipynb`, `00_wikibase_bot_test.ipynb`
 ### Requirements
 
 - [Quarto](https://quarto.org/) >= 1.3
-- Python >= 3.10 (with virtual environment)
+- Python >= 3.10 (with virtual environment); signing nanopublications needs Python >= 3.12
 
 ### Install Python dependencies
 
@@ -76,8 +78,11 @@ quarto preview
 | `catalogues/sprengel_raw/` | Raw MARC21-XML pages from DNB SRU API |
 | `catalogues/sprengel_exhibitions.csv` | Filtered, structured exhibition records |
 | `catalogues/images/` | DNB cover images (gitignored; fetched at runtime) |
+| `data-models/` | Data model, CSV data and the scripts that export it (`portability/`) |
+| `data-models/linked-art/` | Linked Art JSON-LD, written by `portability/build_linked_art.py` |
+| `data-models/nanopub/` | Nanopublications (TriG), written by `portability/build_nanopub.py` |
 | `WB4R/wikibase_generic_model.csv` | WB4R property/class alignment reference |
-| `Documentation/` | Glossary (EN + DE), protocol |
+| `Documentation/` | Glossary (EN + DE), protocol, guides (ORCID, Linked Art and nanopublications) |
 | `Linkedart/` | Linked Art ontology reference files |
 | `LIDO/` | Example LIDO XML files |
 | `docs/` | Rendered Quarto website (GitHub Pages) |

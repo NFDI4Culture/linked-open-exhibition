@@ -26,6 +26,9 @@ output/ocr/
 
 .env.local
 
+# Path to the local Python for Quarto
+_environment.local
+
 # Python virtual environment, caches, and Gradio local files
 .venv/
 __pycache__/
@@ -36,3 +39,5 @@ local/
 
 # macOS folder metadata
 .DS_Store
+
+/_*.local

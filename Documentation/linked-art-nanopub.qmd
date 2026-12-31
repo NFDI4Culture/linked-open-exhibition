@@ -1,0 +1,239 @@
+---
+title: "Creating Linked Art and Nanopublications"
+subtitle: "Linked Open Exhibition"
+description: "Step-by-step guide to exporting the exhibition data as Linked Art JSON-LD and as a signed nanopublication"
+date: today
+jupyter: python3
+execute:
+  echo: false
+---
+
+## Overview
+
+The project data can be exported in two forms for reuse by others:
+
+| Output | What it is | Files | Script |
+|---|---|---|---|
+| **Linked Art** | one JSON-LD record for every artwork, person, organization, place, exhibition and exhibition catalogue | `data-models/linked-art/` | `data-models/portability/build_linked_art.py` |
+| **Nanopublication** | one small, signed and citable statement about a single exhibition | `data-models/nanopub/` | `data-models/portability/build_nanopub.py` |
+
+Both are made from the CSV files, not from the Wikibase. The nanopublication points to the Linked Art records, so Linked Art always comes first.
+
+```{mermaid}
+flowchart LR
+    CSV[/"CSV files<br/>data-models/import"/] --> LA["build_linked_art.py"]
+    MODEL[/"wikibase-model.json"/] --> LA
+    LA --> JSON[/"Linked Art records<br/>data-models/linked-art"/]
+    CSV --> NP["build_nanopub.py"]
+    NP --> DRAFT[/"unsigned draft<br/>nanopub/EXH001.trig"/]
+    DRAFT -->|"--publish-test"| TEST[/"signed copy<br/>nanopub/test/EXH001.trig"/]
+    TEST --> SERVER[("test server")]
+    JSON -->|"quarto render, git push"| WEB[("project website")]
+    DRAFT -. "points to" .-> WEB
+```
+
+This page explains how to create the outputs. For how each field is mapped, see [Linked Art export](../data-models/data-models.qmd#linked-art-export) and [Nanopublication](../data-models/data-models.qmd#nanopublication) in the data model.
+
+## Before you start
+
+You need Python 3.12 or later. Linked Art alone also works with Python 3.10. In the main folder of the repository, run:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+If PowerShell answers that "running scripts is disabled on this system", allow scripts for the current window and activate again:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.venv\Scripts\activate
+```
+
+Activate the environment in every new window, and run all commands on this page from the main folder of the repository.
+
+Quarto also has to know which Python to use. Set this once per computer, then `quarto render` works in any window:
+
+```powershell
+Set-Content _environment.local "QUARTO_PYTHON=$PWD\.venv\Scripts\python.exe"
+```
+
+The file `_environment.local` is not added to Git, because the path is different on every computer.
+
+## Create the Linked Art records
+
+### 1. Update the data
+
+Edit the CSV files in `data-models/import/`. The columns are described in the [data model](../data-models/data-models.qmd).
+
+### 2. Run the export
+
+```powershell
+python data-models/portability/build_linked_art.py
+```
+
+The script checks everything before it writes a file:
+
+- the CSV files follow the data model,
+- every record is valid against the official [Linked Art 1.0 schemas](https://linked.art/api/1.0/schema_docs/),
+- every link between records leads to a record that exists,
+- no property is left out by accident.
+
+If a check fails, the problems are listed and no files are changed. The first run needs an internet connection to download the schemas.
+
+### 3. Look at the result
+
+Each record is a file named after its ID, for example `event/EXH001.json` for an exhibition or `object/ART001.json` for an artwork. This is the current record of `EXH001`:
+
+```{python}
+#| output: asis
+from pathlib import Path
+
+DATA = Path("../data-models")
+
+
+def show(path, language):
+    text = (DATA / path).read_text(encoding="utf-8").strip()
+    print(f'::: {{.callout-note collapse="true" title="{path}"}}\n```{language}\n{text}\n```\n:::')
+
+
+show("linked-art/event/EXH001.json", "json")
+```
+
+### 4. Put the records online
+
+The `id` of each record is a web address on the project website. It works only after the site has been rendered and pushed:
+
+```powershell
+quarto render
+git add data-models docs
+git commit -m "Update Linked Art records"
+git push
+```
+
+Pushing the JSON files alone is not enough, because the website is served from the `docs/` folder. To check, open <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH001.json>.
+
+::: {.callout-important}
+Decide on the web address before others link to the records, because a later change breaks their links. A different address can be set with `--base https://example.org/data/`. The nanopublication uses `DEFAULT_BASE` in `build_linked_art.py`, so for a permanent change edit it there.
+:::
+
+## Create the nanopublication
+
+### What it contains
+
+A [nanopublication](https://nanopub.net/) has three parts:
+
+| Part | Question it answers |
+|---|---|
+| **Assertion** | What is stated? Title, dates, venue, organizer and travelling exhibition |
+| **Provenance** | Where does the statement come from? Sources, who makes it, and what the sources do not say |
+| **Publication info** | Who published it, when, and under which licence? |
+
+### 1. Create a signing key (once per person)
+
+A nanopublication is signed, so that others can check who made it and that it was not changed.
+
+```powershell
+python data-models/portability/build_nanopub.py --setup
+```
+
+This creates a key pair and a profile in the folder `.nanopub` in your home folder. An existing key is never overwritten.
+
+::: {.callout-warning}
+The file `id_rsa` is your private key. Do not share it or add it to the repository. Keep a backup: without it you cannot retract or replace your own nanopublications.
+:::
+
+The key belongs to the person named in `CREATOR` and `CREATOR_NAME` at the top of `build_nanopub.py`. If someone else signs, change both to their [ORCID](orcid-guide.qmd) and name before running `--setup`.
+
+### 2. Build the draft
+
+```powershell
+python data-models/portability/build_nanopub.py
+```
+
+This writes an unsigned draft with a temporary address. If the data has not changed, the file is left as it is. This is the current draft:
+
+```{python}
+#| output: asis
+show("nanopub/EXH001.trig", "turtle")
+```
+
+Read the note in the provenance part. It is written by hand in the script and has to be updated when the sources or the organizer change.
+
+### 3. Sign it and send it to the test server
+
+```powershell
+python data-models/portability/build_nanopub.py --publish-test
+```
+
+The script signs the draft, marks it as an example, sends it to the [test server](https://test.registry.knowledgepixels.com/np/) and prints the address where it can be viewed. The signed copy is kept in `data-models/nanopub/test/`.
+
+```{python}
+#| output: asis
+import re
+
+signed = DATA / "nanopub/test/EXH001.trig"
+if signed.exists():
+    code = re.search(r"https://w3id\.org/np/(RA[\w-]+)", signed.read_text(encoding="utf-8")).group(1)
+    print(f"Latest test copy: <https://test.registry.knowledgepixels.com/np/{code}>")
+```
+
+The long code that starts with `RA` is a checksum of the content. If anything changes, the nanopublication gets a new address. Do not cite a test address. The `w3id.org` address inside the file works only after a real publication.
+
+### 4. Check a signed copy
+
+```python
+from pathlib import Path
+from nanopub import Nanopub
+
+print(Nanopub(rdf=Path("data-models/nanopub/test/EXH001.trig")).is_valid)
+```
+
+`True` means that the signature and the checksum fit the content. A changed file gives an error.
+
+### Add another exhibition
+
+Add an entry to `NANOPUBS` in `build_nanopub.py`, with the sources and a note on what they do not say:
+
+```python
+    "EXH002": {
+        "sources": ["https://d-nb.info/957409494", "http://www.wikidata.org/entity/Q142068274"],
+        "note": "Title, dates and venue follow the sources. The organizers are not named in them.",
+    },
+```
+
+`--publish-test` sends every exhibition in the list.
+
+### Before the final publication
+
+The script cannot publish to the real network. This is on purpose: a published nanopublication can be retracted or replaced, but not changed. Check first:
+
+- [ ] The exhibition records are final and both scripts have been run again.
+- [ ] The Linked Art records are online and their addresses open.
+- [ ] The provenance note and the sources are correct.
+- [ ] The creator is the person who signs.
+- [ ] The licence is agreed. The script uses [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- [ ] A test copy has been sent and read by a second person.
+
+## Troubleshooting
+
+| Message | What to do |
+|---|---|
+| `No module named 'jsonschema'`, `'rdflib'` or `'nanopub'` | Activate the virtual environment and run `pip install -r requirements.txt`. `nanopub` is installed only with Python 3.12 or later |
+| `date '...' is not YYYY, YYYY-MM, YYYY-MM-DD or a decade` | For a range, use `start_date` and `end_date` in `production.csv` |
+| `points to '...', which does not exist` | An ID in a CSV file has no row of its own. Check for typing errors |
+| `no Linked Art export for [...]` | A new property is in the data. Add it to `build_linked_art.py`, or to `NOT_EXPORTED` with a reason |
+| `no nanopublication export for [...]` | The exhibition record has a new Linked Art property. Add it to `LINKS` or `LEFT_OUT` in `build_nanopub.py` |
+| `no artwork or work points to this production` | Enter the production in `production_id` of an artwork or work, or delete its row |
+| `no nanopub profile found` | Run the script once with `--setup` |
+| `the nanopub profile belongs to ...` | The key on this computer belongs to someone else than `CREATOR` |
+| `No module named 'yaml'` when running `quarto render` | Quarto uses a Python without the packages. Create `_environment.local` as described under [Before you start](#before-you-start) |
+| `docs/` is empty after a failed `quarto render` | Restore the last committed site with `git restore docs`, fix the error and render again |
+| A record address gives "404 not found" | Run `quarto render` and push the `docs/` folder |
+
+## Further reading
+
+- [Linked Art model](https://linked.art/model/)
+- [Nanopublication guidelines](https://nanopub.net/guidelines/working_draft/)
+- [Nanopub library for Python](https://nanopublication.github.io/nanopub-py/)

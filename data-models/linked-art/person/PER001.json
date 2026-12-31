@@ -1,0 +1,44 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/person/PER001.json",
+  "type": "Person",
+  "_label": "John Baldessari",
+  "identified_by": [
+    {
+      "type": "Name",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type",
+          "_label": "Primary Name"
+        }
+      ],
+      "content": "John Baldessari"
+    },
+    {
+      "type": "Identifier",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435704",
+          "type": "Type",
+          "_label": "System-Assigned Number"
+        }
+      ],
+      "content": "PER001"
+    }
+  ],
+  "equivalent": [
+    {
+      "id": "http://www.wikidata.org/entity/Q683378",
+      "type": "Person"
+    },
+    {
+      "id": "https://d-nb.info/gnd/118506153",
+      "type": "Person"
+    },
+    {
+      "id": "http://vocab.getty.edu/ulan/500098854",
+      "type": "Person"
+    }
+  ]
+}

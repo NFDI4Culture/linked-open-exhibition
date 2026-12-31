@@ -1,7 +1,7 @@
 ---
 title: "Data Models"
 subtitle: "Linked Open Exhibition"
-description: "Entity-relationship model for artworks, exhibitions, artists and catalogues, mapped to Wikidata, CIDOC CRM, Linked Art and LIDO, and loaded into Wikibase"
+description: "Entity-relationship model for artworks, exhibitions, artists and exhibition catalogues, mapped to Wikidata, CIDOC CRM, Linked Art and LIDO, and loaded into Wikibase"
 date: today
 jupyter: python3
 execute:
@@ -15,15 +15,18 @@ This page describes all entities of the Linked Open Exhibition model in one plac
 | Section | Entity | CSV template |
 |---|---|---|
 | [Artwork](#artwork) | artwork (with its terms: material, object type, place) | `import/artwork.csv`, `import/term.csv` |
-| [Item in Exhibition](#item-in-exhibition) | the `Exhibited at` statement of an artwork | `import/exhibition-item.csv` |
+| [Production](#production) | the making of an artwork or work: creator, date, place | `import/production.csv` |
+| [Work](#work) | human-made item that is not an artwork (documentation, publication, non-art print) | `import/work.csv` |
+| [Natural object](#natural-object) | rock, mineral, animal, plant | `import/natural-object.csv` |
+| [Item in Exhibition](#item-in-exhibition) | the `Exhibited at` statement of an artwork, work or natural object | `import/exhibition-item.csv` |
 | [Exhibition](#exhibition) | exhibition | `import/exhibition.csv` |
 | [Artist](#artist) | person (artist, author) | `import/person.csv` |
-| [Catalogue](#catalogue) | exhibition catalogue (book), publisher | `import/catalogue.csv`, `import/scan-location.csv` |
+| [Exhibition catalogue](#exhibition-catalogue) | book that documents an exhibition, publisher | `import/catalogue.csv`, `import/scan-location.csv` |
 
 The single source of truth is [wikibase-model.json](wikibase-model.json). The class and property tables on this page are generated from it, and the same file drives the creation of Wikibase properties and class items (see `catalogues/wikibase-artwork-load.ipynb`). The CSV-to-property tables describe what the load notebook does with each template column.
 
 ::: {.callout-note}
-The field list is **provisional** (version 0.1). Properties are mapped to four schemas: Wikidata, CIDOC CRM 7.1.3, Linked Art and LIDO. Iconclass and AAT are used as controlled vocabularies for subjects and terms. The earlier Wikibase4Research column is no longer part of the model.
+The field list is **provisional** (version 0.3). Properties are mapped to four schemas: Wikidata, CIDOC CRM 7.1.3, Linked Art and LIDO. Iconclass and AAT are used as controlled vocabularies for subjects and terms, and AAT also gives the type of an exhibition. The earlier Wikibase4Research column is no longer part of the model.
 :::
 
 ```{python}
@@ -45,24 +48,26 @@ def cell(v):
 
 
 def class_table(keys):
-    rows = ["| Class | Label (EN / DE) | Wikidata | CIDOC CRM | Linked Art | LIDO |",
-            "|---|---|---|---|---|---|"]
+    rows = ["| Class | Label (EN / DE) | Wikidata | CIDOC CRM | Linked Art | LIDO | AAT |",
+            "|---|---|---|---|---|---|---|"]
     for k in keys:
         c = CLASSES[k]
         e = c["equivalents"]
         wd = e.get("wikidata")
         wd_cell = f"[{wd}]({ns['wikidata']}{wd})" if wd else ""
+        aat = e.get("aat")
+        aat_cell = f"[{aat}]({ns['aat']}{aat})" if aat else ""
         rows.append(f"| **{k}** | {c['label_en']} / {c['label_de']} | {wd_cell} | "
-                    f"{cell(e.get('cidoc'))} | {cell(e.get('linked_art'))} | {cell(e.get('lido'))} |")
+                    f"{cell(e.get('cidoc'))} | {cell(e.get('linked_art'))} | {cell(e.get('lido'))} | {aat_cell} |")
     return "\n".join(rows)
 
 
-def prop_table(keys):
+def prop_table(keys, cls=None):
     rows = ["| Property | Label (EN / DE) | Wikibase datatype | Used on | Wikidata | CIDOC CRM | Linked Art | LIDO |",
             "|---|---|---|---|---|---|---|---|"]
     for k in keys:
         p = PROPS[k]
-        e = p["equivalents"]
+        e = {**p["equivalents"], **p.get("equivalents_by_class", {}).get(cls, {})}
         rows.append("| " + " | ".join([
             f"**{k}**",
             f"{p['label_en']} / {p['label_de']}",
@@ -84,27 +89,39 @@ def used_on(cls):
 
 ```{mermaid}
 erDiagram
-    PERSON ||--o{ ARTWORK : "creates"
+    PERSON }o--o{ PRODUCTION : "carries out"
+    ORGANIZATION }o--o{ PRODUCTION : "carries out"
+    PLACE |o--o{ PRODUCTION : "took place at"
+    PRODUCTION |o--o{ ARTWORK : "produced"
+    PRODUCTION |o--o{ WORK : "produced"
     OBJECT_TYPE ||--o{ ARTWORK : "classifies"
+    OBJECT_TYPE ||--o{ WORK : "classifies"
+    OBJECT_TYPE ||--o{ NATURAL_OBJECT : "classifies"
     MATERIAL }o--o{ ARTWORK : "made from"
+    MATERIAL }o--o{ WORK : "made from"
     PLACE |o--o{ ARTWORK : "current location"
+    PLACE |o--o{ WORK : "current location"
+    PLACE |o--o{ NATURAL_OBJECT : "current location"
     PLACE |o--o{ EXHIBITION : "held at"
     ARTWORK ||--o{ EXHIBITED_AT : "has statement"
+    WORK ||--o{ EXHIBITED_AT : "has statement"
+    NATURAL_OBJECT ||--o{ EXHIBITED_AT : "has statement"
     EXHIBITION ||--o{ EXHIBITED_AT : "is referenced by"
     ARTWORK ||--o{ APPEARS_IN : "has statement"
-    CATALOGUE ||--o{ APPEARS_IN : "is referenced by"
-    EXHIBITION |o--o{ CATALOGUE : "documented in"
-    PERSON }o--o{ CATALOGUE : "author"
-    ORGANIZATION |o--o{ CATALOGUE : "publishes"
+    EXHIBITION_CATALOGUE ||--o{ APPEARS_IN : "is referenced by"
+    EXHIBITION |o--o{ EXHIBITION : "travelling exhibition of"
+    PERSON }o--o{ EXHIBITION : "organizes"
+    ORGANIZATION }o--o{ EXHIBITION : "organizes"
+    EXHIBITION |o--o{ EXHIBITION_CATALOGUE : "documented in"
+    PERSON }o--o{ EXHIBITION_CATALOGUE : "author"
+    ORGANIZATION |o--o{ EXHIBITION_CATALOGUE : "publishes"
 
     ARTWORK {
         string local_id PK
         string instance_of
         string object_type
         string title
-        string creator
-        date inception
-        string date_text
+        string produced_by FK
         string object_type_text
         string materials_text
         string main_subject
@@ -123,8 +140,46 @@ erDiagram
         string commons_category
         string wikidata_qid
     }
+    PRODUCTION {
+        string production_id PK
+        string label
+        string creator_ids FK "person or organization"
+        date date_created
+        date start_date
+        date end_date
+        string date_text
+        string place_id FK
+    }
+    WORK {
+        string work_id PK
+        string object_type_id FK
+        string title
+        string production_id FK
+        string material_ids FK
+        decimal height
+        decimal width
+        decimal depth
+        string inventory_number
+        string current_location_id FK
+        url image_url
+        string doi
+        string wikidata_qid
+    }
+    NATURAL_OBJECT {
+        string natural_object_id PK
+        string label_en
+        string label_de
+        string object_type_id FK
+        decimal height
+        decimal width
+        decimal depth
+        string inventory_number
+        string current_location_id FK
+        url image_url
+        string wikidata_qid
+    }
     EXHIBITED_AT {
-        string artwork_id FK
+        string item_id FK "artwork, work or natural object"
         string exhibition_id FK
         string catalogue_number "qualifier"
         string catalogue_page "qualifier"
@@ -146,15 +201,18 @@ erDiagram
         date start_date
         date end_date
         string venue_id FK
+        string organizer_ids FK
+        string part_of_id FK "travelling exhibition"
         string wikidata_qid
     }
-    CATALOGUE {
+    EXHIBITION_CATALOGUE {
         string catalogue_id PK
         string title
         string subtitle
         string publication_date
         string isbn13
         string dnb_edition_id
+        string doi
         url described_at_url
         url image_url
         string exhibition_id FK
@@ -165,12 +223,18 @@ erDiagram
         string name
         string wikidata_qid
         string gnd_id
+        string ulan_id
+        string orcid_id
+        string doi
     }
     ORGANIZATION {
         string term_id PK
         string label_en
         string label_de
         string wikidata_qid
+        string ulan_id
+        string ror_id
+        string doi
     }
     MATERIAL {
         string term_id PK
@@ -194,7 +258,7 @@ erDiagram
     }
 ```
 
-`EXHIBITED_AT` and `APPEARS_IN` are not items of their own. They are statements on the artwork whose value is the exhibition or catalogue, with the other columns as qualifiers. Multi-valued fields in the CSV files use `;` as separator.
+`EXHIBITED_AT` and `APPEARS_IN` are not items of their own. They are statements on the object whose value is the exhibition or exhibition catalogue, with the other columns as qualifiers. `PRODUCTION` is an item of its own. Multi-valued fields in the CSV files use `;` as separator.
 
 ## Properties for every class {#shared-properties}
 
@@ -209,13 +273,13 @@ print(prop_table(SHARED))
 
 ## Artwork {#artwork}
 
-An artwork is a human-made object created as a work of art. Persons, materials, object types and places are separate items that the artwork points to.
+An artwork is a human-made object created as a work of art. Its [production](#production), materials, object types and places are separate items that the artwork points to. The creator and the date are recorded on the production, not on the artwork.
 
 ### Classes
 
 ```{python}
 #| output: asis
-print(class_table(["artwork", "person", "material", "object_type", "place"]))
+print(class_table(["artwork", "material", "object_type", "place"]))
 ```
 
 ### Properties
@@ -232,6 +296,7 @@ print(prop_table(used_on("artwork")))
 | Iconclass | Subject of an artwork (`iconclass`) | External identifier, notation such as `71H7` |
 | AAT (Getty) | Materials and object types (`aat_id`) | External identifier, numeric ID |
 | GND | Persons (`gnd_id`) | External identifier |
+| ULAN, ORCID, ROR, DOI | Persons and organizations, see [Identifiers](#identifiers) | External identifier |
 | Wikidata | Cross-reference for all entity types (`wikidata_qid`) | External identifier |
 
 ### Dimensions
@@ -248,19 +313,19 @@ Materials, object types, places and organizations are items of their own. They a
 | `term_type` | Type (`instance_of`) | `material`, `object_type`, `place` or `organization`; the class item of that name |
 | `label_en`, `label_de` | item label | German label falls back to the English one |
 | `aat_id` | AAT ID (`aat_id`) | optional, for materials and object types |
+| `ulan_id`, `ror_id`, `doi` | ULAN ID, ROR ID, DOI | optional, for organizations only, see [Identifiers](#identifiers) |
 | `wikidata_qid` | Wikidata item (`wikidata_qid`) | optional |
 
 ### CSV source fields
 
-The artworks are loaded from [import/artwork.csv](import/artwork.csv), one row per artwork. Persons and terms are referenced by ID from [import/person.csv](import/person.csv) and [import/term.csv](import/term.csv).
+The artworks are loaded from [import/artwork.csv](import/artwork.csv), one row per artwork. Productions and terms are referenced by ID from [import/production.csv](import/production.csv) and [import/term.csv](import/term.csv).
 
 | CSV column | Wikibase property (model key) | Required | Notes |
 |---|---|---|---|
 | `artwork_id` | local ID (`local_id`) | Yes | for example `ART001` |
 | `title` | Title (`title`) | Yes | monolingual text, language `mul` |
 | `object_type_id` | Type (`instance_of`) | Yes | ID from `term.csv` with `term_type` `object_type`; the loader adds it as a second `Type` statement next to the class `artwork`, and does not use the separate `object_type` property |
-| `creator_id` | Creator (`creator`) | Yes | ID from `person.csv` |
-| `date_created` | Date of creation (`inception`) | Yes | `YYYY`, `YYYY-MM` or `YYYY-MM-DD`; a range such as `1997-98` is loaded with its start year and a warning |
+| `production_id` | Produced by (`produced_by`) | Yes | ID from `production.csv` |
 | `material_ids` | Material (`made_from_material`) | Yes | `;`-separated IDs from `term.csv` with `term_type` `material`, one statement each |
 | `height_cm` | Height (`height`) | Yes | centimetres |
 | `width_cm` | Width (`width`) | Yes | centimetres |
@@ -270,21 +335,113 @@ The artworks are loaded from [import/artwork.csv](import/artwork.csv), one row p
 | `image_url` | Image (`image_url`) | No | image URL |
 | `iconclass_notations` | Iconclass (`iconclass`) | No | `;`-separated notations |
 | `wikidata_qid` | Wikidata item (`wikidata_qid`) | No | |
-| `date_text` | Date of creation (as stated) (`date_text`) | No | date exactly as printed in the source |
 | `object_type_text` | Object type (as stated) (`object_type_text`) | No | object type exactly as printed in the source |
 | `materials_text` | Materials (as stated) (`materials_text`) | No | materials and technique exactly as printed in the source |
 
 The `*_text` fields keep the source wording, so a reviewer can compare it with the normalised statements.
 
-Fields in the model without a column in `artwork.csv` (`main_subject`, `depicts`, `part_of_series`, `catalog_code`, `current_owner`, `commons_category`) are defined in the Wikibase but not loaded yet. The link to an exhibition comes from `exhibition-item.csv` and the link to a catalogue from `scan-location.csv`.
+Fields in the model without a column in `artwork.csv` (`main_subject`, `depicts`, `part_of_series`, `catalog_code`, `current_owner`, `commons_category`) are defined in the Wikibase but not loaded yet. The link to an exhibition comes from `exhibition-item.csv` and the link to an exhibition catalogue from `scan-location.csv`.
+
+## Production {#production}
+
+A production is the activity in which an artwork or work was made. It sits between the makers and the object: the object points to its production with `Produced by`, and the production records who made it, when and where. This is the pattern of CIDOC CRM (E12 Production) and [Linked Art](https://linked.art/model/object/production/). In LIDO it is an event of the type Production.
+
+Materials stay on the object, because CIDOC CRM (P45) and Linked Art (`made_of`) describe what the object consists of, not what was used to make it.
+
+### Class
+
+```{python}
+#| output: asis
+print(class_table(["production"]))
+```
+
+### Properties
+
+```{python}
+#| output: asis
+print(prop_table(["produced_by"] + used_on("production"), "production"))
+```
+
+### CSV source fields
+
+[import/production.csv](import/production.csv), one row per production. Several objects may point to the same production, for example the parts of a series made together. Linked Art has no separate records for productions, so the [export](#linked-art-export) repeats the production in each object.
+
+| CSV column | Wikibase property (model key) | Required | Notes |
+|---|---|---|---|
+| `production_id` | local ID (`local_id`) | Yes | for example `PRD001` |
+| `label` | item label | Yes | for example "Production of Duck Pond Bar" |
+| `creator_ids` | Creator (`creator`) | No | `;`-separated IDs from `person.csv`, or of an `organization` in `term.csv` |
+| `date_created` | Date of creation (`inception`) | No | `YYYY`, `YYYY-MM`, `YYYY-MM-DD` or a decade such as `1970s` |
+| `start_date`, `end_date` | Start date (`start_date`), End date (`end_date`) | No | used instead of `date_created` when the production spans several years: 1988-89 is `1988` and `1989` |
+| `date_text` | Date of creation (as stated) (`date_text`) | No | date exactly as printed in the source |
+| `place_id` | location (`location`) | No | place of the production, ID from `term.csv` with `term_type` `place` |
+
+### Change from version 0.1
+
+Creator and date were statements on the artwork. The loader removes them there when it updates an existing artwork. A SPARQL query now goes through the production (property numbers are those of the local Wikibase, see `wikibase-ids.json`):
+
+```sparql
+# version 0.1:  ?artwork wdt:<creator> ?person .
+?artwork wdt:<produced_by>/wdt:<creator> ?person .
+```
+
+For an upload to Wikidata the two steps have to be joined again, because Wikidata records the creator (P170) and the date (P571) on the artwork.
+
+## Work {#work}
+
+A work is a human-made item in an exhibition that is not an artwork, for example documentation, a publication on display or a non-art print. What kind of work it is, is given by its object type from `term.csv`. A work has the same production, material and location properties as an artwork.
+
+A book that *documents* an exhibition is an [exhibition catalogue](#exhibition-catalogue). A book that is *shown in* an exhibition is a work.
+
+### Class
+
+```{python}
+#| output: asis
+print(class_table(["work"]))
+```
+
+### Properties
+
+```{python}
+#| output: asis
+print(prop_table(used_on("work"), "work"))
+```
+
+### CSV source fields
+
+[import/work.csv](import/work.csv), one row per work. `work_id` (for example `WRK001`) and `title` are required. The other columns are the same as in [`artwork.csv`](#artwork), plus `doi`. The file has no rows yet.
+
+## Natural object {#natural-object}
+
+A natural object is an item in an exhibition that was not made by humans, for example a rock, a mineral, an animal or a plant. It has no production and no creator. What it is (quartz, red fox) is given by its object type from `term.csv`, where the term can carry an AAT ID and a Wikidata item.
+
+CIDOC CRM has separate classes for these objects: E20 Biological Object for animals and plants, and the general E19 Physical Object for the others. Linked Art uses `HumanMadeObject` for them as well. Its [schema](https://linked.art/api/1.0/schema_docs/object/) defines that class as "a human-made object, part thereof, or a natural object with value imbued through interaction with human culture", so the AAT type "natural objects" is what tells them apart in Linked Art.
+
+### Class
+
+```{python}
+#| output: asis
+print(class_table(["natural_object"]))
+```
+
+### Properties
+
+```{python}
+#| output: asis
+print(prop_table(used_on("natural_object"), "natural_object"))
+```
+
+### CSV source fields
+
+[import/natural-object.csv](import/natural-object.csv), one row per object. `natural_object_id` (for example `NAT001`) and `label_en` are required. Natural objects have a label instead of a title. The other columns are the same as in [`artwork.csv`](#artwork). The file has no rows yet.
 
 ## Item in Exhibition {#item-in-exhibition}
 
-An artwork is linked to an exhibition with an **`Exhibited at`** statement on the artwork. The details that only the exhibition catalogue knows (catalogue number, catalogue page, the title as printed, a note) are added to that statement as qualifiers. There is no separate exhibition item. The model is the association between the [Artwork](#artwork) and [Exhibition](#exhibition) models.
+An artwork, [work](#work) or [natural object](#natural-object) is linked to an exhibition with an **`Exhibited at`** statement on the object. The details that only the exhibition catalogue knows (catalogue number, catalogue page, the title as printed, a note) are added to that statement as qualifiers. There is no separate exhibition item. The model is the association between these objects and the [Exhibition](#exhibition) model. In Linked Art the exhibited objects are members of a `Set`, and the exhibition points to that set with `used_specific_object`.
 
 ### Why qualifiers instead of a separate item?
 
-The catalogue details belong to one artwork in one exhibition. Qualifiers on the `Exhibited at` statement keep them next to the statement, work for artworks that appear in several exhibitions (one statement per exhibition), and follow the usual Wikidata pattern for exhibition history (P608).
+The catalogue details belong to one object in one exhibition. Qualifiers on the `Exhibited at` statement keep them next to the statement, work for objects that appear in several exhibitions (one statement per exhibition), and follow the usual Wikidata pattern for exhibition history (P608).
 
 ### Properties
 
@@ -295,7 +452,7 @@ print(prop_table(["exhibited_at"] + QUAL_EXHIBITED))
 
 ### Example
 
-Baldessari catalogue (Sprengel Museum Hannover), artwork `ART002`:
+Baldessari exhibition catalogue (Sprengel Museum Hannover), artwork `ART002`:
 
 | Statement | Value |
 |---|---|
@@ -304,11 +461,11 @@ Baldessari catalogue (Sprengel Museum Hannover), artwork `ART002`:
 
 ### CSV template
 
-[import/exhibition-item.csv](import/exhibition-item.csv) lists which artwork was shown in which exhibition. The loader turns each row into an `Exhibited at` statement on the artwork, with the catalogue columns as qualifiers.
+[import/exhibition-item.csv](import/exhibition-item.csv) lists which object was shown in which exhibition. The loader turns each row into an `Exhibited at` statement on the object, with the catalogue columns as qualifiers.
 
 | CSV column | Wikibase property (model key) | Remarks |
 |---|---|---|
-| `artwork_id` | the artwork item | ID from `artwork.csv` |
+| `item_id` | the artwork, work or natural object | ID from `artwork.csv`, `work.csv` or `natural-object.csv` |
 | `exhibition_id` | Exhibited at (`exhibited_at`) | ID from `exhibition.csv` |
 | `catalogue_number` | Catalogue number (`catalogue_number`) | qualifier |
 | `catalogue_page` | Page(s) (`catalogue_page`) | qualifier |
@@ -329,7 +486,7 @@ Baldessari catalogue (Sprengel Museum Hannover), artwork `ART002`:
 
 ## Exhibition {#exhibition}
 
-An exhibition is a temporary presentation of artworks at a venue. The artworks point to the exhibition with `Exhibited at`; the exhibition points to its catalogues with `Exhibition catalogue`.
+An exhibition is a temporary presentation of artworks and other objects at a venue. The objects point to the exhibition with `Exhibited at`; the exhibition points to its exhibition catalogues with `Exhibition catalogue`.
 
 ### Class
 
@@ -342,10 +499,32 @@ print(class_table(["exhibition"]))
 
 ```{python}
 #| output: asis
-print(prop_table(used_on("exhibition")))
+print(prop_table(used_on("exhibition"), "exhibition"))
 ```
 
 The shared properties `local_id`, `instance_of` and `wikidata_qid` are listed [above](#shared-properties).
+
+### Physical location {#exhibition-location}
+
+The Wikibase property `location` is used on objects and on exhibitions, as Wikidata does with P276, and on productions. The other schemas distinguish the two cases: an object *has* a location, an activity *takes place* at one. An export must therefore choose the mapping by the class of the item. In `wikibase-model.json`, `equivalents` holds the default mapping and `equivalents_by_class` overrides it for a class.
+
+| `location` on | CIDOC CRM | Linked Art | LIDO |
+|---|---|---|---|
+| artwork, work, natural object | P55_has_current_location | `current_location` | `lido:repositorySet/lido:repositoryLocation` |
+| exhibition, production | P7_took_place_at | `took_place_at` | `lido:eventSet/lido:event/lido:eventPlace/lido:place` |
+
+In all three schemas the value is a place (E53_Place, `Place`, `lido:place`). The following rules come from the Linked Art [exhibition](https://linked.art/model/exhibition/) and [place](https://linked.art/model/place/) models:
+
+- The venue is the site, not the institution. A museum that organises the exhibition is a separate `Group`, linked with `carried_out_by` (`organizer` in this model).
+- An exhibition shown at several venues has one item per venue (`EXH001` in Hannover, `EXH002` in Dresden). Both point to the travelling exhibition `EXH003` with `Part of exhibition`. The travelling exhibition has the overall dates but no venue and no objects of its own. An exhibition that others are part of gets the type [AAT 300054773](http://vocab.getty.edu/aat/300054773) "traveling exhibitions" in the export.
+- The type of the activity is [AAT 300054766](http://vocab.getty.edu/aat/300054766) "exhibitions (events)". The LIDO event type [lido00225](http://terminology.lido-schema.org/lido00225) is an exact match for it.
+
+`EXH001` in Linked Art, as written by the [export](#linked-art-export):
+
+```{python}
+#| output: asis
+print("```json\n" + Path("linked-art/event/EXH001.json").read_text(encoding="utf-8") + "```")
+```
 
 ### Example
 
@@ -356,7 +535,9 @@ Exhibition `EXH001` (Sprengel Museum Hannover, [Q141747732](https://www.wikidata
 | Title | BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999 |
 | Start date | 1999-09-26 |
 | End date | 2000-01-02 |
-| location | `PLC001` (Sprengel Museum Hannover) |
+| location | `PLC001` (Sprengel Museum Hannover, the place) |
+| Organizer | `ORG002` (Sprengel Museum Hannover, the organization) |
+| Part of exhibition | `EXH003` (travelling exhibition) |
 | Exhibition catalogue | `CAT001` |
 
 ### CSV source fields
@@ -370,9 +551,11 @@ The exhibitions are loaded from [import/exhibition.csv](import/exhibition.csv), 
 | `start_date` | Start date (`start_date`) | No | `YYYY`, `YYYY-MM` or `YYYY-MM-DD` |
 | `end_date` | End date (`end_date`) | No | same formats |
 | `venue_id` | location (`location`) | No | ID from `term.csv` with `term_type` `place` |
+| `organizer_ids` | Organizer (`organizer`) | No | `;`-separated IDs of an `organization` in `term.csv` or from `person.csv`. A museum that is both organizer and venue has two rows in `term.csv`, one as `organization` and one as `place` |
+| `part_of_id` | Part of exhibition (`part_of_exhibition`) | No | ID of the travelling exhibition, also a row in `exhibition.csv`; one level only |
 | `wikidata_qid` | Wikidata item (`wikidata_qid`) | No | |
 
-`Exhibition catalogue` has no column here. The loader adds it from the `exhibition_id` column of `catalogue.csv`, after the catalogues are loaded.
+`Exhibition catalogue` has no column here. The loader adds it from the `exhibition_id` column of `catalogue.csv`, after the exhibition catalogues are loaded.
 
 ### Not yet modelled
 
@@ -383,7 +566,6 @@ The earlier draft of this page listed further Wikidata properties. They are not 
 | Curator | P1640 | P14_carried_out_by |
 | Participant | P710 | P11_had_participant |
 | Official website | P856 | P1_is_identified_by |
-| Organizer | P664 | P14_carried_out_by |
 | Country | P17 | P7_took_place_at |
 | Language | P407 | P72_has_language |
 | Theme | P921 | P129_is_about |
@@ -393,7 +575,7 @@ The earlier draft of this page listed further Wikidata properties. They are not 
 
 ## Artist {#artist}
 
-Artists, catalogue authors and other people are items of the class `person`. The class is deliberately small: a name (the item label) and identifiers. Biographical data stays in Wikidata and is reachable through `wikidata_qid`.
+Artists, authors of exhibition catalogues and other people are items of the class `person`. The class is deliberately small: a name (the item label) and identifiers. Biographical data stays in Wikidata and is reachable through `wikidata_qid`.
 
 ### Class
 
@@ -409,7 +591,7 @@ print(class_table(["person"]))
 print(prop_table(used_on("person")))
 ```
 
-The shared properties `local_id`, `instance_of` and `wikidata_qid` are listed [above](#shared-properties). A person is used as `creator` of an artwork and as `author` of a catalogue.
+The shared properties `local_id`, `instance_of` and `wikidata_qid` are listed [above](#shared-properties). A person is used as `creator` of a [production](#production) and as `author` of an exhibition catalogue. A person can also be the `organizer` of an exhibition.
 
 ### Example
 
@@ -420,6 +602,7 @@ Person `PER001`:
 | Label | John Baldessari |
 | Wikidata item | [Q683378](https://www.wikidata.org/wiki/Q683378) |
 | GND ID | 118506153 |
+| ULAN ID | [500098854](http://vocab.getty.edu/ulan/500098854) |
 
 ### CSV source fields
 
@@ -431,6 +614,21 @@ The persons are loaded from [import/person.csv](import/person.csv), one row per 
 | `name` | item label | used as English and German label |
 | `wikidata_qid` | Wikidata item (`wikidata_qid`) | optional |
 | `gnd_id` | GND ID (`gnd_id`) | optional |
+| `ulan_id` | ULAN ID (`ulan_id`) | optional |
+| `orcid_id` | ORCID iD (`orcid_id`) | optional |
+| `doi` | DOI (`doi`) | optional |
+
+### Identifiers for persons and organizations {#identifiers}
+
+| Identifier | Persons | Organizations | Format | Use |
+|---|---|---|---|---|
+| GND (`gnd_id`) | yes | no | `118506153` | German authority file |
+| ULAN (`ulan_id`) | yes | yes | `500098854` | artists, museums and other art institutions |
+| ORCID (`orcid_id`) | yes | no | `0000-0002-1825-0097` | living researchers, curators and authors |
+| ROR (`ror_id`) | no | yes | `04aj4c181` | research organizations |
+| DOI (`doi`) | yes | yes | `10.13039/501100001659` | mostly for works and exhibition catalogues; organizations can have one in the Crossref Funder Registry |
+
+Identifiers are entered without the URL prefix. The format is the `pattern` in `wikibase-model.json`. The loader and `portability/build.py` reject values that do not match it, and the loader also checks the ORCID check digit. Organizations are rows in `term.csv` with `term_type` `organization`.
 
 ### Not yet modelled
 
@@ -444,13 +642,12 @@ The earlier draft of this page listed biographical properties. They are not in `
 | Date of birth | P569 | P82_at_some_time_within (E52_Time-Span) |
 | Date of death | P570 | P82_at_some_time_within (E52_Time-Span) |
 | Citizenship | P27 | P2_has_type (E55_Type) |
-| Getty ULAN | P245 | P1_is_identified_by (E42_Identifier) |
 | VIAF | P214 | P1_is_identified_by (E42_Identifier) |
 | ISNI | P213 | P1_is_identified_by (E42_Identifier) |
 
-## Catalogue {#catalogue}
+## Exhibition catalogue {#exhibition-catalogue}
 
-A catalogue is a published book, for example the one that accompanies an exhibition. Catalogues are also the source of the artwork records: each artwork records the catalogue it was taken from.
+An exhibition catalogue is a published book that documents an exhibition. Exhibition catalogues are also the source of the artwork records: each artwork records the exhibition catalogue it was taken from. In the CSV files, the ID map and the SQL schema the class has the short key `catalogue`.
 
 ### Classes
 
@@ -470,12 +667,12 @@ The shared properties `local_id`, `instance_of` and `wikidata_qid` are listed [a
 
 ### CSV source fields
 
-The fields above are loaded from [import/catalogue.csv](import/catalogue.csv) (one row per catalogue) by the notebook `catalogues/wikibase-artwork-load.ipynb`.
+The fields above are loaded from [import/catalogue.csv](import/catalogue.csv) (one row per exhibition catalogue) by the notebook `catalogues/wikibase-artwork-load.ipynb`.
 
 | CSV column | Wikibase property (model key) | Remarks |
 |---|---|---|
 | `catalogue_id` | local ID (`local_id`) | for example `CAT001` |
-| (class) | Type (`instance_of`) | the class item `catalogue`, equivalent to Wikidata Q2352616 |
+| (class) | Type (`instance_of`) | the class item `exhibition catalogue`, equivalent to Wikidata Q780605 |
 | `title` | Title (`title`) | monolingual text |
 | `subtitle` | Subtitle (`subtitle`) | string, as printed |
 | `author_ids` | Author (`author`) | `;`-separated IDs from `person.csv`, one statement each |
@@ -483,16 +680,17 @@ The fields above are loaded from [import/catalogue.csv](import/catalogue.csv) (o
 | `publication_date` | Publication date (`publication_date`) | `YYYY` or `YYYY-MM-DD` |
 | `isbn13` | ISBN-13 (`isbn13`) | checked for a valid check digit |
 | `dnb_edition_id` | DNB edition ID (`dnb_edition_id`) | Wikidata P1292; used instead of GND, because the DNB gives books an IDN, not a GND ID |
+| `doi` | DOI (`doi`) | optional, without the `https://doi.org/` prefix |
 | `described_at_url` | Described at URL (`described_at_url`) | for example `https://d-nb.info/957409494` |
 | `image_url` | Image (`image_url`) | cover image URL (optional) |
-| `exhibition_id` | Catalogue of (`catalogue_of`) | links the catalogue to its exhibitions from `exhibition.csv` (several IDs separated by `;`, for a catalogue that covers more than one venue); each exhibition gets the inverse statement Exhibition catalogue (`exhibition_catalogue`) |
+| `exhibition_id` | Exhibition catalogue of (`catalogue_of`) | links the exhibition catalogue to its exhibitions from `exhibition.csv` (several IDs separated by `;`, for one that covers more than one venue); each exhibition gets the inverse statement Exhibition catalogue (`exhibition_catalogue`) |
 | `wikidata_qid` | Wikidata item (`wikidata_qid`) | optional |
 
-The first entry, `CAT001`, is the catalogue of the exhibition `EXH001` ("BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"), DNB record [957409494](https://d-nb.info/957409494). The artworks point to the same exhibition with `Exhibited at`, so the exhibition item connects the artworks and the catalogue.
+The first entry, `CAT001`, is the exhibition catalogue of the exhibition `EXH001` ("BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"), DNB record [957409494](https://d-nb.info/957409494). The artworks point to the same exhibition with `Exhibited at`, so the exhibition item connects the artworks and the exhibition catalogue.
 
-### Which catalogue an artwork appears in, and where
+### Which exhibition catalogue an artwork appears in, and where
 
-Each artwork records the catalogue it appears in with an `Appears in catalogue` statement. For the Baldessari artworks this is `CAT001`, because that is the catalogue the records were taken from. The statements come from [import/scan-location.csv](import/scan-location.csv), one row per artwork and catalogue (and per page, once pages are known). The columns after `catalogue_id` are optional. When they are filled in, they let a reviewer check the extraction against the scan. An artwork on several pages has several rows. The loader turns each row into a statement on the artwork (pointing to the catalogue item) with the other columns as qualifiers.
+Each artwork records the exhibition catalogue it appears in with an `Appears in exhibition catalogue` statement. For the Baldessari artworks this is `CAT001`, because that is the one the records were taken from. The statements come from [import/scan-location.csv](import/scan-location.csv), one row per artwork and exhibition catalogue (and per page, once pages are known). The columns after `catalogue_id` are optional. When they are filled in, they let a reviewer check the extraction against the scan. An artwork on several pages has several rows. The loader turns each row into a statement on the artwork (pointing to the exhibition catalogue item) with the other columns as qualifiers.
 
 ```{python}
 #| output: asis
@@ -502,7 +700,7 @@ print(prop_table(["appears_in_catalogue"] + QUAL_SCAN))
 | CSV column | Wikibase property (model key) | Remarks |
 |---|---|---|
 | `artwork_id` | the artwork item | ID from `artwork.csv` |
-| `catalogue_id` | Appears in catalogue (`appears_in_catalogue`) | ID from `catalogue.csv` |
+| `catalogue_id` | Appears in exhibition catalogue (`appears_in_catalogue`) | ID from `catalogue.csv` |
 | `scan_page` | Scan page (`scan_page`) | optional. Position of the page in the scan, first page = 1. This is not the printed page number, which stays in `catalogue_page` of `exhibition-item.csv`; the two usually differ by an offset |
 | `scan_region` | Scan region (`scan_region`) | optional, see below |
 | `extraction_method` | Extraction method (`extraction_method`) | for example `plan-c qwen3-vl:8b`, `plan-b hocr`, `manual` |
@@ -513,13 +711,39 @@ print(prop_table(["appears_in_catalogue"] + QUAL_SCAN))
 
 The rows in `scan-location.csv` currently only link every artwork to `CAT001`. Pages, regions, extraction method and review status will be added when the extraction data (plan B) is ready.
 
-### Best practices for catalogue records
+### Best practices for exhibition catalogue records
 
 1. **Use Wikidata items**: link to existing Wikidata items for authors and organizations to enable cross-institutional discovery.
 2. **ISBN validation**: ISBN-13 numbers must have a valid check digit. Use the format with hyphens (978-X-XXXX-XXXX-X) for readability.
 3. **Publication dates**: use ISO 8601 (YYYY-MM-DD) where precise dates are available, or just YYYY for year-only precision.
-4. **Multilingual titles**: where a catalogue is published in several languages, add further title statements as monolingual text.
+4. **Multilingual titles**: where an exhibition catalogue is published in several languages, add further title statements as monolingual text.
 5. **URL persistence**: prefer persistent URLs (DOI or similar) over temporary web links for `described_at_url`.
+
+## Linked Art export {#linked-art-export}
+
+`portability/build_linked_art.py` writes the CSV data as [Linked Art](https://linked.art/) JSON-LD, one file per record, into `data-models/linked-art/`:
+
+| Folder | Records | Linked Art class |
+|---|---|---|
+| `object/` | artworks, works, natural objects | `HumanMadeObject` with its `Production` |
+| `event/` | exhibitions | `Activity` |
+| `set/` | the objects shown in an exhibition | `Set` |
+| `text/` | exhibition catalogues | `LinguisticObject` |
+| `image/` | visual content of artworks with an Iconclass notation | `VisualItem` |
+| `person/`, `group/`, `place/`, `concept/` | persons, organizations, places, materials and object types | `Person`, `Group`, `Place`, `Material`, `Type` |
+
+```
+python data-models/portability/build_linked_art.py
+```
+
+Before anything is written, every record is validated against the official [Linked Art 1.0 JSON schemas](https://linked.art/api/1.0/schema_docs/), and every link between records is checked. A property that the script does not know stops the export, so a new property cannot be left out by accident. The schemas are downloaded once and kept in `local/linked-art-schema/`.
+
+Points to know:
+
+- **Dates.** A year becomes the span from 1 January to 31 December, a range runs from the start of its first year to the end of its last. The date as printed is the name of the time span.
+- **Details of a showing.** Catalogue number, page, title as exhibited and note are recorded on an embedded activity (`used_for`) that is part of the exhibition.
+- **Appears in exhibition catalogue.** The schemas allow only embedded text here, not a link, so the export writes a bibliography statement.
+- **Not exported.** Publisher, publication date, subtitle, ISBN, DNB number and web page of an exhibition catalogue have no Linked Art mapping in this model. Scan page, scan region, extraction method and review status describe the work process, not the artwork.
 
 ## Related standards and references {#references}
 

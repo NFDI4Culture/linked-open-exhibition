@@ -1,12 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!DOCTYPE loe SYSTEM "linked-open-exhibition.dtd">
-<loe model="linked-open-exhibition artwork and exhibition model" version="0.1-provisional">
+<loe model="linked-open-exhibition artwork and exhibition model" version="0.3-provisional">
   <artwork id="ART001" wikibase="Q50" source="artwork.csv:2">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Duck Pond Bar, National City, California</title>
-    <creator ref="PER001"/>
-    <inception>1967</inception>
-    <date_text>1967</date_text>
+    <produced_by ref="PRD001"/>
     <object_type_text>Acrylic and photoemulsion on canvas</object_type_text>
     <materials_text>Acrylic and photoemulsion on canvas</materials_text>
     <made_from_material ref="MAT003"/>
@@ -19,9 +17,7 @@
   <artwork id="ART002" wikibase="Q51" source="artwork.csv:3">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">The Former Site Of Duck Pond Bar, 3003 National City Blvd., National City California</title>
-    <creator ref="PER001"/>
-    <inception>1996</inception>
-    <date_text>1996</date_text>
+    <produced_by ref="PRD002"/>
     <object_type_text>Acrylic and photoemulsion on canvas</object_type_text>
     <materials_text>Acrylic and photoemulsion on canvas</materials_text>
     <made_from_material ref="MAT003"/>
@@ -34,9 +30,7 @@
   <artwork id="ART003" wikibase="Q52" source="artwork.csv:4">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Size /Shape (Destiny)</title>
-    <creator ref="PER001"/>
-    <inception>1988-89</inception>
-    <date_text>1988-89</date_text>
+    <produced_by ref="PRD003"/>
     <object_type_text>Photography</object_type_text>
     <materials_text>Black and white photographs</materials_text>
     <made_from_material ref="MAT005"/>
@@ -47,9 +41,7 @@
   <artwork id="ART004" wikibase="Q53" source="artwork.csv:5">
     <instance_of ref="TYP005"/>
     <title xml:lang="mul">Potato And Lightbulb</title>
-    <creator ref="PER001"/>
-    <inception>1997-98</inception>
-    <date_text>1997-98</date_text>
+    <produced_by ref="PRD004"/>
     <object_type_text>wallpaper</object_type_text>
     <materials_text>wallpaper</materials_text>
     <made_from_material ref="MAT006"/>
@@ -58,9 +50,7 @@
   <artwork id="ART005" wikibase="Q54" source="artwork.csv:6">
     <instance_of ref="TYP005"/>
     <title xml:lang="mul">Pretzel And Ear</title>
-    <creator ref="PER001"/>
-    <inception>1997-98</inception>
-    <date_text>1997-98</date_text>
+    <produced_by ref="PRD005"/>
     <object_type_text>wallpaper</object_type_text>
     <materials_text>wallpaper</materials_text>
     <made_from_material ref="MAT006"/>
@@ -69,9 +59,7 @@
   <artwork id="ART006" wikibase="Q55" source="artwork.csv:7">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Goya Series: Strange</title>
-    <creator ref="PER001"/>
-    <inception>1997</inception>
-    <date_text>1997</date_text>
+    <produced_by ref="PRD006"/>
     <object_type_text>Ink jet on canvas</object_type_text>
     <materials_text>Ink jet on canvas</materials_text>
     <made_from_material ref="MAT001"/>
@@ -82,26 +70,20 @@
   </artwork>
   <artwork id="ART007" wikibase="Q56" source="artwork.csv:8">
     <title xml:lang="mul">Goya Series: These Too</title>
-    <creator ref="PER001"/>
-    <inception>1978</inception>
-    <date_text>1978</date_text>
+    <produced_by ref="PRD007"/>
     <appears_in_catalogue ref="CAT001"/>
   </artwork>
   <artwork id="ART008" wikibase="Q57" source="artwork.csv:9">
     <instance_of ref="TYP006"/>
     <title xml:lang="mul">The Life and Opinions of Tristan Shandy, Gentleman</title>
-    <creator ref="PER002"/>
-    <inception>1978</inception>
-    <date_text>1978</date_text>
+    <produced_by ref="PRD008"/>
     <object_type_text>Illustration</object_type_text>
     <appears_in_catalogue ref="CAT001"/>
   </artwork>
   <artwork id="ART009" wikibase="Q58" source="artwork.csv:10">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Box (Blind Fate and Culture)</title>
-    <creator ref="PER001"/>
-    <inception>1987</inception>
-    <date_text>1987</date_text>
+    <produced_by ref="PRD009"/>
     <object_type_text>photograph</object_type_text>
     <materials_text>Black and white photographs, acrylic</materials_text>
     <made_from_material ref="MAT005"/>
@@ -113,9 +95,7 @@
   <artwork id="ART010" wikibase="Q59" source="artwork.csv:11">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Team</title>
-    <creator ref="PER001"/>
-    <inception>1987</inception>
-    <date_text>1987</date_text>
+    <produced_by ref="PRD010"/>
     <object_type_text>photograph</object_type_text>
     <materials_text>Color and black and white photographs, acrylic, metallic paper</materials_text>
     <made_from_material ref="MAT007"/>
@@ -129,9 +109,7 @@
   <artwork id="ART011" wikibase="Q60" source="artwork.csv:12">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Hands/Feet</title>
-    <creator ref="PER001"/>
-    <inception>1988</inception>
-    <date_text>1988</date_text>
+    <produced_by ref="PRD011"/>
     <object_type_text>photograph</object_type_text>
     <materials_text>Black and white photographs</materials_text>
     <made_from_material ref="MAT005"/>
@@ -142,9 +120,7 @@
   <artwork id="ART012" wikibase="Q61" source="artwork.csv:13">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Six Ways To Pronounce Fiddles Tick (For L. Sterne)</title>
-    <creator ref="PER001"/>
-    <inception>1988</inception>
-    <date_text>1988</date_text>
+    <produced_by ref="PRD012"/>
     <object_type_text>photographs</object_type_text>
     <materials_text>Oil stain on gelatin silver photographs mounted on aluminium</materials_text>
     <made_from_material ref="MAT009"/>
@@ -159,9 +135,7 @@
   <artwork id="ART013" wikibase="Q62" source="artwork.csv:14">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Man Running/Men Carrying Box</title>
-    <creator ref="PER001"/>
-    <inception>1988-90</inception>
-    <date_text>1988-90</date_text>
+    <produced_by ref="PRD013"/>
     <object_type_text>photographs</object_type_text>
     <materials_text>Black and white photographs, vinyl paint, oil tint</materials_text>
     <made_from_material ref="MAT005"/>
@@ -176,9 +150,7 @@
   <artwork id="ART014" wikibase="Q63" source="artwork.csv:15">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Three Active Persons / With Standing Person</title>
-    <creator ref="PER001"/>
-    <inception>1990</inception>
-    <date_text>1990</date_text>
+    <produced_by ref="PRD014"/>
     <object_type_text>photographs</object_type_text>
     <materials_text>Color photographs, vinyl paint</materials_text>
     <made_from_material ref="MAT007"/>
@@ -192,9 +164,7 @@
   <artwork id="ART015" wikibase="Q64" source="artwork.csv:16">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Two Voided Books</title>
-    <creator ref="PER001"/>
-    <inception>1990</inception>
-    <date_text>1990</date_text>
+    <produced_by ref="PRD015"/>
     <object_type_text>photographs</object_type_text>
     <materials_text>Black and white photographs, vinyl paint</materials_text>
     <made_from_material ref="MAT005"/>
@@ -208,9 +178,7 @@
   <artwork id="ART016" wikibase="Q65" source="artwork.csv:17">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Telephone (For Kafka)</title>
-    <creator ref="PER001"/>
-    <inception>1991</inception>
-    <date_text>1991</date_text>
+    <produced_by ref="PRD016"/>
     <object_type_text>photographs</object_type_text>
     <materials_text>Color photograph, black and white photograph, vinyl paint</materials_text>
     <made_from_material ref="MAT007"/>
@@ -225,9 +193,7 @@
   <artwork id="ART017" wikibase="Q66" source="artwork.csv:18">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Four Fabrics (Patterned): Two Glasses/ Passers-By</title>
-    <creator ref="PER001"/>
-    <inception>1992</inception>
-    <date_text>1992</date_text>
+    <produced_by ref="PRD017"/>
     <object_type_text>photographs</object_type_text>
     <materials_text>Color photographs, black and white photographs, oil tint, Masonite</materials_text>
     <made_from_material ref="MAT007"/>
@@ -243,9 +209,7 @@
   <artwork id="ART018" wikibase="Q67" source="artwork.csv:19">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">The Phone Call: Faceless Man (Orange) With Glasses / Entanglement Of Worms</title>
-    <creator ref="PER001"/>
-    <inception>1992</inception>
-    <date_text>1992</date_text>
+    <produced_by ref="PRD018"/>
     <object_type_text>photographs</object_type_text>
     <materials_text>Color photographs, acrylic paint, crayon</materials_text>
     <made_from_material ref="MAT007"/>
@@ -260,9 +224,7 @@
   <artwork id="ART019" wikibase="Q68" source="artwork.csv:20">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Flying Saucer: Rainbow/Two Cyclists/ Dog/Gorilla And Bananas/Chaotic Situation / Couple/Tortoise/Gunman (Fallen)</title>
-    <creator ref="PER001"/>
-    <inception>1992</inception>
-    <date_text>1992</date_text>
+    <produced_by ref="PRD019"/>
     <object_type_text>photographs</object_type_text>
     <materials_text>Color photographs, black and white photographs, acrylic paint, Masonite</materials_text>
     <made_from_material ref="MAT007"/>
@@ -278,9 +240,7 @@
   <artwork id="ART020" wikibase="Q69" source="artwork.csv:21">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Man With Handlebar Mustache/ Two Branches (With Black Intrusion)</title>
-    <creator ref="PER001"/>
-    <inception>1992</inception>
-    <date_text>1992</date_text>
+    <produced_by ref="PRD020"/>
     <object_type_text>photographs</object_type_text>
     <materials_text>Color photograph, black and white photograph, photocopy on Gandhi Ashram paper, acrylic wash, paper stickers, crayon, oil enamel on rubber, oil enamel on formica, mounted on Masonite</materials_text>
     <made_from_material ref="MAT007"/>
@@ -303,9 +263,7 @@
   <artwork id="ART021" wikibase="Q70" source="artwork.csv:22">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Potatoes, Face (Smiling), Garbage Can, Landscape, Four Shapes + Red And Green Lines</title>
-    <creator ref="PER001"/>
-    <inception>1994</inception>
-    <date_text>1994</date_text>
+    <produced_by ref="PRD021"/>
     <object_type_text>photographs</object_type_text>
     <materials_text>Color photograph, black and white photograph, acrylic, oil pastel and pencil on paper</materials_text>
     <made_from_material ref="MAT007"/>
@@ -323,9 +281,7 @@
   <artwork id="ART022" wikibase="Q71" source="artwork.csv:23">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Pointing Hand, Desk, Lights, And Observers (Courtroom)</title>
-    <creator ref="PER001"/>
-    <inception>1995</inception>
-    <date_text>1995</date_text>
+    <produced_by ref="PRD022"/>
     <object_type_text>photographs</object_type_text>
     <materials_text>Black and white photographs, color photographs, acrylic, oil stick, pencil on paper</materials_text>
     <made_from_material ref="MAT005"/>
@@ -343,9 +299,7 @@
   <artwork id="ART023" wikibase="Q72" source="artwork.csv:24">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Three Running Figures (One Splashed). Trash Cans, And Poles (With Large Blue Shape)</title>
-    <creator ref="PER001"/>
-    <inception>1995</inception>
-    <date_text>1995</date_text>
+    <produced_by ref="PRD023"/>
     <object_type_text>photographs</object_type_text>
     <materials_text>Black and white photographs, color photographs, acrylic, oil stick, pencil on paper</materials_text>
     <made_from_material ref="MAT005"/>
@@ -363,9 +317,7 @@
   <artwork id="ART024" wikibase="Q73" source="artwork.csv:25">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Sunny Donuts, 724 Highland Avenue, National City, Calif.</title>
-    <creator ref="PER001"/>
-    <inception>1996</inception>
-    <date_text>1996</date_text>
+    <produced_by ref="PRD024"/>
     <object_type_text>painting</object_type_text>
     <materials_text>Acrylic and ink-jet on canvas</materials_text>
     <made_from_material ref="MAT003"/>
@@ -380,9 +332,7 @@
   <artwork id="ART025" wikibase="Q74" source="artwork.csv:26">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Former Site Of Duck Pond Bar, 3003 National City Blvd., National City, Calif.</title>
-    <creator ref="PER001"/>
-    <inception>1996</inception>
-    <date_text>1996</date_text>
+    <produced_by ref="PRD025"/>
     <object_type_text>painting</object_type_text>
     <materials_text>Acrylic and photoemulsion on canvas</materials_text>
     <made_from_material ref="MAT003"/>
@@ -397,9 +347,7 @@
   <artwork id="ART026" wikibase="Q75" source="artwork.csv:27">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Earl Scheib Auto Painting, 111 National City Blvd., National City, Calif.</title>
-    <creator ref="PER001"/>
-    <inception>1996</inception>
-    <date_text>1996</date_text>
+    <produced_by ref="PRD026"/>
     <object_type_text>painting</object_type_text>
     <materials_text>Acrylic and photoemulsion on canvas</materials_text>
     <made_from_material ref="MAT003"/>
@@ -414,9 +362,7 @@
   <artwork id="ART027" wikibase="Q76" source="artwork.csv:28">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">1121 East Second Street, National City, Calif.</title>
-    <creator ref="PER001"/>
-    <inception>1996</inception>
-    <date_text>1996</date_text>
+    <produced_by ref="PRD027"/>
     <object_type_text>painting</object_type_text>
     <materials_text>Acrylic and photoemulsion on canvas</materials_text>
     <made_from_material ref="MAT003"/>
@@ -431,9 +377,7 @@
   <artwork id="ART028" wikibase="Q77" source="artwork.csv:29">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Lourdes Restaurant, 1125 National City Blvd., National City, Calif.</title>
-    <creator ref="PER001"/>
-    <inception>1996</inception>
-    <date_text>1996</date_text>
+    <produced_by ref="PRD028"/>
     <object_type_text>painting</object_type_text>
     <materials_text>Acrylic and photoemulsion on canvas</materials_text>
     <made_from_material ref="MAT003"/>
@@ -448,9 +392,7 @@
   <artwork id="ART029" wikibase="Q78" source="artwork.csv:30">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Pink Pig, Highland Ave., National City, Calif.</title>
-    <creator ref="PER001"/>
-    <inception>1996</inception>
-    <date_text>1996</date_text>
+    <produced_by ref="PRD029"/>
     <object_type_text>painting</object_type_text>
     <materials_text>Acrylic and photoemulsion on canvas</materials_text>
     <made_from_material ref="MAT003"/>
@@ -465,9 +407,7 @@
   <artwork id="ART030" wikibase="Q79" source="artwork.csv:31">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Star Theater, 4762 Ridgeway Drive, Lincoln Acres, National City, Calif.</title>
-    <creator ref="PER001"/>
-    <inception>1996</inception>
-    <date_text>1996</date_text>
+    <produced_by ref="PRD030"/>
     <object_type_text>painting</object_type_text>
     <materials_text>Acrylic and photoemulsion on canvas</materials_text>
     <made_from_material ref="MAT003"/>
@@ -482,9 +422,7 @@
   <artwork id="ART031" wikibase="Q80" source="artwork.csv:32">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Arrive (With Motives And Reasons)</title>
-    <creator ref="PER001"/>
-    <inception>1996</inception>
-    <date_text>1996</date_text>
+    <produced_by ref="PRD031"/>
     <object_type_text>photographs</object_type_text>
     <materials_text>Color photographs, acrylic paint, crayon</materials_text>
     <made_from_material ref="MAT007"/>
@@ -499,9 +437,7 @@
   <artwork id="ART032" wikibase="Q81" source="artwork.csv:33">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Goya Series: There Isn't Time</title>
-    <creator ref="PER001"/>
-    <inception>1997</inception>
-    <date_text>1997</date_text>
+    <produced_by ref="PRD032"/>
     <object_type_text>Ink-jet print and hand lettering on canvas</object_type_text>
     <materials_text>Ink-jet print and hand lettering on canvas</materials_text>
     <made_from_material ref="MAT001"/>
@@ -516,9 +452,7 @@
   <artwork id="ART033" wikibase="Q82" source="artwork.csv:34">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Goya Series: As Is</title>
-    <creator ref="PER001"/>
-    <inception>1997</inception>
-    <date_text>1997</date_text>
+    <produced_by ref="PRD033"/>
     <object_type_text>Ink-jet print and hand lettering on canvas</object_type_text>
     <materials_text>Ink-jet print and hand lettering on canvas</materials_text>
     <made_from_material ref="MAT001"/>
@@ -533,9 +467,7 @@
   <artwork id="ART034" wikibase="Q83" source="artwork.csv:35">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Goya Series: So Much And More</title>
-    <creator ref="PER001"/>
-    <inception>1997</inception>
-    <date_text>1997</date_text>
+    <produced_by ref="PRD034"/>
     <object_type_text>Inkjet Print and hand lettering on canvas</object_type_text>
     <materials_text>Ink-jet print and hand lettering on canvas</materials_text>
     <made_from_material ref="MAT001"/>
@@ -550,9 +482,7 @@
   <artwork id="ART035" wikibase="Q84" source="artwork.csv:36">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Goya Series: And</title>
-    <creator ref="PER001"/>
-    <inception>1997</inception>
-    <date_text>1997</date_text>
+    <produced_by ref="PRD035"/>
     <object_type_text>Ink jet and synthetic polymer paint on canvas</object_type_text>
     <materials_text>Ink-jet print and hand lettering on canvas</materials_text>
     <made_from_material ref="MAT001"/>
@@ -567,9 +497,7 @@
   <artwork id="ART036" wikibase="Q85" source="artwork.csv:37">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Goya Series: These Too</title>
-    <creator ref="PER001"/>
-    <inception>1997</inception>
-    <date_text>1997</date_text>
+    <produced_by ref="PRD036"/>
     <object_type_text>Ink-jet print and hand lettering on canvas</object_type_text>
     <materials_text>Ink-jet print and hand lettering on canvas</materials_text>
     <made_from_material ref="MAT001"/>
@@ -588,9 +516,7 @@
   <artwork id="ART037" wikibase="Q86" source="artwork.csv:38">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Plant (Rotterdam #3)</title>
-    <creator ref="PER001"/>
-    <inception>1997-98</inception>
-    <date_text>1997-98</date_text>
+    <produced_by ref="PRD037"/>
     <object_type_text>photograph</object_type_text>
     <materials_text>Black and white photograph</materials_text>
     <made_from_material ref="MAT005"/>
@@ -603,9 +529,7 @@
   <artwork id="ART038" wikibase="Q88" source="artwork.csv:39">
     <instance_of ref="TYP004"/>
     <title xml:lang="mul">Lamp (Rotterdam #3)</title>
-    <creator ref="PER001"/>
-    <inception>1997-98</inception>
-    <date_text>1997-98</date_text>
+    <produced_by ref="PRD038"/>
     <object_type_text>photograph</object_type_text>
     <materials_text>Black and white photograph</materials_text>
     <made_from_material ref="MAT005"/>
@@ -617,14 +541,14 @@
   </artwork>
   <artwork id="ART039" wikibase="Q89" source="artwork.csv:40">
     <title xml:lang="mul">Installation photograph of Lamp</title>
-    <creator ref="PER001"/>
+    <produced_by ref="PRD039"/>
     <exhibited_at ref="EXH001"/>
     <exhibited_at ref="EXH002"/>
     <appears_in_catalogue ref="CAT001"/>
   </artwork>
   <artwork id="ART040" wikibase="Q90" source="artwork.csv:41">
     <title xml:lang="mul">Installation photograph of Plant</title>
-    <creator ref="PER001"/>
+    <produced_by ref="PRD040"/>
     <exhibited_at ref="EXH001"/>
     <exhibited_at ref="EXH002"/>
     <appears_in_catalogue ref="CAT001"/>
@@ -632,9 +556,7 @@
   <artwork id="ART041" wikibase="Q91" source="artwork.csv:42">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Elbow Series: Emu</title>
-    <creator ref="PER001"/>
-    <inception>1999</inception>
-    <date_text>1999</date_text>
+    <produced_by ref="PRD041"/>
     <object_type_text>Painting</object_type_text>
     <materials_text>Ink-jet on canvas, Folio D process on vinyl, hand lettering and acrylic paint</materials_text>
     <made_from_material ref="MAT001"/>
@@ -652,9 +574,7 @@
   <artwork id="ART042" wikibase="Q92" source="artwork.csv:43">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Elbow Series: Yak</title>
-    <creator ref="PER001"/>
-    <inception>1999</inception>
-    <date_text>1999</date_text>
+    <produced_by ref="PRD042"/>
     <object_type_text>Painting</object_type_text>
     <materials_text>Ink-jet on canvas; Folio D process on vinyl; hand lettering and acrylic paint</materials_text>
     <made_from_material ref="MAT001"/>
@@ -672,9 +592,7 @@
   <artwork id="ART043" wikibase="Q93" source="artwork.csv:44">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Elbow Series: Auk</title>
-    <creator ref="PER001"/>
-    <inception>1999</inception>
-    <date_text>1999</date_text>
+    <produced_by ref="PRD043"/>
     <object_type_text>Painting</object_type_text>
     <materials_text>Ink-jet on canvas; Folio D process on vinyl; hand lettering and acrylic paint</materials_text>
     <made_from_material ref="MAT001"/>
@@ -692,9 +610,7 @@
   <artwork id="ART044" wikibase="Q94" source="artwork.csv:45">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Elbow Series: Gnu</title>
-    <creator ref="PER001"/>
-    <inception>1999</inception>
-    <date_text>1999</date_text>
+    <produced_by ref="PRD044"/>
     <object_type_text>Painting</object_type_text>
     <materials_text>Ink-jet on canvas; Folio D process on vinyl; hand lettering and acrylic paint</materials_text>
     <made_from_material ref="MAT001"/>
@@ -712,9 +628,7 @@
   <artwork id="ART045" wikibase="Q95" source="artwork.csv:46">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Tetrad Series: Real Shadows</title>
-    <creator ref="PER001"/>
-    <inception>1989</inception>
-    <date_text>1989</date_text>
+    <produced_by ref="PRD045"/>
     <object_type_text>Painting</object_type_text>
     <materials_text>Digital printing; hand lettering; acrylic paint on canvas</materials_text>
     <made_from_material ref="MAT029"/>
@@ -730,9 +644,7 @@
   <artwork id="ART046" wikibase="Q96" source="artwork.csv:47">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Tetrad Series. All Getting On Together</title>
-    <creator ref="PER001"/>
-    <inception>1999</inception>
-    <date_text>1999</date_text>
+    <produced_by ref="PRD046"/>
     <object_type_text>Painting</object_type_text>
     <materials_text>Digital printing; hand lettering; acrylic paint on canvas</materials_text>
     <made_from_material ref="MAT029"/>
@@ -752,9 +664,7 @@
   <artwork id="ART047" wikibase="Q97" source="artwork.csv:48">
     <instance_of ref="TYP007"/>
     <title xml:lang="mul">Teaching A Plant The Alphabet</title>
-    <creator ref="PER001"/>
-    <inception>1972</inception>
-    <date_text>1972</date_text>
+    <produced_by ref="PRD047"/>
     <object_type_text>Super-8 film loop (originally 16 mm)</object_type_text>
     <materials_text>color; sound</materials_text>
     <made_from_material ref="MAT030"/>
@@ -764,9 +674,7 @@
   <artwork id="ART048" wikibase="Q98" source="artwork.csv:49">
     <instance_of ref="TYP007"/>
     <title xml:lang="mul">Taking A Slate: Ilene And David (#2)</title>
-    <creator ref="PER001"/>
-    <inception>1974</inception>
-    <date_text>1974</date_text>
+    <produced_by ref="PRD048"/>
     <object_type_text>Super-8 film loop (originally 16 mm)</object_type_text>
     <materials_text>black-and-white; sound</materials_text>
     <made_from_material ref="MAT032"/>
@@ -776,9 +684,7 @@
   <artwork id="ART049" wikibase="Q99" source="artwork.csv:50">
     <instance_of ref="TYP008"/>
     <title xml:lang="mul">Isocephaly</title>
-    <creator ref="PER001"/>
-    <inception>1968</inception>
-    <date_text>1968</date_text>
+    <produced_by ref="PRD049"/>
     <object_type_text>Super-8 film</object_type_text>
     <materials_text>color</materials_text>
     <made_from_material ref="MAT030"/>
@@ -787,9 +693,7 @@
   <artwork id="ART050" wikibase="Q100" source="artwork.csv:51">
     <instance_of ref="TYP007"/>
     <title xml:lang="mul">Taking A Slate: David</title>
-    <creator ref="PER001"/>
-    <inception>1974</inception>
-    <date_text>1974</date_text>
+    <produced_by ref="PRD050"/>
     <object_type_text>Super-8 film loop (originally 16 mm)</object_type_text>
     <materials_text>black-and-white; sound</materials_text>
     <made_from_material ref="MAT032"/>
@@ -799,9 +703,7 @@
   <artwork id="ART051" wikibase="Q101" source="artwork.csv:52">
     <instance_of ref="TYP009"/>
     <title xml:lang="mul">How We Do Art Now</title>
-    <creator ref="PER001"/>
-    <inception>1973</inception>
-    <date_text>1973</date_text>
+    <produced_by ref="PRD051"/>
     <object_type_text>video loop</object_type_text>
     <materials_text>black-and-white; sound</materials_text>
     <made_from_material ref="MAT032"/>
@@ -811,9 +713,7 @@
   <artwork id="ART052" wikibase="Q102" source="artwork.csv:53">
     <instance_of ref="TYP008"/>
     <title xml:lang="mul">What To Leave Out</title>
-    <creator ref="PER001"/>
-    <inception>1968</inception>
-    <date_text>1968</date_text>
+    <produced_by ref="PRD052"/>
     <object_type_text>Super-8 film</object_type_text>
     <materials_text>color</materials_text>
     <made_from_material ref="MAT030"/>
@@ -822,9 +722,7 @@
   <artwork id="ART053" wikibase="Q103" source="artwork.csv:54">
     <instance_of ref="TYP010"/>
     <title xml:lang="mul">Cremation</title>
-    <creator ref="PER001"/>
-    <inception>1970</inception>
-    <date_text>1970</date_text>
+    <produced_by ref="PRD053"/>
     <object_type_text>16 mm film</object_type_text>
     <materials_text>black-and-white; sound</materials_text>
     <made_from_material ref="MAT032"/>
@@ -834,9 +732,7 @@
   <artwork id="ART054" wikibase="Q104" source="artwork.csv:55">
     <instance_of ref="TYP008"/>
     <title xml:lang="mul">New York City Art History</title>
-    <creator ref="PER001"/>
-    <inception>1971</inception>
-    <date_text>1971</date_text>
+    <produced_by ref="PRD054"/>
     <object_type_text>Super-8 film</object_type_text>
     <materials_text>color</materials_text>
     <made_from_material ref="MAT030"/>
@@ -845,9 +741,7 @@
   <artwork id="ART055" wikibase="Q105" source="artwork.csv:56">
     <instance_of ref="TYP007"/>
     <title xml:lang="mul">The Eye Does Not Naturally Pan</title>
-    <creator ref="PER001"/>
-    <inception>1972-73</inception>
-    <date_text>1972-73</date_text>
+    <produced_by ref="PRD055"/>
     <object_type_text>Super-8 film loop (originally 16 mm)</object_type_text>
     <materials_text>black-and-white; sound</materials_text>
     <made_from_material ref="MAT032"/>
@@ -857,9 +751,7 @@
   <artwork id="ART056" wikibase="Q106" source="artwork.csv:57">
     <instance_of ref="TYP007"/>
     <title xml:lang="mul">Folding Hat: Version 1</title>
-    <creator ref="PER001"/>
-    <inception>1970</inception>
-    <date_text>1970</date_text>
+    <produced_by ref="PRD056"/>
     <object_type_text>Super-8 film loop (originally 16 mm)</object_type_text>
     <materials_text>black-and-white; sound</materials_text>
     <made_from_material ref="MAT032"/>
@@ -869,9 +761,7 @@
   <artwork id="ART057" wikibase="Q107" source="artwork.csv:58">
     <instance_of ref="TYP007"/>
     <title xml:lang="mul">Folding Hat</title>
-    <creator ref="PER001"/>
-    <inception>1970</inception>
-    <date_text>1970</date_text>
+    <produced_by ref="PRD057"/>
     <object_type_text>Super-8 film loop (originally 16 mm)</object_type_text>
     <materials_text>black-and-white; sound</materials_text>
     <made_from_material ref="MAT032"/>
@@ -881,9 +771,7 @@
   <artwork id="ART058" wikibase="Q108" source="artwork.csv:59">
     <instance_of ref="TYP007"/>
     <title xml:lang="mul">Black-Out</title>
-    <creator ref="PER001"/>
-    <inception>1971</inception>
-    <date_text>1971</date_text>
+    <produced_by ref="PRD058"/>
     <object_type_text>Super-8 film loop (originally 16 mm)</object_type_text>
     <materials_text>black-and-white; sound</materials_text>
     <made_from_material ref="MAT032"/>
@@ -893,9 +781,7 @@
   <artwork id="ART059" wikibase="Q109" source="artwork.csv:60">
     <instance_of ref="TYP007"/>
     <title xml:lang="mul">Black Painting</title>
-    <creator ref="PER001"/>
-    <inception>1970</inception>
-    <date_text>1970</date_text>
+    <produced_by ref="PRD059"/>
     <object_type_text>Super-8 film loop (originally 16 mm)</object_type_text>
     <materials_text>black-and-white; sound</materials_text>
     <made_from_material ref="MAT032"/>
@@ -905,9 +791,7 @@
   <artwork id="ART060" wikibase="Q110" source="artwork.csv:61">
     <instance_of ref="TYP007"/>
     <title xml:lang="mul">Easel Painting</title>
-    <creator ref="PER001"/>
-    <inception>1972-73</inception>
-    <date_text>1972-73</date_text>
+    <produced_by ref="PRD060"/>
     <object_type_text>Super-8 film loop (originally 16 mm)</object_type_text>
     <materials_text>color</materials_text>
     <made_from_material ref="MAT030"/>
@@ -916,9 +800,7 @@
   <artwork id="ART061" wikibase="Q111" source="artwork.csv:62">
     <instance_of ref="TYP007"/>
     <title xml:lang="mul">Black Curtain</title>
-    <creator ref="PER001"/>
-    <inception>1970</inception>
-    <date_text>1970</date_text>
+    <produced_by ref="PRD061"/>
     <object_type_text>Super-8 film loop (originally 16 mm)</object_type_text>
     <materials_text>black-and-white; sound</materials_text>
     <made_from_material ref="MAT032"/>
@@ -928,9 +810,7 @@
   <artwork id="ART062" wikibase="Q112" source="artwork.csv:63">
     <instance_of ref="TYP007"/>
     <title xml:lang="mul">Life Drawing</title>
-    <creator ref="PER001"/>
-    <inception>1970</inception>
-    <date_text>1970</date_text>
+    <produced_by ref="PRD062"/>
     <object_type_text>Super-8 film loop (originally 16 mm)</object_type_text>
     <materials_text>black-and-white; sound</materials_text>
     <made_from_material ref="MAT032"/>
@@ -940,9 +820,7 @@
   <artwork id="ART063" wikibase="Q113" source="artwork.csv:64">
     <instance_of ref="TYP007"/>
     <title xml:lang="mul">Time-Temperature</title>
-    <creator ref="PER001"/>
-    <inception>1972-73</inception>
-    <date_text>1972-73</date_text>
+    <produced_by ref="PRD063"/>
     <object_type_text>Super-8 film loop (originally 16 mm)</object_type_text>
     <materials_text>color</materials_text>
     <made_from_material ref="MAT030"/>
@@ -951,9 +829,7 @@
   <artwork id="ART064" wikibase="Q114" source="artwork.csv:65">
     <instance_of ref="TYP007"/>
     <title xml:lang="mul">Walking Forward Running Past</title>
-    <creator ref="PER001"/>
-    <inception>1972</inception>
-    <date_text>1972</date_text>
+    <produced_by ref="PRD064"/>
     <object_type_text>Super-8 film loop (originally 16 mm)</object_type_text>
     <materials_text>color</materials_text>
     <made_from_material ref="MAT030"/>
@@ -962,9 +838,7 @@
   <artwork id="ART065" wikibase="Q115" source="artwork.csv:66">
     <instance_of ref="TYP011"/>
     <title xml:lang="mul">Proust</title>
-    <creator ref="PER001"/>
-    <inception>1970s</inception>
-    <date_text>1970s</date_text>
+    <produced_by ref="PRD065"/>
     <object_type_text>film loop</object_type_text>
     <materials_text>16 mm; color</materials_text>
     <made_from_material ref="MAT033"/>
@@ -974,9 +848,7 @@
   <artwork id="ART066" wikibase="Q116" source="artwork.csv:67">
     <instance_of ref="TYP012"/>
     <title xml:lang="mul">Water To Wine To Water</title>
-    <creator ref="PER001"/>
-    <inception>1972-73</inception>
-    <date_text>1972-73</date_text>
+    <produced_by ref="PRD066"/>
     <object_type_text>Super-8 film loop</object_type_text>
     <materials_text>color</materials_text>
     <made_from_material ref="MAT030"/>
@@ -985,9 +857,7 @@
   <artwork id="ART067" wikibase="Q117" source="artwork.csv:68">
     <instance_of ref="TYP012"/>
     <title xml:lang="mul">The Hollywood Film</title>
-    <creator ref="PER001"/>
-    <inception>1972-73</inception>
-    <date_text>1972-73</date_text>
+    <produced_by ref="PRD067"/>
     <object_type_text>Super-8 film loop</object_type_text>
     <materials_text>color; sound</materials_text>
     <made_from_material ref="MAT030"/>
@@ -996,9 +866,7 @@
   </artwork>
   <artwork id="ART068" wikibase="Q118" source="artwork.csv:69">
     <title xml:lang="mul">Police Drawing</title>
-    <creator ref="PER001"/>
-    <inception>1971</inception>
-    <date_text>1971</date_text>
+    <produced_by ref="PRD068"/>
     <object_type_text>black-and-white</object_type_text>
     <materials_text>color; sound</materials_text>
     <made_from_material ref="MAT030"/>
@@ -1008,9 +876,7 @@
   <artwork id="ART069" wikibase="Q119" source="artwork.csv:70">
     <instance_of ref="TYP012"/>
     <title xml:lang="mul">Throwing Leaves Back At Tree</title>
-    <creator ref="PER001"/>
-    <inception>1973</inception>
-    <date_text>1973</date_text>
+    <produced_by ref="PRD069"/>
     <object_type_text>Super-8 film loop</object_type_text>
     <materials_text>color; sound</materials_text>
     <made_from_material ref="MAT030"/>
@@ -1020,9 +886,7 @@
   <artwork id="ART070" wikibase="Q120" source="artwork.csv:71">
     <instance_of ref="TYP011"/>
     <title xml:lang="mul">The Italian Tape</title>
-    <creator ref="PER001"/>
-    <inception>1974</inception>
-    <date_text>1974</date_text>
+    <produced_by ref="PRD070"/>
     <object_type_text>black-and-white film loop</object_type_text>
     <materials_text>color</materials_text>
     <made_from_material ref="MAT030"/>
@@ -1031,9 +895,7 @@
   <artwork id="ART071" wikibase="Q121" source="artwork.csv:72">
     <instance_of ref="TYP012"/>
     <title xml:lang="mul">Ice Cubes Sliding</title>
-    <creator ref="PER001"/>
-    <inception>1974</inception>
-    <date_text>1974</date_text>
+    <produced_by ref="PRD071"/>
     <object_type_text>Super-8 film loop</object_type_text>
     <materials_text>color</materials_text>
     <made_from_material ref="MAT030"/>
@@ -1042,9 +904,7 @@
   <artwork id="ART072" wikibase="Q122" source="artwork.csv:73">
     <instance_of ref="TYP011"/>
     <title xml:lang="mul">Inventory</title>
-    <creator ref="PER001"/>
-    <inception>1972</inception>
-    <date_text>1972</date_text>
+    <produced_by ref="PRD072"/>
     <object_type_text>black-and-white film loop</object_type_text>
     <made_from_material ref="MAT032"/>
     <appears_in_catalogue ref="CAT001"/>
@@ -1052,20 +912,537 @@
   <artwork id="ART073" wikibase="Q123" source="artwork.csv:74">
     <instance_of ref="TYP011"/>
     <title xml:lang="mul">Two Colorful Melodies</title>
-    <creator ref="PER001"/>
-    <inception>1977</inception>
-    <date_text>1977</date_text>
+    <produced_by ref="PRD073"/>
     <object_type_text>color film loop</object_type_text>
     <materials_text>sound</materials_text>
     <made_from_material ref="MAT031"/>
     <made_from_material ref="MAT030"/>
     <appears_in_catalogue ref="CAT001"/>
   </artwork>
+  <production id="PRD001" source="production.csv:2">
+    <label xml:lang="en">Production of Duck Pond Bar, National City, California</label>
+    <label xml:lang="de">Production of Duck Pond Bar, National City, California</label>
+    <creator ref="PER001"/>
+    <inception>1967</inception>
+    <date_text>1967</date_text>
+  </production>
+  <production id="PRD002" source="production.csv:3">
+    <label xml:lang="en">Production of The Former Site Of Duck Pond Bar, 3003 National City Blvd., National City California</label>
+    <label xml:lang="de">Production of The Former Site Of Duck Pond Bar, 3003 National City Blvd., National City California</label>
+    <creator ref="PER001"/>
+    <inception>1996</inception>
+    <date_text>1996</date_text>
+  </production>
+  <production id="PRD003" source="production.csv:4">
+    <label xml:lang="en">Production of Size /Shape (Destiny)</label>
+    <label xml:lang="de">Production of Size /Shape (Destiny)</label>
+    <creator ref="PER001"/>
+    <date_text>1988-89</date_text>
+    <start_date>1988</start_date>
+    <end_date>1989</end_date>
+  </production>
+  <production id="PRD004" source="production.csv:5">
+    <label xml:lang="en">Production of Potato And Lightbulb</label>
+    <label xml:lang="de">Production of Potato And Lightbulb</label>
+    <creator ref="PER001"/>
+    <date_text>1997-98</date_text>
+    <start_date>1997</start_date>
+    <end_date>1998</end_date>
+  </production>
+  <production id="PRD005" source="production.csv:6">
+    <label xml:lang="en">Production of Pretzel And Ear</label>
+    <label xml:lang="de">Production of Pretzel And Ear</label>
+    <creator ref="PER001"/>
+    <date_text>1997-98</date_text>
+    <start_date>1997</start_date>
+    <end_date>1998</end_date>
+  </production>
+  <production id="PRD006" source="production.csv:7">
+    <label xml:lang="en">Production of Goya Series: Strange</label>
+    <label xml:lang="de">Production of Goya Series: Strange</label>
+    <creator ref="PER001"/>
+    <inception>1997</inception>
+    <date_text>1997</date_text>
+  </production>
+  <production id="PRD007" source="production.csv:8">
+    <label xml:lang="en">Production of Goya Series: These Too</label>
+    <label xml:lang="de">Production of Goya Series: These Too</label>
+    <creator ref="PER001"/>
+    <inception>1978</inception>
+    <date_text>1978</date_text>
+  </production>
+  <production id="PRD008" source="production.csv:9">
+    <label xml:lang="en">Production of The Life and Opinions of Tristan Shandy, Gentleman</label>
+    <label xml:lang="de">Production of The Life and Opinions of Tristan Shandy, Gentleman</label>
+    <creator ref="PER002"/>
+    <inception>1978</inception>
+    <date_text>1978</date_text>
+  </production>
+  <production id="PRD009" source="production.csv:10">
+    <label xml:lang="en">Production of Box (Blind Fate and Culture)</label>
+    <label xml:lang="de">Production of Box (Blind Fate and Culture)</label>
+    <creator ref="PER001"/>
+    <inception>1987</inception>
+    <date_text>1987</date_text>
+  </production>
+  <production id="PRD010" source="production.csv:11">
+    <label xml:lang="en">Production of Team</label>
+    <label xml:lang="de">Production of Team</label>
+    <creator ref="PER001"/>
+    <inception>1987</inception>
+    <date_text>1987</date_text>
+  </production>
+  <production id="PRD011" source="production.csv:12">
+    <label xml:lang="en">Production of Hands/Feet</label>
+    <label xml:lang="de">Production of Hands/Feet</label>
+    <creator ref="PER001"/>
+    <inception>1988</inception>
+    <date_text>1988</date_text>
+  </production>
+  <production id="PRD012" source="production.csv:13">
+    <label xml:lang="en">Production of Six Ways To Pronounce Fiddles Tick (For L. Sterne)</label>
+    <label xml:lang="de">Production of Six Ways To Pronounce Fiddles Tick (For L. Sterne)</label>
+    <creator ref="PER001"/>
+    <inception>1988</inception>
+    <date_text>1988</date_text>
+  </production>
+  <production id="PRD013" source="production.csv:14">
+    <label xml:lang="en">Production of Man Running/Men Carrying Box</label>
+    <label xml:lang="de">Production of Man Running/Men Carrying Box</label>
+    <creator ref="PER001"/>
+    <date_text>1988-90</date_text>
+    <start_date>1988</start_date>
+    <end_date>1990</end_date>
+  </production>
+  <production id="PRD014" source="production.csv:15">
+    <label xml:lang="en">Production of Three Active Persons / With Standing Person</label>
+    <label xml:lang="de">Production of Three Active Persons / With Standing Person</label>
+    <creator ref="PER001"/>
+    <inception>1990</inception>
+    <date_text>1990</date_text>
+  </production>
+  <production id="PRD015" source="production.csv:16">
+    <label xml:lang="en">Production of Two Voided Books</label>
+    <label xml:lang="de">Production of Two Voided Books</label>
+    <creator ref="PER001"/>
+    <inception>1990</inception>
+    <date_text>1990</date_text>
+  </production>
+  <production id="PRD016" source="production.csv:17">
+    <label xml:lang="en">Production of Telephone (For Kafka)</label>
+    <label xml:lang="de">Production of Telephone (For Kafka)</label>
+    <creator ref="PER001"/>
+    <inception>1991</inception>
+    <date_text>1991</date_text>
+  </production>
+  <production id="PRD017" source="production.csv:18">
+    <label xml:lang="en">Production of Four Fabrics (Patterned): Two Glasses/ Passers-By</label>
+    <label xml:lang="de">Production of Four Fabrics (Patterned): Two Glasses/ Passers-By</label>
+    <creator ref="PER001"/>
+    <inception>1992</inception>
+    <date_text>1992</date_text>
+  </production>
+  <production id="PRD018" source="production.csv:19">
+    <label xml:lang="en">Production of The Phone Call: Faceless Man (Orange) With Glasses / Entanglement Of Worms</label>
+    <label xml:lang="de">Production of The Phone Call: Faceless Man (Orange) With Glasses / Entanglement Of Worms</label>
+    <creator ref="PER001"/>
+    <inception>1992</inception>
+    <date_text>1992</date_text>
+  </production>
+  <production id="PRD019" source="production.csv:20">
+    <label xml:lang="en">Production of Flying Saucer: Rainbow/Two Cyclists/ Dog/Gorilla And Bananas/Chaotic Situation / Couple/Tortoise/Gunman (Fallen)</label>
+    <label xml:lang="de">Production of Flying Saucer: Rainbow/Two Cyclists/ Dog/Gorilla And Bananas/Chaotic Situation / Couple/Tortoise/Gunman (Fallen)</label>
+    <creator ref="PER001"/>
+    <inception>1992</inception>
+    <date_text>1992</date_text>
+  </production>
+  <production id="PRD020" source="production.csv:21">
+    <label xml:lang="en">Production of Man With Handlebar Mustache/ Two Branches (With Black Intrusion)</label>
+    <label xml:lang="de">Production of Man With Handlebar Mustache/ Two Branches (With Black Intrusion)</label>
+    <creator ref="PER001"/>
+    <inception>1992</inception>
+    <date_text>1992</date_text>
+  </production>
+  <production id="PRD021" source="production.csv:22">
+    <label xml:lang="en">Production of Potatoes, Face (Smiling), Garbage Can, Landscape, Four Shapes + Red And Green Lines</label>
+    <label xml:lang="de">Production of Potatoes, Face (Smiling), Garbage Can, Landscape, Four Shapes + Red And Green Lines</label>
+    <creator ref="PER001"/>
+    <inception>1994</inception>
+    <date_text>1994</date_text>
+  </production>
+  <production id="PRD022" source="production.csv:23">
+    <label xml:lang="en">Production of Pointing Hand, Desk, Lights, And Observers (Courtroom)</label>
+    <label xml:lang="de">Production of Pointing Hand, Desk, Lights, And Observers (Courtroom)</label>
+    <creator ref="PER001"/>
+    <inception>1995</inception>
+    <date_text>1995</date_text>
+  </production>
+  <production id="PRD023" source="production.csv:24">
+    <label xml:lang="en">Production of Three Running Figures (One Splashed). Trash Cans, And Poles (With Large Blue Shape)</label>
+    <label xml:lang="de">Production of Three Running Figures (One Splashed). Trash Cans, And Poles (With Large Blue Shape)</label>
+    <creator ref="PER001"/>
+    <inception>1995</inception>
+    <date_text>1995</date_text>
+  </production>
+  <production id="PRD024" source="production.csv:25">
+    <label xml:lang="en">Production of Sunny Donuts, 724 Highland Avenue, National City, Calif.</label>
+    <label xml:lang="de">Production of Sunny Donuts, 724 Highland Avenue, National City, Calif.</label>
+    <creator ref="PER001"/>
+    <inception>1996</inception>
+    <date_text>1996</date_text>
+  </production>
+  <production id="PRD025" source="production.csv:26">
+    <label xml:lang="en">Production of Former Site Of Duck Pond Bar, 3003 National City Blvd., National City, Calif.</label>
+    <label xml:lang="de">Production of Former Site Of Duck Pond Bar, 3003 National City Blvd., National City, Calif.</label>
+    <creator ref="PER001"/>
+    <inception>1996</inception>
+    <date_text>1996</date_text>
+  </production>
+  <production id="PRD026" source="production.csv:27">
+    <label xml:lang="en">Production of Earl Scheib Auto Painting, 111 National City Blvd., National City, Calif.</label>
+    <label xml:lang="de">Production of Earl Scheib Auto Painting, 111 National City Blvd., National City, Calif.</label>
+    <creator ref="PER001"/>
+    <inception>1996</inception>
+    <date_text>1996</date_text>
+  </production>
+  <production id="PRD027" source="production.csv:28">
+    <label xml:lang="en">Production of 1121 East Second Street, National City, Calif.</label>
+    <label xml:lang="de">Production of 1121 East Second Street, National City, Calif.</label>
+    <creator ref="PER001"/>
+    <inception>1996</inception>
+    <date_text>1996</date_text>
+  </production>
+  <production id="PRD028" source="production.csv:29">
+    <label xml:lang="en">Production of Lourdes Restaurant, 1125 National City Blvd., National City, Calif.</label>
+    <label xml:lang="de">Production of Lourdes Restaurant, 1125 National City Blvd., National City, Calif.</label>
+    <creator ref="PER001"/>
+    <inception>1996</inception>
+    <date_text>1996</date_text>
+  </production>
+  <production id="PRD029" source="production.csv:30">
+    <label xml:lang="en">Production of Pink Pig, Highland Ave., National City, Calif.</label>
+    <label xml:lang="de">Production of Pink Pig, Highland Ave., National City, Calif.</label>
+    <creator ref="PER001"/>
+    <inception>1996</inception>
+    <date_text>1996</date_text>
+  </production>
+  <production id="PRD030" source="production.csv:31">
+    <label xml:lang="en">Production of Star Theater, 4762 Ridgeway Drive, Lincoln Acres, National City, Calif.</label>
+    <label xml:lang="de">Production of Star Theater, 4762 Ridgeway Drive, Lincoln Acres, National City, Calif.</label>
+    <creator ref="PER001"/>
+    <inception>1996</inception>
+    <date_text>1996</date_text>
+  </production>
+  <production id="PRD031" source="production.csv:32">
+    <label xml:lang="en">Production of Arrive (With Motives And Reasons)</label>
+    <label xml:lang="de">Production of Arrive (With Motives And Reasons)</label>
+    <creator ref="PER001"/>
+    <inception>1996</inception>
+    <date_text>1996</date_text>
+  </production>
+  <production id="PRD032" source="production.csv:33">
+    <label xml:lang="en">Production of Goya Series: There Isn't Time</label>
+    <label xml:lang="de">Production of Goya Series: There Isn't Time</label>
+    <creator ref="PER001"/>
+    <inception>1997</inception>
+    <date_text>1997</date_text>
+  </production>
+  <production id="PRD033" source="production.csv:34">
+    <label xml:lang="en">Production of Goya Series: As Is</label>
+    <label xml:lang="de">Production of Goya Series: As Is</label>
+    <creator ref="PER001"/>
+    <inception>1997</inception>
+    <date_text>1997</date_text>
+  </production>
+  <production id="PRD034" source="production.csv:35">
+    <label xml:lang="en">Production of Goya Series: So Much And More</label>
+    <label xml:lang="de">Production of Goya Series: So Much And More</label>
+    <creator ref="PER001"/>
+    <inception>1997</inception>
+    <date_text>1997</date_text>
+  </production>
+  <production id="PRD035" source="production.csv:36">
+    <label xml:lang="en">Production of Goya Series: And</label>
+    <label xml:lang="de">Production of Goya Series: And</label>
+    <creator ref="PER001"/>
+    <inception>1997</inception>
+    <date_text>1997</date_text>
+  </production>
+  <production id="PRD036" source="production.csv:37">
+    <label xml:lang="en">Production of Goya Series: These Too</label>
+    <label xml:lang="de">Production of Goya Series: These Too</label>
+    <creator ref="PER001"/>
+    <inception>1997</inception>
+    <date_text>1997</date_text>
+  </production>
+  <production id="PRD037" source="production.csv:38">
+    <label xml:lang="en">Production of Plant (Rotterdam #3)</label>
+    <label xml:lang="de">Production of Plant (Rotterdam #3)</label>
+    <creator ref="PER001"/>
+    <date_text>1997-98</date_text>
+    <start_date>1997</start_date>
+    <end_date>1998</end_date>
+  </production>
+  <production id="PRD038" source="production.csv:39">
+    <label xml:lang="en">Production of Lamp (Rotterdam #3)</label>
+    <label xml:lang="de">Production of Lamp (Rotterdam #3)</label>
+    <creator ref="PER001"/>
+    <date_text>1997-98</date_text>
+    <start_date>1997</start_date>
+    <end_date>1998</end_date>
+  </production>
+  <production id="PRD039" source="production.csv:40">
+    <label xml:lang="en">Production of Installation photograph of Lamp</label>
+    <label xml:lang="de">Production of Installation photograph of Lamp</label>
+    <creator ref="PER001"/>
+  </production>
+  <production id="PRD040" source="production.csv:41">
+    <label xml:lang="en">Production of Installation photograph of Plant</label>
+    <label xml:lang="de">Production of Installation photograph of Plant</label>
+    <creator ref="PER001"/>
+  </production>
+  <production id="PRD041" source="production.csv:42">
+    <label xml:lang="en">Production of Elbow Series: Emu</label>
+    <label xml:lang="de">Production of Elbow Series: Emu</label>
+    <creator ref="PER001"/>
+    <inception>1999</inception>
+    <date_text>1999</date_text>
+  </production>
+  <production id="PRD042" source="production.csv:43">
+    <label xml:lang="en">Production of Elbow Series: Yak</label>
+    <label xml:lang="de">Production of Elbow Series: Yak</label>
+    <creator ref="PER001"/>
+    <inception>1999</inception>
+    <date_text>1999</date_text>
+  </production>
+  <production id="PRD043" source="production.csv:44">
+    <label xml:lang="en">Production of Elbow Series: Auk</label>
+    <label xml:lang="de">Production of Elbow Series: Auk</label>
+    <creator ref="PER001"/>
+    <inception>1999</inception>
+    <date_text>1999</date_text>
+  </production>
+  <production id="PRD044" source="production.csv:45">
+    <label xml:lang="en">Production of Elbow Series: Gnu</label>
+    <label xml:lang="de">Production of Elbow Series: Gnu</label>
+    <creator ref="PER001"/>
+    <inception>1999</inception>
+    <date_text>1999</date_text>
+  </production>
+  <production id="PRD045" source="production.csv:46">
+    <label xml:lang="en">Production of Tetrad Series: Real Shadows</label>
+    <label xml:lang="de">Production of Tetrad Series: Real Shadows</label>
+    <creator ref="PER001"/>
+    <inception>1989</inception>
+    <date_text>1989</date_text>
+  </production>
+  <production id="PRD046" source="production.csv:47">
+    <label xml:lang="en">Production of Tetrad Series. All Getting On Together</label>
+    <label xml:lang="de">Production of Tetrad Series. All Getting On Together</label>
+    <creator ref="PER001"/>
+    <inception>1999</inception>
+    <date_text>1999</date_text>
+  </production>
+  <production id="PRD047" source="production.csv:48">
+    <label xml:lang="en">Production of Teaching A Plant The Alphabet</label>
+    <label xml:lang="de">Production of Teaching A Plant The Alphabet</label>
+    <creator ref="PER001"/>
+    <inception>1972</inception>
+    <date_text>1972</date_text>
+  </production>
+  <production id="PRD048" source="production.csv:49">
+    <label xml:lang="en">Production of Taking A Slate: Ilene And David (#2)</label>
+    <label xml:lang="de">Production of Taking A Slate: Ilene And David (#2)</label>
+    <creator ref="PER001"/>
+    <inception>1974</inception>
+    <date_text>1974</date_text>
+  </production>
+  <production id="PRD049" source="production.csv:50">
+    <label xml:lang="en">Production of Isocephaly</label>
+    <label xml:lang="de">Production of Isocephaly</label>
+    <creator ref="PER001"/>
+    <inception>1968</inception>
+    <date_text>1968</date_text>
+  </production>
+  <production id="PRD050" source="production.csv:51">
+    <label xml:lang="en">Production of Taking A Slate: David</label>
+    <label xml:lang="de">Production of Taking A Slate: David</label>
+    <creator ref="PER001"/>
+    <inception>1974</inception>
+    <date_text>1974</date_text>
+  </production>
+  <production id="PRD051" source="production.csv:52">
+    <label xml:lang="en">Production of How We Do Art Now</label>
+    <label xml:lang="de">Production of How We Do Art Now</label>
+    <creator ref="PER001"/>
+    <inception>1973</inception>
+    <date_text>1973</date_text>
+  </production>
+  <production id="PRD052" source="production.csv:53">
+    <label xml:lang="en">Production of What To Leave Out</label>
+    <label xml:lang="de">Production of What To Leave Out</label>
+    <creator ref="PER001"/>
+    <inception>1968</inception>
+    <date_text>1968</date_text>
+  </production>
+  <production id="PRD053" source="production.csv:54">
+    <label xml:lang="en">Production of Cremation</label>
+    <label xml:lang="de">Production of Cremation</label>
+    <creator ref="PER001"/>
+    <inception>1970</inception>
+    <date_text>1970</date_text>
+  </production>
+  <production id="PRD054" source="production.csv:55">
+    <label xml:lang="en">Production of New York City Art History</label>
+    <label xml:lang="de">Production of New York City Art History</label>
+    <creator ref="PER001"/>
+    <inception>1971</inception>
+    <date_text>1971</date_text>
+  </production>
+  <production id="PRD055" source="production.csv:56">
+    <label xml:lang="en">Production of The Eye Does Not Naturally Pan</label>
+    <label xml:lang="de">Production of The Eye Does Not Naturally Pan</label>
+    <creator ref="PER001"/>
+    <date_text>1972-73</date_text>
+    <start_date>1972</start_date>
+    <end_date>1973</end_date>
+  </production>
+  <production id="PRD056" source="production.csv:57">
+    <label xml:lang="en">Production of Folding Hat: Version 1</label>
+    <label xml:lang="de">Production of Folding Hat: Version 1</label>
+    <creator ref="PER001"/>
+    <inception>1970</inception>
+    <date_text>1970</date_text>
+  </production>
+  <production id="PRD057" source="production.csv:58">
+    <label xml:lang="en">Production of Folding Hat</label>
+    <label xml:lang="de">Production of Folding Hat</label>
+    <creator ref="PER001"/>
+    <inception>1970</inception>
+    <date_text>1970</date_text>
+  </production>
+  <production id="PRD058" source="production.csv:59">
+    <label xml:lang="en">Production of Black-Out</label>
+    <label xml:lang="de">Production of Black-Out</label>
+    <creator ref="PER001"/>
+    <inception>1971</inception>
+    <date_text>1971</date_text>
+  </production>
+  <production id="PRD059" source="production.csv:60">
+    <label xml:lang="en">Production of Black Painting</label>
+    <label xml:lang="de">Production of Black Painting</label>
+    <creator ref="PER001"/>
+    <inception>1970</inception>
+    <date_text>1970</date_text>
+  </production>
+  <production id="PRD060" source="production.csv:61">
+    <label xml:lang="en">Production of Easel Painting</label>
+    <label xml:lang="de">Production of Easel Painting</label>
+    <creator ref="PER001"/>
+    <date_text>1972-73</date_text>
+    <start_date>1972</start_date>
+    <end_date>1973</end_date>
+  </production>
+  <production id="PRD061" source="production.csv:62">
+    <label xml:lang="en">Production of Black Curtain</label>
+    <label xml:lang="de">Production of Black Curtain</label>
+    <creator ref="PER001"/>
+    <inception>1970</inception>
+    <date_text>1970</date_text>
+  </production>
+  <production id="PRD062" source="production.csv:63">
+    <label xml:lang="en">Production of Life Drawing</label>
+    <label xml:lang="de">Production of Life Drawing</label>
+    <creator ref="PER001"/>
+    <inception>1970</inception>
+    <date_text>1970</date_text>
+  </production>
+  <production id="PRD063" source="production.csv:64">
+    <label xml:lang="en">Production of Time-Temperature</label>
+    <label xml:lang="de">Production of Time-Temperature</label>
+    <creator ref="PER001"/>
+    <date_text>1972-73</date_text>
+    <start_date>1972</start_date>
+    <end_date>1973</end_date>
+  </production>
+  <production id="PRD064" source="production.csv:65">
+    <label xml:lang="en">Production of Walking Forward Running Past</label>
+    <label xml:lang="de">Production of Walking Forward Running Past</label>
+    <creator ref="PER001"/>
+    <inception>1972</inception>
+    <date_text>1972</date_text>
+  </production>
+  <production id="PRD065" source="production.csv:66">
+    <label xml:lang="en">Production of Proust</label>
+    <label xml:lang="de">Production of Proust</label>
+    <creator ref="PER001"/>
+    <inception>1970s</inception>
+    <date_text>1970s</date_text>
+  </production>
+  <production id="PRD066" source="production.csv:67">
+    <label xml:lang="en">Production of Water To Wine To Water</label>
+    <label xml:lang="de">Production of Water To Wine To Water</label>
+    <creator ref="PER001"/>
+    <date_text>1972-73</date_text>
+    <start_date>1972</start_date>
+    <end_date>1973</end_date>
+  </production>
+  <production id="PRD067" source="production.csv:68">
+    <label xml:lang="en">Production of The Hollywood Film</label>
+    <label xml:lang="de">Production of The Hollywood Film</label>
+    <creator ref="PER001"/>
+    <date_text>1972-73</date_text>
+    <start_date>1972</start_date>
+    <end_date>1973</end_date>
+  </production>
+  <production id="PRD068" source="production.csv:69">
+    <label xml:lang="en">Production of Police Drawing</label>
+    <label xml:lang="de">Production of Police Drawing</label>
+    <creator ref="PER001"/>
+    <inception>1971</inception>
+    <date_text>1971</date_text>
+  </production>
+  <production id="PRD069" source="production.csv:70">
+    <label xml:lang="en">Production of Throwing Leaves Back At Tree</label>
+    <label xml:lang="de">Production of Throwing Leaves Back At Tree</label>
+    <creator ref="PER001"/>
+    <inception>1973</inception>
+    <date_text>1973</date_text>
+  </production>
+  <production id="PRD070" source="production.csv:71">
+    <label xml:lang="en">Production of The Italian Tape</label>
+    <label xml:lang="de">Production of The Italian Tape</label>
+    <creator ref="PER001"/>
+    <inception>1974</inception>
+    <date_text>1974</date_text>
+  </production>
+  <production id="PRD071" source="production.csv:72">
+    <label xml:lang="en">Production of Ice Cubes Sliding</label>
+    <label xml:lang="de">Production of Ice Cubes Sliding</label>
+    <creator ref="PER001"/>
+    <inception>1974</inception>
+    <date_text>1974</date_text>
+  </production>
+  <production id="PRD072" source="production.csv:73">
+    <label xml:lang="en">Production of Inventory</label>
+    <label xml:lang="de">Production of Inventory</label>
+    <creator ref="PER001"/>
+    <inception>1972</inception>
+    <date_text>1972</date_text>
+  </production>
+  <production id="PRD073" source="production.csv:74">
+    <label xml:lang="en">Production of Two Colorful Melodies</label>
+    <label xml:lang="de">Production of Two Colorful Melodies</label>
+    <creator ref="PER001"/>
+    <inception>1977</inception>
+    <date_text>1977</date_text>
+  </production>
   <person id="PER001" wikibase="Q47" source="person.csv:2">
     <label xml:lang="en">John Baldessari</label>
     <label xml:lang="de">John Baldessari</label>
     <wikidata_qid>Q683378</wikidata_qid>
     <gnd_id>118506153</gnd_id>
+    <ulan_id>500098854</ulan_id>
   </person>
   <person id="PER002" wikibase="Q48" source="person.csv:3">
     <label xml:lang="en">Laurence Sterne</label>
@@ -1097,14 +1474,25 @@
     <wikidata_qid>Q141747732</wikidata_qid>
     <start_date>1999-09-26</start_date>
     <end_date>2000-01-02</end_date>
+    <organizer ref="ORG002"/>
+    <part_of_exhibition ref="EXH003"/>
     <exhibition_catalogue ref="CAT001"/>
   </exhibition>
-  <exhibition id="EXH002" source="exhibition.csv:3">
+  <exhibition id="EXH002" wikibase="Q213" source="exhibition.csv:3">
     <title xml:lang="mul">BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999</title>
     <location ref="PLC002"/>
+    <wikidata_qid>Q142068274</wikidata_qid>
     <start_date>2000-01-15</start_date>
     <end_date>2000-04-02</end_date>
+    <organizer ref="ORG003"/>
+    <organizer ref="ORG004"/>
+    <part_of_exhibition ref="EXH003"/>
     <exhibition_catalogue ref="CAT001"/>
+  </exhibition>
+  <exhibition id="EXH003" source="exhibition.csv:4">
+    <title xml:lang="mul">BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999</title>
+    <start_date>1999-09-26</start_date>
+    <end_date>2000-04-02</end_date>
   </exhibition>
   <catalogue id="CAT001" wikibase="Q211" source="catalogue.csv:2">
     <title xml:lang="mul">BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999</title>
@@ -1122,6 +1510,21 @@
   <organization id="ORG001" wikibase="Q207" source="term.csv:48">
     <label xml:lang="en">König</label>
     <label xml:lang="de">König</label>
+  </organization>
+  <organization id="ORG002" source="term.csv:50">
+    <label xml:lang="en">Sprengel Museum Hannover</label>
+    <label xml:lang="de">Sprengel Museum Hannover</label>
+    <wikidata_qid>Q510144</wikidata_qid>
+  </organization>
+  <organization id="ORG003" source="term.csv:51">
+    <label xml:lang="en">Staatliche Kunstsammlungen Dresden</label>
+    <label xml:lang="de">Staatliche Kunstsammlungen Dresden</label>
+    <wikidata_qid>Q653002</wikidata_qid>
+  </organization>
+  <organization id="ORG004" source="term.csv:52">
+    <label xml:lang="en">Galerie Neue Meister</label>
+    <label xml:lang="de">Galerie Neue Meister</label>
+    <wikidata_qid>Q472706</wikidata_qid>
   </organization>
   <material id="MAT001" wikibase="Q9" source="term.csv:2">
     <label xml:lang="en">inkjet</label>
@@ -1321,9 +1724,9 @@
     <label xml:lang="de">Sprengel Museum Hannover</label>
     <wikidata_qid>Q510144</wikidata_qid>
   </place>
-  <place id="PLC002" source="term.csv:49">
-    <label xml:lang="en">Staatliche Kunstsammlungen Dresden, Galerie Neue Meister</label>
-    <label xml:lang="de">Staatliche Kunstsammlungen Dresden, Galerie Neue Meister</label>
+  <place id="PLC002" wikibase="Q212" source="term.csv:49">
+    <label xml:lang="en">Galerie Neue Meister</label>
+    <label xml:lang="de">Galerie Neue Meister</label>
     <wikidata_qid>Q472706</wikidata_qid>
   </place>
 </loe>

@@ -72,50 +72,61 @@ SINGLE = {
     "inception", "date_text", "object_type_text", "materials_text", "height", "width", "depth",
     "inventory_number", "location", "image_url", "wikidata_qid", "gnd_id", "aat_id", "start_date",
     "end_date", "subtitle", "publisher", "publication_date", "isbn13", "dnb_edition_id",
-    "described_at_url", "commons_category",
+    "described_at_url", "commons_category", "produced_by", "ulan_id", "orcid_id", "ror_id", "doi",
+    "part_of_exhibition",
 }
 REQUIRED = {"title"}
 
 # --------------------------------------------------------------------------------------
 # CSV -> statements. Column tuples are (csv column, property key[, options]).
-# options: range = class the target item must have, multi = ';'-separated list
+# options: range = class(es) the target item may have, multi = ';'-separated list
 # --------------------------------------------------------------------------------------
+PHYSICAL = [("object_type_id", "instance_of", {"range": ["object_type"]}),
+            ("height_cm", "height"), ("width_cm", "width"), ("depth_cm", "depth"),
+            ("inventory_number", "inventory_number"),
+            ("current_location_id", "location", {"range": ["place"]}),
+            ("image_url", "image_url"), ("wikidata_qid", "wikidata_qid")]
+MADE = [("title", "title"), ("production_id", "produced_by", {"range": ["production"]}),
+        ("material_ids", "made_from_material", {"range": ["material"], "multi": True})]
+
 SPECS = [
     {"file": "person.csv", "id": "person_id", "class": "person", "label": "name",
-     "cols": [("wikidata_qid", "wikidata_qid"), ("gnd_id", "gnd_id")]},
+     "cols": [("wikidata_qid", "wikidata_qid"), ("gnd_id", "gnd_id"), ("ulan_id", "ulan_id"),
+              ("orcid_id", "orcid_id"), ("doi", "doi")]},
     {"file": "term.csv", "id": "term_id", "class_col": "term_type",
      "label_en": "label_en", "label_de": "label_de",
-     "cols": [("wikidata_qid", "wikidata_qid"), ("aat_id", "aat_id")]},
+     "cols": [("wikidata_qid", "wikidata_qid"), ("aat_id", "aat_id"), ("ulan_id", "ulan_id"),
+              ("ror_id", "ror_id"), ("doi", "doi")]},
     {"file": "exhibition.csv", "id": "exhibition_id", "class": "exhibition",
      "cols": [("title", "title"), ("start_date", "start_date"), ("end_date", "end_date"),
-              ("venue_id", "location", {"range": "place"}), ("wikidata_qid", "wikidata_qid")]},
+              ("venue_id", "location", {"range": ["place"]}),
+              ("organizer_ids", "organizer", {"range": ["person", "organization"], "multi": True}),
+              ("part_of_id", "part_of_exhibition", {"range": ["exhibition"]}), ("wikidata_qid", "wikidata_qid")]},
     {"file": "catalogue.csv", "id": "catalogue_id", "class": "catalogue",
      "cols": [("title", "title"), ("subtitle", "subtitle"),
-              ("author_ids", "author", {"range": "person", "multi": True}),
-              ("publisher_id", "publisher", {"range": "organization"}),
+              ("author_ids", "author", {"range": ["person"], "multi": True}),
+              ("publisher_id", "publisher", {"range": ["organization"]}),
               ("publication_date", "publication_date"), ("isbn13", "isbn13"),
-              ("dnb_edition_id", "dnb_edition_id"), ("described_at_url", "described_at_url"),
+              ("dnb_edition_id", "dnb_edition_id"), ("doi", "doi"), ("described_at_url", "described_at_url"),
               ("image_url", "image_url"),
-              ("exhibition_id", "catalogue_of", {"range": "exhibition", "multi": True}),
+              ("exhibition_id", "catalogue_of", {"range": ["exhibition"], "multi": True}),
               ("wikidata_qid", "wikidata_qid")]},
+    {"file": "production.csv", "id": "production_id", "class": "production", "label": "label",
+     "cols": [("creator_ids", "creator", {"range": ["person", "organization"], "multi": True}),
+              ("date_created", "inception"), ("start_date", "start_date"), ("end_date", "end_date"),
+              ("date_text", "date_text"),
+              ("place_id", "location", {"range": ["place"]})]},
     {"file": "artwork.csv", "id": "artwork_id", "class": "artwork",
-     "cols": [("title", "title"),
-              ("object_type_id", "instance_of", {"range": "object_type"}),
-              ("creator_id", "creator", {"range": "person"}),
-              ("date_created", "inception"),
-              ("material_ids", "made_from_material", {"range": "material", "multi": True}),
-              ("height_cm", "height"), ("width_cm", "width"), ("depth_cm", "depth"),
-              ("inventory_number", "inventory_number"),
-              ("current_location_id", "location", {"range": "place"}),
-              ("image_url", "image_url"),
-              ("iconclass_notations", "iconclass", {"multi": True}),
-              ("date_text", "date_text"), ("object_type_text", "object_type_text"),
-              ("materials_text", "materials_text"), ("wikidata_qid", "wikidata_qid")]},
+     "cols": [*MADE, *PHYSICAL, ("iconclass_notations", "iconclass", {"multi": True}),
+              ("object_type_text", "object_type_text"), ("materials_text", "materials_text")]},
+    {"file": "work.csv", "id": "work_id", "class": "work", "cols": [*MADE, *PHYSICAL, ("doi", "doi")]},
+    {"file": "natural-object.csv", "id": "natural_object_id", "class": "natural_object",
+     "label_en": "label_en", "label_de": "label_de", "cols": PHYSICAL},
 ]
 
 # Statements with qualifiers, one CSV row per statement.
 ASSOCS = [
-    {"file": "exhibition-item.csv", "name": "exhibition_item", "entity": "artwork_id",
+    {"file": "exhibition-item.csv", "name": "exhibition_item", "entity": "item_id",
      "target": "exhibition_id", "prop": "exhibited_at", "range": "exhibition",
      "quals": [("catalogue_number", "catalogue_number"), ("catalogue_page", "catalogue_page"),
                ("title_as_exhibited", "title_as_exhibited"), ("notes", "note")]},
@@ -132,7 +143,7 @@ for _spec in SPECS:
     for _col in _spec["cols"]:
         _opts = _col[2] if len(_col) > 2 else {}
         if "range" in _opts:
-            RANGES.setdefault(_col[1], set()).add(_opts["range"])
+            RANGES.setdefault(_col[1], set()).update(_opts["range"])
 for _a in ASSOCS:
     RANGES.setdefault(_a["prop"], set()).add(_a["range"])
 
@@ -167,6 +178,9 @@ def self_check_model() -> None:
     names = [xml_name(k) for k in PROPS if k not in EXCLUDED]
     assert len(names) == len(set(names)), "XML element name collision"
     assert not set(names) & set(CLASSES), "XML element name collides with a class name"
+    for p in PROPS.values():
+        unused = set(p.get("equivalents_by_class", {})) - set(p["used_on"])
+        assert not unused, f"equivalents_by_class of {p['key']} names classes not in used_on: {unused}"
 
 
 # --------------------------------------------------------------------------------------
@@ -260,10 +274,19 @@ def load_entities(errors: list[str]) -> dict[str, Entity]:
 
 def check_entities(ents: dict[str, Entity], errors: list[str]) -> None:
     for ent in ents.values():
+        props = {s.prop: s.value for s in ent.stmts}
+        if ent.cls == "production" and "inception" in props and {"start_date", "end_date"} & set(props):
+            errors.append(f"{ent.id} ({ent.source}): use either date_created or start_date and end_date, not both")
+        parent = ents.get(props.get("part_of_exhibition"))
+        if parent and any(s.prop == "part_of_exhibition" for s in parent.stmts):
+            errors.append(f"{ent.id} ({ent.source}): part_of_id '{parent.id}' is itself part of an exhibition; only one level is allowed")
         for s in ent.stmts:
             where = f"{ent.id} ({ent.source})"
             if ent.cls not in PROPS[s.prop]["used_on"]:
                 errors.append(f"{where}: property '{s.prop}' is not allowed on class '{ent.cls}'")
+            pattern = PROPS[s.prop].get("pattern")
+            if pattern and not re.fullmatch(pattern, s.value):
+                errors.append(f"{where}: {s.prop} '{s.value}' does not match {pattern}")
             if s.is_ref:
                 target = ents.get(s.value)
                 if target is None:
@@ -285,8 +308,12 @@ def class_props(cls: str) -> list[dict]:
 
 
 def equivalents_text(p: dict) -> str:
-    eq = p.get("equivalents", {})
-    return "; ".join(f"{k}: {v}" for k, v in eq.items())
+    def text(eq: dict) -> str:
+        return "; ".join(f"{k}: {v}" for k, v in eq.items())
+
+    parts = [text(p.get("equivalents", {}))]
+    parts += [f"on {cls}: {text(eq)}" for cls, eq in p.get("equivalents_by_class", {}).items()]
+    return " | ".join(parts)
 
 
 def build_dtd() -> str:
@@ -439,7 +466,7 @@ SCHEMA_SQL = """\
 -- Entity-Attribute-Value schema for the linked-open-exhibition model.
 -- Generated by build.py. Enable foreign keys on every connection: PRAGMA foreign_keys = ON;
 --
---   entity     one row per item (artwork, person, exhibition, ...)       E
+--   entity     one row per item (artwork, production, person, ...)       E
 --   property   the attribute catalogue, loaded from wikibase-model.json  A
 --   statement  one row per value of a property on an entity              V
 --   qualifier  extra values on a statement (catalogue page, scan page)
@@ -458,7 +485,8 @@ CREATE TABLE entity_class (
   wikidata       TEXT,
   cidoc          TEXT,
   linked_art     TEXT,
-  lido           TEXT
+  lido           TEXT,
+  aat            TEXT
 );
 
 CREATE TABLE property (
@@ -475,10 +503,15 @@ CREATE TABLE property (
   lido           TEXT
 );
 
--- which classes a property may be used on (used_on in the model)
+-- which classes a property may be used on (used_on in the model), with its mapping on that class
+-- (equivalents, overridden by equivalents_by_class)
 CREATE TABLE property_class (
   property_key TEXT NOT NULL REFERENCES property (property_key),
   class_key    TEXT NOT NULL REFERENCES entity_class (class_key),
+  wikidata     TEXT,
+  cidoc        TEXT,
+  linked_art   TEXT,
+  lido         TEXT,
   PRIMARY KEY (property_key, class_key)
 );
 
@@ -558,11 +591,27 @@ JOIN v_entity ent ON ent.entity_id = s.entity_id
 JOIN property p   ON p.property_key = s.property_key
 LEFT JOIN v_entity tgt ON tgt.entity_id = s.value_entity_id;
 
+-- one row per produced object (artwork or work) with the details of its production
+CREATE VIEW v_production AS
+SELECT pb.entity_id AS object_id, o.class_key AS object_class, o.display_label AS object,
+       pb.value_entity_id AS production_id,
+       group_concat(CASE WHEN s.property_key = 'creator' THEN s.value END, '; ') AS creator,
+       COALESCE(MAX(CASE WHEN s.property_key = 'inception' THEN s.value END),
+                MAX(CASE WHEN s.property_key = 'start_date' THEN s.value END) || '/' ||
+                MAX(CASE WHEN s.property_key = 'end_date'   THEN s.value END)) AS date_created,
+       MAX(CASE WHEN s.property_key = 'date_text' THEN s.value END) AS date_text,
+       MAX(CASE WHEN s.property_key = 'location'  THEN s.value END) AS place
+FROM statement pb
+JOIN v_entity o ON o.entity_id = pb.entity_id
+LEFT JOIN v_statement s ON s.entity_id = pb.value_entity_id
+WHERE pb.property_key = 'produced_by'
+GROUP BY pb.entity_id, pb.value_entity_id;
+
 CREATE VIEW v_artwork AS
 SELECT entity_id AS artwork_id,
        MAX(CASE WHEN property_key = 'title'     THEN value END) AS title,
-       MAX(CASE WHEN property_key = 'creator'   THEN value END) AS creator,
-       MAX(CASE WHEN property_key = 'inception' THEN value END) AS date_created,
+       (SELECT p.creator      FROM v_production p WHERE p.object_id = v_statement.entity_id) AS creator,
+       (SELECT p.date_created FROM v_production p WHERE p.object_id = v_statement.entity_id) AS date_created,
        MAX(CASE WHEN property_key = 'instance_of' THEN value END) AS object_type,
        group_concat(CASE WHEN property_key = 'made_from_material' THEN value END, '; ') AS materials,
        MAX(CASE WHEN property_key = 'height'    THEN value END) AS height_cm,
@@ -577,7 +626,7 @@ WHERE class_key = 'artwork'
 GROUP BY entity_id;
 
 CREATE VIEW v_item_in_exhibition AS
-SELECT s.entity_id AS artwork_id, a.display_label AS artwork,
+SELECT s.entity_id AS item_id, a.class_key AS item_class, a.display_label AS item,
        s.value_entity_id AS exhibition_id, x.display_label AS exhibition,
        (SELECT value_text FROM qualifier q WHERE q.statement_id = s.statement_id AND q.property_key = 'catalogue_number') AS catalogue_number,
        (SELECT value_text FROM qualifier q WHERE q.statement_id = s.statement_id AND q.property_key = 'catalogue_page') AS catalogue_page,
@@ -611,21 +660,22 @@ def build_db(ents: dict[str, Entity], wikibase_ids: dict[str, str]) -> None:
     con.execute("PRAGMA foreign_keys = ON")
     con.executescript(SCHEMA_SQL)
 
-    def eq(spec: dict) -> tuple:
-        e = spec.get("equivalents", {})
+    def eq(spec: dict, cls: str | None = None) -> tuple:
+        e = {**spec.get("equivalents", {}), **spec.get("equivalents_by_class", {}).get(cls, {})}
         return e.get("wikidata"), e.get("cidoc"), e.get("linked_art"), e.get("lido")
 
     con.executemany("INSERT INTO meta VALUES (?, ?)",
                     [("model", model["model"]), ("model_version", model["version"]),
                      ("source", "data-models/wikibase-model.json and data-models/import/*.csv")])
-    con.executemany("INSERT INTO entity_class VALUES (?,?,?,?,?,?,?,?)",
-                    [(c["key"], c["label_en"], c["label_de"], c["description_en"], *eq(c))
+    con.executemany("INSERT INTO entity_class VALUES (?,?,?,?,?,?,?,?,?)",
+                    [(c["key"], c["label_en"], c["label_de"], c["description_en"], *eq(c),
+                      c["equivalents"].get("aat"))
                      for c in model["classes"]])
     con.executemany("INSERT INTO property VALUES (?,?,?,?,?,?,?,?,?,?)",
                     [(p["key"], p["label_en"], p["label_de"], p["description_en"], p["datatype"],
                       int("qualifier" in p["used_on"]), *eq(p)) for p in model["properties"]])
-    con.executemany("INSERT INTO property_class VALUES (?, ?)",
-                    [(p["key"], c) for p in model["properties"] for c in p["used_on"] if c in CLASSES])
+    con.executemany("INSERT INTO property_class VALUES (?,?,?,?,?,?)",
+                    [(p["key"], c, *eq(p, c)) for p in model["properties"] for c in p["used_on"] if c in CLASSES])
     con.executemany("INSERT INTO property_range VALUES (?, ?)",
                     [(k, c) for k, classes in RANGES.items() for c in sorted(classes)])
     con.executemany("INSERT INTO qualifier_of VALUES (?, ?)",
@@ -670,6 +720,10 @@ def mm_type(datatype: str) -> str:
     return "decimal" if datatype == "quantity" else "string"
 
 
+def er_name(cls: str) -> str:
+    return slug(CLASSES[cls]["label_en"]).upper()
+
+
 def conceptual_er(ents: dict[str, Entity]) -> str:
     term_classes = [c for c in CLASSES if any(e.cls == c and e.source.startswith("term.csv") for e in ents.values())]
     attrs: dict[str, list[tuple]] = {c: [] for c in CLASSES}
@@ -683,24 +737,26 @@ def conceptual_er(ents: dict[str, Entity]) -> str:
                 if cls not in PROPS[prop]["used_on"]:
                     continue
                 if PROPS[prop]["datatype"] == "wikibase-item":
-                    rel = (cls, rest[0]["range"], prop, "o{" if rest[0].get("multi") else "o|")
-                    if rel not in rels:
-                        rels.append(rel)
+                    for target in rest[0]["range"]:
+                        rel = (cls, target, prop, "o{" if rest[0].get("multi") else "o|")
+                        if rel not in rels:
+                            rels.append(rel)
                 else:
                     note = "" if PROPS[prop]["datatype"] == "string" else PROPS[prop]["datatype"]
                     attrs[cls].append((mm_type(PROPS[prop]["datatype"]), prop, "", note))
     lines = ["erDiagram"]
     for rel_from, rel_to, prop, card in rels:
-        lines.append(f'    {rel_from.upper()} }}o--{card} {rel_to.upper()} : "{prop}"')
+        lines.append(f'    {er_name(rel_from)} }}o--{card} {er_name(rel_to)} : "{prop}"')
     for a in ASSOCS:
         name = a["name"].upper()
-        lines.append(f'    ARTWORK ||--o{{ {name} : "{a["prop"]}"')
-        lines.append(f'    {a["range"].upper()} ||--o{{ {name} : "{a["prop"]}"')
+        for cls in PROPS[a["prop"]]["used_on"]:
+            lines.append(f'    {er_name(cls)} ||--o{{ {name} : "{a["prop"]}"')
+        lines.append(f'    {er_name(a["range"])} ||--o{{ {name} : "{a["prop"]}"')
     lines.append("")
     for cls in CLASSES:
         if not attrs[cls]:
             continue
-        lines.append(f"    {cls.upper()} {{")
+        lines.append(f"    {er_name(cls)} {{")
         for t, n, key, note in attrs[cls]:
             lines.append(f'        {t} {n}' + (f" {key}" if key else "") + (f' "{note}"' if note else ""))
         lines.append("    }")
@@ -767,13 +823,16 @@ PIPELINE = """flowchart LR
     style PRIVATE fill:transparent,stroke:#888,stroke-dasharray:5 5,color:#333
 """
 
-EXAMPLE_SQL = """-- artworks with their creator, date, materials and catalogue
+EXAMPLE_SQL = """-- artworks with their creator, date, materials and exhibition catalogue
 SELECT * FROM v_artwork LIMIT 10;
+
+-- everything shown in one exhibition: artworks, works and natural objects
+SELECT item_id, item_class, item FROM v_item_in_exhibition WHERE exhibition_id = 'EXH001';
 
 -- every statement about one artwork
 SELECT property_label, value, lang, unit FROM v_statement WHERE entity_id = 'ART001';
 
--- artworks that are not linked to a catalogue
+-- artworks that are not linked to an exhibition catalogue
 SELECT entity_id, entity_label FROM v_entity e
  WHERE class_key = 'artwork'
    AND NOT EXISTS (SELECT 1 FROM statement s WHERE s.entity_id = e.entity_id
@@ -795,7 +854,7 @@ Generated by `data-models/portability/build.py` from `wikibase-model.json` and t
 
 ## Conceptual model
 
-The classes of the Wikibase model and how the CSV files connect them. `EXHIBITION_ITEM` and `SCAN_LOCATION` are CSV files that become statements with qualifiers in Wikibase (`Exhibited at` and `Appears in catalogue`). The inverse link `Exhibition catalogue` is created from `catalogue_of` and is not drawn.
+The classes of the Wikibase model and how the CSV files connect them. `PRODUCTION` sits between the makers and what they made: an artwork or work points to its production, and the production points to its creators. Artworks, works (human-made items that are not artworks) and natural objects can all be shown in an exhibition. `EXHIBITION_ITEM` and `SCAN_LOCATION` are CSV files that become statements with qualifiers in Wikibase (`Exhibited at` and `Appears in exhibition catalogue`). The inverse link `Exhibition catalogue` is created from `catalogue_of` and is not drawn.
 
 ```{{mermaid}}
 {conceptual_er(ents)}

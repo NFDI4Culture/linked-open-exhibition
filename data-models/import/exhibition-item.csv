@@ -1,4 +1,4 @@
-artwork_id,exhibition_id,catalogue_number,catalogue_page,title_as_exhibited,notes
+item_id,exhibition_id,catalogue_number,catalogue_page,title_as_exhibited,notes
 ART012,EXH001,,,,
 ART013,EXH001,,,,
 ART014,EXH001,,,,

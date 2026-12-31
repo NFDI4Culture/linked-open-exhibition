@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- linked-open-exhibition artwork and exhibition model, version 0.1-provisional. Generated from data-models/wikibase-model.json by build.py. Do not edit by hand. -->
+<!-- linked-open-exhibition artwork and exhibition model, version 0.3-provisional. Generated from data-models/wikibase-model.json by build.py. Do not edit by hand. -->
 <!-- Every item is an element named after its class. The ID attribute is the local ID of the CSV files. Item-valued properties are empty elements with a ref attribute (IDREF), so a reference to a missing ID is a validation error. Other values are element text. -->
 <!-- A DTD cannot say which class a ref must point to; the SQLite triggers check that. -->
 
-<!ENTITY % entities "artwork | person | exhibition | catalogue | organization | material | object_type | place">
+<!ENTITY % entities "artwork | work | natural_object | production | person | exhibition | catalogue | organization | material | object_type | place">
 <!ELEMENT loe (%entities;)*>
 <!ATTLIST loe
   model   CDATA #REQUIRED
@@ -18,9 +18,7 @@
     instance_of*,
     artwork_type*,
     title+,
-    creator*,
-    inception?,
-    date_text?,
+    produced_by?,
     object_type_text?,
     materials_text?,
     main_subject*,
@@ -46,17 +44,70 @@
   wikibase NMTOKEN  #IMPLIED
   source   CDATA    #IMPLIED>
 
+<!-- work / Werk: A human-made item in an exhibition that is not an artwork, for example documentation, a publication or a non-art print. (wikidata: Q8205328; cidoc: E22_Human-Made_Object; linked_art: HumanMadeObject; lido: lido:category = Man-made object) -->
+<!ELEMENT work (label*,
+    instance_of*,
+    title+,
+    produced_by?,
+    made_from_material*,
+    height?,
+    width?,
+    depth?,
+    inventory_number?,
+    location?,
+    image_url?,
+    exhibited_at*,
+    wikidata_qid?,
+    doi?)>
+<!ATTLIST work
+  id       ID       #REQUIRED
+  wikibase NMTOKEN  #IMPLIED
+  source   CDATA    #IMPLIED>
+
+<!-- natural object / Naturobjekt: An item in an exhibition that was not made by humans, for example a rock, a mineral, an animal or a plant. (wikidata: Q1970309; cidoc: E19_Physical_Object (E20_Biological_Object for animals and plants); linked_art: HumanMadeObject (classified_as aat:300404125); lido: lido:category = Natural object; aat: 300404125) -->
+<!ELEMENT natural_object (label+,
+    instance_of*,
+    height?,
+    width?,
+    depth?,
+    inventory_number?,
+    location?,
+    image_url?,
+    exhibited_at*,
+    wikidata_qid?)>
+<!ATTLIST natural_object
+  id       ID       #REQUIRED
+  wikibase NMTOKEN  #IMPLIED
+  source   CDATA    #IMPLIED>
+
+<!-- production / Herstellung: The activity in which an artwork or work was made: who made it, when and where. (cidoc: E12_Production; linked_art: Production; lido: lido:eventType = Production (lido00007); aat: 300054713) -->
+<!ELEMENT production (label+,
+    instance_of*,
+    creator*,
+    inception?,
+    date_text?,
+    location?,
+    start_date?,
+    end_date?)>
+<!ATTLIST production
+  id       ID       #REQUIRED
+  wikibase NMTOKEN  #IMPLIED
+  source   CDATA    #IMPLIED>
+
 <!-- person / Person: A human being, for example an artist. (wikidata: Q5; cidoc: E21_Person; linked_art: Person; lido: lido:actorType = person) -->
 <!ELEMENT person (label+,
     instance_of*,
     wikidata_qid?,
-    gnd_id?)>
+    gnd_id?,
+    ulan_id?,
+    orcid_id?,
+    doi?)>
 <!ATTLIST person
   id       ID       #REQUIRED
   wikibase NMTOKEN  #IMPLIED
   source   CDATA    #IMPLIED>
 
-<!-- exhibition / Ausstellung: A temporary presentation of artworks at a venue. (wikidata: Q464980; cidoc: E7_Activity; linked_art: Activity; lido: lido:eventType = Exhibition (lido00045)) -->
+<!-- exhibition / Ausstellung: A temporary presentation of artworks and other objects at a venue. (wikidata: Q464980; cidoc: E7_Activity; linked_art: Activity (classified_as aat:300054766); lido: lido:eventType = Exhibition (lido00225); aat: 300054766) -->
 <!ELEMENT exhibition (label*,
     instance_of*,
     title+,
@@ -64,18 +115,21 @@
     wikidata_qid?,
     start_date?,
     end_date?,
+    organizer*,
+    part_of_exhibition?,
     exhibition_catalogue*)>
 <!ATTLIST exhibition
   id       ID       #REQUIRED
   wikibase NMTOKEN  #IMPLIED
   source   CDATA    #IMPLIED>
 
-<!-- catalogue / Katalog: A published catalogue, for example the book that accompanies an exhibition. (wikidata: Q2352616; cidoc: E31_Document; linked_art: LinguisticObject) -->
+<!-- exhibition catalogue / Ausstellungskatalog: A published book that documents an exhibition. (wikidata: Q780605; cidoc: E31_Document; linked_art: LinguisticObject (classified_as aat:300026096); aat: 300026096) -->
 <!ELEMENT catalogue (label*,
     instance_of*,
     title+,
     image_url?,
     wikidata_qid?,
+    doi?,
     subtitle?,
     author*,
     publisher?,
@@ -92,7 +146,10 @@
 <!-- organization / Organisation: A publisher, museum or other institution. (wikidata: Q43229; cidoc: E74_Group; linked_art: Group; lido: lido:actorType = corporation) -->
 <!ELEMENT organization (label+,
     instance_of*,
-    wikidata_qid?)>
+    wikidata_qid?,
+    ulan_id?,
+    ror_id?,
+    doi?)>
 <!ATTLIST organization
   id       ID       #REQUIRED
   wikibase NMTOKEN  #IMPLIED
@@ -129,7 +186,7 @@
 
 <!-- Properties. Qualifiers are child elements of the statement they qualify. -->
 
-<!-- Type / Instanz von (Haupt-) [wikibase-item] key=instance_of, used on: artwork, person, exhibition, catalogue, organization, material, object_type, place. Main class of the artwork, usually a work of art or specific type of object. (wikidata: P31; cidoc: P2_has_type; linked_art: classified_as; lido: lido:category / lido:objectWorkType) -->
+<!-- Type / Instanz von (Haupt-) [wikibase-item] key=instance_of, used on: artwork, work, natural_object, production, person, exhibition, catalogue, organization, material, object_type, place. Class of the item, and for objects also their specific type. (wikidata: P31; cidoc: P2_has_type; linked_art: classified_as; lido: lido:category / lido:objectWorkType) -->
 <!ELEMENT instance_of EMPTY>
 <!ATTLIST instance_of ref IDREF #REQUIRED>
 
@@ -137,18 +194,22 @@
 <!ELEMENT artwork_type EMPTY>
 <!ATTLIST artwork_type ref IDREF #REQUIRED>
 
-<!-- Title / Titel [monolingualtext] key=title, used on: artwork, exhibition, catalogue. Title of the artwork, exhibition or catalogue. (wikidata: P1476; cidoc: P102_has_title (E35_Title); linked_art: identified_by (Name, classified_as title); lido: lido:titleWrap/lido:titleSet/lido:appellationValue) -->
+<!-- Title / Titel [monolingualtext] key=title, used on: artwork, work, exhibition, catalogue. Title of the artwork, work, exhibition or exhibition catalogue. (wikidata: P1476; cidoc: P102_has_title (E35_Title); linked_art: identified_by (Name, classified_as aat:300404670); lido: lido:titleWrap/lido:titleSet/lido:appellationValue) -->
 <!ELEMENT title (#PCDATA)>
 <!ATTLIST title xml:lang NMTOKEN "mul">
 
-<!-- Creator / Urheber/in [wikibase-item] key=creator, used on: artwork. Person who made the artwork. (wikidata: P170; cidoc: P108i_was_produced_by > E12_Production > P14_carried_out_by; linked_art: produced_by.carried_out_by; lido: lido:eventSet (Production)/lido:eventActor) -->
+<!-- Produced by / Hergestellt durch [wikibase-item] key=produced_by, used on: artwork, work. Production in which the artwork or work was made. Creator, date and place are recorded on the production. (cidoc: P108i_was_produced_by (E12_Production); linked_art: produced_by; lido: lido:eventSet/lido:event (eventType Production)) -->
+<!ELEMENT produced_by EMPTY>
+<!ATTLIST produced_by ref IDREF #REQUIRED>
+
+<!-- Creator / Urheber/in [wikibase-item] key=creator, used on: production. Person or organization that carried out the production. (wikidata: P170; cidoc: P14_carried_out_by (E39_Actor); linked_art: carried_out_by; lido: lido:eventSet (Production)/lido:eventActor) -->
 <!ELEMENT creator EMPTY>
 <!ATTLIST creator ref IDREF #REQUIRED>
 
-<!-- Date of creation / Entstehungsdatum [time] key=inception, used on: artwork. Date the artwork was created. (wikidata: P571; cidoc: P108i_was_produced_by > E12_Production > P4_has_time-span; linked_art: produced_by.timespan; lido: lido:eventSet (Production)/lido:eventDate) -->
+<!-- Date of creation / Entstehungsdatum [time] key=inception, used on: production. Date of the production. For a production that spans several years, 'Start date' and 'End date' are used instead. (wikidata: P571; cidoc: P4_has_time-span (E52_Time-Span); linked_art: timespan; lido: lido:eventSet (Production)/lido:eventDate) -->
 <!ELEMENT inception (#PCDATA)>
 
-<!-- Date of creation (as stated) / Entstehungsdatum (Angabe) [string] key=date_text, used on: artwork. Date of creation exactly as given in the source, for example 1972-73 or 1970s. (cidoc: P3_has_note; linked_art: referred_to_by; lido: lido:eventDate/lido:displayDate) -->
+<!-- Date of creation (as stated) / Entstehungsdatum (Angabe) [string] key=date_text, used on: production. Date of creation exactly as given in the source, for example 1972-73 or 1970s. (cidoc: P4_has_time-span > P1_is_identified_by (E41_Appellation); linked_art: timespan.identified_by (Name); lido: lido:eventDate/lido:displayDate) -->
 <!ELEMENT date_text (#PCDATA)>
 
 <!-- Object type (as stated) / Objekttyp (Angabe) [string] key=object_type_text, used on: artwork. Object type exactly as given in the source, for example Super-8 film loop (originally 16 mm). (cidoc: P3_has_note; linked_art: referred_to_by; lido: lido:objectWorkType/lido:term) -->
@@ -157,7 +218,7 @@
 <!-- Materials (as stated) / Material (Angabe) [string] key=materials_text, used on: artwork. Materials and technique exactly as given in the source, for example Ink-jet on canvas; hand lettering and acrylic paint. (cidoc: P3_has_note; linked_art: referred_to_by; lido: lido:eventMaterialsTech/lido:displayMaterialsTech) -->
 <!ELEMENT materials_text (#PCDATA)>
 
-<!-- Subject / Hauptthema [wikibase-item] key=main_subject, used on: artwork. Main subject or motif represented in the artwork. (wikidata: P921; cidoc: P129_is_about (E1_CRM_Entity); linked_art: subject_of; lido: lido:subjectWrap/lido:subjectSet/lido:subject) -->
+<!-- Subject / Hauptthema [wikibase-item] key=main_subject, used on: artwork. Main subject or motif represented in the artwork. (wikidata: P921; cidoc: P129_is_about (E1_CRM_Entity); linked_art: shows.about (VisualItem); lido: lido:subjectWrap/lido:subjectSet/lido:subject) -->
 <!ELEMENT main_subject EMPTY>
 <!ATTLIST main_subject ref IDREF #REQUIRED>
 
@@ -165,71 +226,91 @@
 <!ELEMENT materials EMPTY>
 <!ATTLIST materials ref IDREF #REQUIRED>
 
-<!-- Material / Material [wikibase-item] key=made_from_material, used on: artwork. Material the artwork is made from. (wikidata: P186; cidoc: P45_consists_of (E57_Material); linked_art: made_of; lido: lido:eventMaterialsTech/lido:materialsTech) -->
+<!-- Material / Material [wikibase-item] key=made_from_material, used on: artwork, work. Material the artwork or work is made from. (wikidata: P186; cidoc: P45_consists_of (E57_Material); linked_art: made_of; lido: lido:eventMaterialsTech/lido:materialsTech) -->
 <!ELEMENT made_from_material EMPTY>
 <!ATTLIST made_from_material ref IDREF #REQUIRED>
 
-<!-- Height / Höhe [quantity] key=height, used on: artwork. Height in centimetres. (wikidata: P2048; cidoc: P43_has_dimension (E54_Dimension, type height); linked_art: dimension (classified_as height); lido: lido:objectMeasurementsSet (measurementType height)) -->
+<!-- Height / Höhe [quantity] key=height, used on: artwork, work, natural_object. Height in centimetres. (wikidata: P2048; cidoc: P43_has_dimension (E54_Dimension, type height); linked_art: dimension (classified_as height); lido: lido:objectMeasurementsSet (measurementType height)) -->
 <!ELEMENT height (#PCDATA)>
 <!ATTLIST height unit (cm) "cm">
 
-<!-- Width / Breite [quantity] key=width, used on: artwork. Width in centimetres. (wikidata: P2049; cidoc: P43_has_dimension (E54_Dimension, type width); linked_art: dimension (classified_as width); lido: lido:objectMeasurementsSet (measurementType width)) -->
+<!-- Width / Breite [quantity] key=width, used on: artwork, work, natural_object. Width in centimetres. (wikidata: P2049; cidoc: P43_has_dimension (E54_Dimension, type width); linked_art: dimension (classified_as width); lido: lido:objectMeasurementsSet (measurementType width)) -->
 <!ELEMENT width (#PCDATA)>
 <!ATTLIST width unit (cm) "cm">
 
-<!-- Depth / Tiefe [quantity] key=depth, used on: artwork. Depth in centimetres. (wikidata: P5524; cidoc: P43_has_dimension (E54_Dimension, type depth); linked_art: dimension (classified_as depth); lido: lido:objectMeasurementsSet (measurementType depth)) -->
+<!-- Depth / Tiefe [quantity] key=depth, used on: artwork, work, natural_object. Depth in centimetres. (wikidata: P5524; cidoc: P43_has_dimension (E54_Dimension, type depth); linked_art: dimension (classified_as depth); lido: lido:objectMeasurementsSet (measurementType depth)) -->
 <!ELEMENT depth (#PCDATA)>
 <!ATTLIST depth unit (cm) "cm">
 
-<!-- Inventory no. / Inventarnummer [string] key=inventory_number, used on: artwork. Identifier of the physical object in a collection. (wikidata: P217; cidoc: P1_is_identified_by (E42_Identifier, type inventory number); linked_art: identified_by (Identifier, classified_as inventory number); lido: lido:repositorySet/lido:workID) -->
+<!-- Inventory no. / Inventarnummer [string] key=inventory_number, used on: artwork, work, natural_object. Identifier of the physical object in a collection, including natural history collections. (wikidata: P217; cidoc: P1_is_identified_by (E42_Identifier, type inventory number); linked_art: identified_by (Identifier, classified_as inventory number); lido: lido:repositorySet/lido:workID) -->
 <!ELEMENT inventory_number (#PCDATA)>
 
 <!-- Catalogue no. / Katalogcode [string] key=catalog_code, used on: artwork. Catalogue code or accession code associated with the artwork. (wikidata: P528; cidoc: P1_is_identified_by (E42_Identifier); linked_art: identified_by (Identifier); lido: lido:workID) -->
 <!ELEMENT catalog_code (#PCDATA)>
 
-<!-- location / Standort [wikibase-item] key=location, used on: artwork, exhibition. Current location (collection or venue) of the artwork, or venue of an exhibition. (wikidata: P276; cidoc: P55_has_current_location (E53_Place); linked_art: current_location; lido: lido:repositorySet/lido:repositoryLocation) -->
+<!-- location / Standort [wikibase-item] key=location, used on: artwork, work, natural_object, production, exhibition. Current location (collection or venue) of an object, venue of an exhibition, or place of a production. (wikidata: P276; cidoc: P55_has_current_location (E53_Place); linked_art: current_location; lido: lido:repositorySet/lido:repositoryLocation | on production: wikidata: P1071; cidoc: P7_took_place_at (E53_Place); linked_art: took_place_at; lido: lido:eventSet/lido:event/lido:eventPlace/lido:place | on exhibition: cidoc: P7_took_place_at (E53_Place); linked_art: took_place_at; lido: lido:eventSet/lido:event/lido:eventPlace/lido:place) -->
 <!ELEMENT location EMPTY>
 <!ATTLIST location ref IDREF #REQUIRED>
 
-<!-- Image / Bild [url] key=image_url, used on: artwork, catalogue. URL of an image of the artwork or the catalogue cover. (wikidata: P6500; cidoc: P138i_has_representation (E36_Visual_Item); linked_art: representation (VisualItem, digitally_shown_by); lido: lido:resourceWrap/lido:resourceSet/lido:resourceRepresentation/lido:linkResource) -->
+<!-- Image / Bild [url] key=image_url, used on: artwork, work, natural_object, catalogue. URL of an image of the object or the exhibition catalogue cover. (wikidata: P6500; cidoc: P138i_has_representation (E36_Visual_Item); linked_art: representation (VisualItem, digitally_shown_by); lido: lido:resourceWrap/lido:resourceSet/lido:resourceRepresentation/lido:linkResource) -->
 <!ELEMENT image_url (#PCDATA)>
 
-<!-- Series / Teile einer Serie [wikibase-item] key=part_of_series, used on: artwork. Series or related group to which the artwork belongs. (wikidata: P179; cidoc: P108_has_produced (E65_Creation); linked_art: part_of_series; lido: lido:relatedWorkSet/lido:relatedWork) -->
+<!-- Series / Teile einer Serie [wikibase-item] key=part_of_series, used on: artwork. Series or related group to which the artwork belongs. (wikidata: P179; cidoc: P46i_forms_part_of (E22_Human-Made_Object); linked_art: member_of (Set); lido: lido:relatedWorkSet/lido:relatedWork) -->
 <!ELEMENT part_of_series EMPTY>
 <!ATTLIST part_of_series ref IDREF #REQUIRED>
 
-<!-- Depicted motif / Darstellt [wikibase-item] key=depicts, used on: artwork. Subject or motif depicted in the artwork. (wikidata: P180; cidoc: P129_is_about; linked_art: depicts; lido: lido:subjectWrap/lido:subjectSet/lido:subject) -->
+<!-- Depicted motif / Darstellt [wikibase-item] key=depicts, used on: artwork. Subject or motif depicted in the artwork. (wikidata: P180; cidoc: P62_depicts (E1_CRM_Entity); linked_art: shows.represents (VisualItem), or shows.represents_instance_of_type for a type of thing; lido: lido:subjectWrap/lido:subjectSet/lido:subject) -->
 <!ELEMENT depicts EMPTY>
 <!ATTLIST depicts ref IDREF #REQUIRED>
 
-<!-- Iconclass / stellt Iconclass-Notation dar [external-id] key=iconclass, used on: artwork. Iconclass notation for a subject depicted in the artwork. (wikidata: P1257; cidoc: P62_depicts (E55_Type, Iconclass concept); linked_art: shows.represents (Type); lido: lido:subjectWrap/lido:subjectSet/lido:subject/lido:subjectConcept/lido:conceptID) -->
+<!-- Iconclass / stellt Iconclass-Notation dar [external-id] key=iconclass, used on: artwork. Iconclass notation for a subject depicted in the artwork. (wikidata: P1257; cidoc: P62_depicts (E55_Type, Iconclass concept); linked_art: shows.represents_instance_of_type (Type); lido: lido:subjectWrap/lido:subjectSet/lido:subject/lido:subjectConcept/lido:conceptID) -->
 <!ELEMENT iconclass (#PCDATA)>
 
-<!-- Exhibited at / Ausgestellt in [wikibase-item] key=exhibited_at, used on: artwork. Exhibition in which the artwork was shown. Catalogue details are added as qualifiers. (wikidata: P608; cidoc: P9i_forms_part_of (E7_Activity); linked_art: part_of / shown_at; lido: lido:eventSet/lido:event) -->
+<!-- Exhibited at / Ausgestellt in [wikibase-item] key=exhibited_at, used on: artwork, work, natural_object. Exhibition in which the artwork, work or natural object was shown. Catalogue details are added as qualifiers. (wikidata: P608; cidoc: P16i_was_used_for (E7_Activity); linked_art: member_of (Set that is used_specific_object of the exhibition); lido: lido:eventSet/lido:event) -->
 <!ELEMENT exhibited_at (catalogue_number?, catalogue_page?, title_as_exhibited?, note?)>
 <!ATTLIST exhibited_at ref IDREF #REQUIRED>
 
-<!-- Owner / Aktueller Eigentümer [wikibase-item] key=current_owner, used on: artwork. Current owner or holder of the artwork. (wikidata: P127; cidoc: P50_has_current_keeper; linked_art: current_owner; lido: lido:repositorySet/lido:repositoryName) -->
+<!-- Owner / Aktueller Eigentümer [wikibase-item] key=current_owner, used on: artwork. Current owner or holder of the artwork. (wikidata: P127; cidoc: P52_has_current_owner (E39_Actor); linked_art: current_owner; lido: lido:repositorySet/lido:repositoryName) -->
 <!ELEMENT current_owner EMPTY>
 <!ATTLIST current_owner ref IDREF #REQUIRED>
 
-<!-- Commons category / Commons-Kategorie [url] key=commons_category, used on: artwork. Wikimedia Commons category that documents or illustrates the artwork. (wikidata: P373; cidoc: P138i_has_representation; linked_art: related; lido: lido:resourceWrap/lido:resourceSet) -->
+<!-- Commons category / Commons-Kategorie [url] key=commons_category, used on: artwork. Wikimedia Commons category that documents or illustrates the artwork. (wikidata: P373; cidoc: P129i_is_subject_of (E73_Information_Object); linked_art: subject_of.digitally_carried_by (DigitalObject, classified_as aat:300264578); lido: lido:resourceWrap/lido:resourceSet) -->
 <!ELEMENT commons_category (#PCDATA)>
 
-<!-- Wikidata item / Wikidata-QID [external-id] key=wikidata_qid, used on: artwork, person, exhibition, catalogue, organization, material, object_type, place. Identifier of the matching Wikidata item. (cidoc: P1_is_identified_by (E42_Identifier) or owl:sameAs; linked_art: equivalent; lido: lido:objectID / lido:actorID / lido:conceptID (type wikidata)) -->
+<!-- Wikidata item / Wikidata-QID [external-id] key=wikidata_qid, used on: artwork, work, natural_object, person, exhibition, catalogue, organization, material, object_type, place. Identifier of the matching Wikidata item. (cidoc: P1_is_identified_by (E42_Identifier) or owl:sameAs; linked_art: equivalent; lido: lido:objectID / lido:actorID / lido:conceptID (type wikidata)) -->
 <!ELEMENT wikidata_qid (#PCDATA)>
 
 <!-- GND ID / GND-ID [external-id] key=gnd_id, used on: person. Identifier in the Gemeinsame Normdatei. (wikidata: P227; cidoc: P1_is_identified_by (E42_Identifier); linked_art: equivalent / identified_by; lido: lido:actorID (type GND)) -->
 <!ELEMENT gnd_id (#PCDATA)>
 
+<!-- ULAN ID / ULAN-ID [external-id] key=ulan_id, used on: person, organization. Identifier in the Getty Union List of Artist Names, for example 500098854. (wikidata: P245; cidoc: P1_is_identified_by (E42_Identifier); linked_art: equivalent; lido: lido:actorID (type ULAN)) -->
+<!ELEMENT ulan_id (#PCDATA)>
+
+<!-- ORCID iD / ORCID iD [external-id] key=orcid_id, used on: person. ORCID identifier of a person, without the https://orcid.org/ prefix. (wikidata: P496; cidoc: P1_is_identified_by (E42_Identifier); linked_art: identified_by (Identifier); lido: lido:actorID (type ORCID)) -->
+<!ELEMENT orcid_id (#PCDATA)>
+
+<!-- ROR ID / ROR-ID [external-id] key=ror_id, used on: organization. Research Organization Registry identifier, without the https://ror.org/ prefix. (wikidata: P6782; cidoc: P1_is_identified_by (E42_Identifier); linked_art: equivalent; lido: lido:actorID (type ROR)) -->
+<!ELEMENT ror_id (#PCDATA)>
+
+<!-- DOI / DOI [external-id] key=doi, used on: person, organization, work, catalogue. Digital Object Identifier, without the https://doi.org/ prefix. (wikidata: P356; cidoc: P1_is_identified_by (E42_Identifier); linked_art: identified_by (Identifier); lido: lido:actorID / lido:objectID (type DOI)) -->
+<!ELEMENT doi (#PCDATA)>
+
 <!-- AAT ID / AAT-ID [external-id] key=aat_id, used on: material, object_type. Identifier in the Getty Art & Architecture Thesaurus. (wikidata: P1014; cidoc: P1_is_identified_by (E42_Identifier); linked_art: equivalent; lido: lido:conceptID (type AAT)) -->
 <!ELEMENT aat_id (#PCDATA)>
 
-<!-- Start date / Beginn [time] key=start_date, used on: exhibition. Date the exhibition opened. (wikidata: P580; cidoc: P4_has_time-span > P82a_begin_of_the_begin; linked_art: timespan.begin_of_the_begin; lido: lido:eventDate/lido:date/lido:earliestDate) -->
+<!-- Start date / Beginn [time] key=start_date, used on: exhibition, production. Date the exhibition opened, or first year or date of a production that spans several years. (wikidata: P580; cidoc: P4_has_time-span > P82a_begin_of_the_begin; linked_art: timespan.begin_of_the_begin; lido: lido:eventDate/lido:date/lido:earliestDate) -->
 <!ELEMENT start_date (#PCDATA)>
 
-<!-- End date / Ende [time] key=end_date, used on: exhibition. Date the exhibition closed. (wikidata: P582; cidoc: P4_has_time-span > P82b_end_of_the_end; linked_art: timespan.end_of_the_end; lido: lido:eventDate/lido:date/lido:latestDate) -->
+<!-- End date / Ende [time] key=end_date, used on: exhibition, production. Date the exhibition closed, or last year or date of a production that spans several years. (wikidata: P582; cidoc: P4_has_time-span > P82b_end_of_the_end; linked_art: timespan.end_of_the_end; lido: lido:eventDate/lido:date/lido:latestDate) -->
 <!ELEMENT end_date (#PCDATA)>
+
+<!-- Organizer / Veranstalter [wikibase-item] key=organizer, used on: exhibition. Organization or person that organized the exhibition. Not the venue, which is given by 'location'. (wikidata: P664; cidoc: P14_carried_out_by (E39_Actor); linked_art: carried_out_by; lido: lido:eventSet/lido:event/lido:eventActor) -->
+<!ELEMENT organizer EMPTY>
+<!ATTLIST organizer ref IDREF #REQUIRED>
+
+<!-- Part of exhibition / Teil der Ausstellung [wikibase-item] key=part_of_exhibition, used on: exhibition. Travelling exhibition that this showing at one venue belongs to. (wikidata: P361; cidoc: P9i_forms_part_of (E7_Activity); linked_art: part_of; lido: lido:eventSet/lido:event/lido:relatedEventSet) -->
+<!ELEMENT part_of_exhibition EMPTY>
+<!ATTLIST part_of_exhibition ref IDREF #REQUIRED>
 
 <!-- Catalogue number / Katalognummer [string] key=catalogue_number, used on: qualifier. Number of the item in the exhibition catalogue. Qualifier of 'Exhibited at'. (wikidata: P528; cidoc: P1_is_identified_by (E42_Identifier, type catalogue number); linked_art: identified_by (Identifier, classified_as catalogue number); lido: lido:workID (type catalogue number)) -->
 <!ELEMENT catalogue_number (#PCDATA)>
@@ -240,52 +321,52 @@
 <!-- title as exhibited / Titel in der Ausstellung [string] key=title_as_exhibited, used on: qualifier. Title under which the artwork was shown, if different from its current title. Qualifier of 'Exhibited at'. (cidoc: P1_is_identified_by (E35_Title) on the showing; linked_art: identified_by (Name) on the part activity; lido: lido:titleSet (type exhibited as)) -->
 <!ELEMENT title_as_exhibited (#PCDATA)>
 
-<!-- note / Anmerkung [string] key=note, used on: qualifier. Free-text note. Qualifier of 'Exhibited at' and 'Appears in catalogue'. (cidoc: P3_has_note; linked_art: referred_to_by (LinguisticObject); lido: lido:descriptiveNoteValue) -->
+<!-- note / Anmerkung [string] key=note, used on: qualifier. Free-text note. Qualifier of 'Exhibited at' and 'Appears in exhibition catalogue'. (cidoc: P3_has_note; linked_art: referred_to_by (LinguisticObject); lido: lido:descriptiveNoteValue) -->
 <!ELEMENT note (#PCDATA)>
 
-<!-- Subtitle / Untertitel [string] key=subtitle, used on: catalogue. Subtitle of the catalogue as printed. (wikidata: P1680; cidoc: P102_has_title (E35_Title)) -->
+<!-- Subtitle / Untertitel [string] key=subtitle, used on: catalogue. Subtitle of the exhibition catalogue as printed. (wikidata: P1680; cidoc: P102_has_title (E35_Title)) -->
 <!ELEMENT subtitle (#PCDATA)>
 
-<!-- Author / Autor [wikibase-item] key=author, used on: catalogue. Person who wrote texts in the catalogue. (wikidata: P50; cidoc: E39_Actor; linked_art: created_by) -->
+<!-- Author / Autor [wikibase-item] key=author, used on: catalogue. Person who wrote texts in the exhibition catalogue. (wikidata: P50; cidoc: P94i_was_created_by > E65_Creation > P14_carried_out_by; linked_art: created_by.carried_out_by) -->
 <!ELEMENT author EMPTY>
 <!ATTLIST author ref IDREF #REQUIRED>
 
-<!-- Publisher / Verleger [wikibase-item] key=publisher, used on: catalogue. Publishing house or institution that published the catalogue. (wikidata: P123; cidoc: E39_Actor) -->
+<!-- Publisher / Verleger [wikibase-item] key=publisher, used on: catalogue. Publishing house or institution that published the exhibition catalogue. (wikidata: P123; cidoc: E39_Actor) -->
 <!ELEMENT publisher EMPTY>
 <!ATTLIST publisher ref IDREF #REQUIRED>
 
-<!-- Publication date / Erscheinungsdatum [time] key=publication_date, used on: catalogue. Year or date when the catalogue was published. (wikidata: P577; cidoc: E52_Time-Span) -->
+<!-- Publication date / Erscheinungsdatum [time] key=publication_date, used on: catalogue. Year or date when the exhibition catalogue was published. (wikidata: P577; cidoc: E52_Time-Span) -->
 <!ELEMENT publication_date (#PCDATA)>
 
 <!-- ISBN-13 / ISBN-13 [external-id] key=isbn13, used on: catalogue. 13-digit International Standard Book Number. (wikidata: P212; cidoc: E42_Identifier) -->
 <!ELEMENT isbn13 (#PCDATA)>
 
-<!-- DNB edition ID / DNB-Nummer [external-id] key=dnb_edition_id, used on: catalogue. Identifier (IDN) of the catalogue record in the German National Library. (wikidata: P1292; cidoc: E42_Identifier) -->
+<!-- DNB edition ID / DNB-Nummer [external-id] key=dnb_edition_id, used on: catalogue. Identifier (IDN) of the exhibition catalogue record in the German National Library. (wikidata: P1292; cidoc: E42_Identifier) -->
 <!ELEMENT dnb_edition_id (#PCDATA)>
 
-<!-- Described at URL / Beschrieben unter URL [url] key=described_at_url, used on: catalogue. Web page that describes the catalogue, for example its record in the German National Library. (wikidata: P973; cidoc: E42_Identifier) -->
+<!-- Described at URL / Beschrieben unter URL [url] key=described_at_url, used on: catalogue. Web page that describes the exhibition catalogue, for example its record in the German National Library. (wikidata: P973; cidoc: E42_Identifier) -->
 <!ELEMENT described_at_url (#PCDATA)>
 
-<!-- Catalogue of / Katalog zu [wikibase-item] key=catalogue_of, used on: catalogue. Exhibition that the catalogue documents. Inverse of 'Exhibition catalogue'. (wikidata: P921; cidoc: P70_documents; linked_art: about) -->
+<!-- Exhibition catalogue of / Ausstellungskatalog zu [wikibase-item] key=catalogue_of, used on: catalogue. Exhibition that the exhibition catalogue documents. Inverse of 'Exhibition catalogue'. (wikidata: P921; cidoc: P70_documents; linked_art: about) -->
 <!ELEMENT catalogue_of EMPTY>
 <!ATTLIST catalogue_of ref IDREF #REQUIRED>
 
-<!-- Exhibition catalogue / Ausstellungskatalog [wikibase-item] key=exhibition_catalogue, used on: exhibition. Catalogue that documents the exhibition. Inverse of 'Catalogue of'. (wikidata: P1343; cidoc: P70i_is_documented_in; linked_art: subject_of) -->
+<!-- Exhibition catalogue / Ausstellungskatalog [wikibase-item] key=exhibition_catalogue, used on: exhibition. Exhibition catalogue that documents the exhibition. Inverse of 'Exhibition catalogue of'. (wikidata: P1343; cidoc: P70i_is_documented_in; linked_art: subject_of) -->
 <!ELEMENT exhibition_catalogue EMPTY>
 <!ATTLIST exhibition_catalogue ref IDREF #REQUIRED>
 
-<!-- Appears in catalogue / Kommt im Katalog vor [wikibase-item] key=appears_in_catalogue, used on: artwork. Catalogue in which the artwork appears, for example the catalogue the record was taken from. Optional qualifiers give the scan page and region so that the extraction can be reviewed. (wikidata: P1343; cidoc: P70i_is_documented_in; linked_art: referred_to_by) -->
+<!-- Appears in exhibition catalogue / Kommt im Ausstellungskatalog vor [wikibase-item] key=appears_in_catalogue, used on: artwork. Exhibition catalogue in which the artwork appears, for example the exhibition catalogue the record was taken from. Optional qualifiers give the scan page and region so that the extraction can be reviewed. (wikidata: P1343; cidoc: P70i_is_documented_in; linked_art: referred_to_by) -->
 <!ELEMENT appears_in_catalogue (note?, scan_page?, scan_region?, extraction_method?, review_status?)>
 <!ATTLIST appears_in_catalogue ref IDREF #REQUIRED>
 
-<!-- Scan page / Scanseite [string] key=scan_page, used on: qualifier. Sequence number of the scanned page (first scan page = 1) on which the artwork was found. Not the printed page number. Qualifier of 'Appears in catalogue'. (cidoc: P3_has_note (E62_String, scan page); linked_art: part_of (Canvas)) -->
+<!-- Scan page / Scanseite [string] key=scan_page, used on: qualifier. Sequence number of the scanned page (first scan page = 1) on which the artwork was found. Not the printed page number. Qualifier of 'Appears in exhibition catalogue'. (cidoc: P3_has_note (E62_String, scan page)) -->
 <!ELEMENT scan_page (#PCDATA)>
 
-<!-- Scan region / Scanbereich [string] key=scan_region, used on: qualifier. Rectangle on the scanned page where the entry is, as a W3C Media Fragment, for example xywh=percent:10,20,40,8 (x, y, width, height in percent of the page). Qualifier of 'Appears in catalogue'. (cidoc: P3_has_note (E62_String, region); linked_art: FragmentSelector) -->
+<!-- Scan region / Scanbereich [string] key=scan_region, used on: qualifier. Rectangle on the scanned page where the entry is, as a W3C Media Fragment, for example xywh=percent:10,20,40,8 (x, y, width, height in percent of the page). Qualifier of 'Appears in exhibition catalogue'. (cidoc: P3_has_note (E62_String, region)) -->
 <!ELEMENT scan_region (#PCDATA)>
 
-<!-- Extraction method / Extraktionsmethode [string] key=extraction_method, used on: qualifier. How the entry was found, for example 'plan-c qwen3-vl:8b', 'plan-b hocr' or 'manual'. Qualifier of 'Appears in catalogue'. (cidoc: P3_has_note (E62_String, method)) -->
+<!-- Extraction method / Extraktionsmethode [string] key=extraction_method, used on: qualifier. How the entry was found, for example 'plan-c qwen3-vl:8b', 'plan-b hocr' or 'manual'. Qualifier of 'Appears in exhibition catalogue'. (cidoc: P3_has_note (E62_String, method)) -->
 <!ELEMENT extraction_method (#PCDATA)>
 
-<!-- Review status / Prüfstatus [string] key=review_status, used on: qualifier. Result of the manual check: unreviewed, confirmed, corrected or rejected. Qualifier of 'Appears in catalogue'. (cidoc: P3_has_note (E62_String, review status)) -->
+<!-- Review status / Prüfstatus [string] key=review_status, used on: qualifier. Result of the manual check: unreviewed, confirmed, corrected or rejected. Qualifier of 'Appears in exhibition catalogue'. (cidoc: P3_has_note (E62_String, review status)) -->
 <!ELEMENT review_status (#PCDATA)>

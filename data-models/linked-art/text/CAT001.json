@@ -1,0 +1,69 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/text/CAT001.json",
+  "type": "LinguisticObject",
+  "_label": "BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999",
+  "identified_by": [
+    {
+      "type": "Name",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type",
+          "_label": "Primary Name"
+        }
+      ],
+      "content": "BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"
+    },
+    {
+      "type": "Identifier",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300435704",
+          "type": "Type",
+          "_label": "System-Assigned Number"
+        }
+      ],
+      "content": "CAT001"
+    }
+  ],
+  "classified_as": [
+    {
+      "id": "http://vocab.getty.edu/aat/300026096",
+      "type": "Type",
+      "_label": "Exhibition Catalogue"
+    }
+  ],
+  "about": [
+    {
+      "id": "https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH001.json",
+      "type": "Activity",
+      "_label": "BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"
+    },
+    {
+      "id": "https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH002.json",
+      "type": "Activity",
+      "_label": "BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"
+    }
+  ],
+  "created_by": {
+    "type": "Creation",
+    "carried_out_by": [
+      {
+        "id": "https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/person/PER003.json",
+        "type": "Person",
+        "_label": "Meg Cranston"
+      },
+      {
+        "id": "https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/person/PER004.json",
+        "type": "Person",
+        "_label": "Diedrich Diederichsen"
+      },
+      {
+        "id": "https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/person/PER005.json",
+        "type": "Person",
+        "_label": "Thomas Weski"
+      }
+    ]
+  }
+}

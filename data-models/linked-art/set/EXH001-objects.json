@@ -1,0 +1,26 @@
+{
+  "@context": "https://linked.art/ns/v1/linked-art.json",
+  "id": "https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/set/EXH001-objects.json",
+  "type": "Set",
+  "_label": "Objects in BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999",
+  "classified_as": [
+    {
+      "id": "http://vocab.getty.edu/aat/300378926",
+      "type": "Type",
+      "_label": "Exhibition Collection"
+    }
+  ],
+  "identified_by": [
+    {
+      "type": "Name",
+      "classified_as": [
+        {
+          "id": "http://vocab.getty.edu/aat/300404670",
+          "type": "Type",
+          "_label": "Primary Name"
+        }
+      ],
+      "content": "Objects in BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"
+    }
+  ]
+}

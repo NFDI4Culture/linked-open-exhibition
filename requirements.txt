@@ -1,6 +1,7 @@
 requests
 pandas
 lxml
+jsonschema[format-nongpl]
 beautifulsoup4
 wikibaseintegrator
 mwclient

@@ -31,6 +31,8 @@ project:
   title: "Linked Open Exhibitions"
   output-dir: docs
   pre-render: _pre_render.py
+  resources:
+    - "data-models/linked-art/**/*.json"
 
 website:
   title: "Linked Open Exhibition"

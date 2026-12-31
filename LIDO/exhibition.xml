@@ -1,7 +1,7 @@
 <lido:eventSet>
   <lido:event>
     <lido:eventType>
-      <lido:conceptID lido:type="http://terminology.lido-schema.org/lido00099">http://terminology.lido-schema.org/lido00045</lido:conceptID>
+      <lido:conceptID lido:type="http://terminology.lido-schema.org/lido00099">http://terminology.lido-schema.org/lido00225</lido:conceptID>
       <lido:term xml:lang="en">Exhibition</lido:term>
       <lido:term xml:lang="de">Ausstellung</lido:term>
     </lido:eventType>

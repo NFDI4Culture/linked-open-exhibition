@@ -1,6 +1,6 @@
 {
   "model": "linked-open-exhibition artwork and exhibition model",
-  "version": "0.1-provisional",
+  "version": "0.3-provisional",
   "language_defaults": {
     "label_languages": ["en", "de"],
     "title_language": "mul"
@@ -9,7 +9,8 @@
     "wikidata": "http://www.wikidata.org/entity/",
     "cidoc": "http://www.cidoc-crm.org/cidoc-crm/",
     "linked_art": "https://linked.art/ns/terms/",
-    "lido": "http://www.lido-schema.org/"
+    "lido": "http://www.lido-schema.org/",
+    "aat": "http://vocab.getty.edu/aat/"
   },
   "classes": [
     {
@@ -22,6 +23,43 @@
         "cidoc": "E22_Human-Made_Object",
         "linked_art": "HumanMadeObject",
         "lido": "lido:category = Man-made object"
+      }
+    },
+    {
+      "key": "work",
+      "label_en": "work",
+      "label_de": "Werk",
+      "description_en": "A human-made item in an exhibition that is not an artwork, for example documentation, a publication or a non-art print.",
+      "equivalents": {
+        "wikidata": "Q8205328",
+        "cidoc": "E22_Human-Made_Object",
+        "linked_art": "HumanMadeObject",
+        "lido": "lido:category = Man-made object"
+      }
+    },
+    {
+      "key": "natural_object",
+      "label_en": "natural object",
+      "label_de": "Naturobjekt",
+      "description_en": "An item in an exhibition that was not made by humans, for example a rock, a mineral, an animal or a plant.",
+      "equivalents": {
+        "wikidata": "Q1970309",
+        "cidoc": "E19_Physical_Object (E20_Biological_Object for animals and plants)",
+        "linked_art": "HumanMadeObject (classified_as aat:300404125)",
+        "lido": "lido:category = Natural object",
+        "aat": "300404125"
+      }
+    },
+    {
+      "key": "production",
+      "label_en": "production",
+      "label_de": "Herstellung",
+      "description_en": "The activity in which an artwork or work was made: who made it, when and where.",
+      "equivalents": {
+        "cidoc": "E12_Production",
+        "linked_art": "Production",
+        "lido": "lido:eventType = Production (lido00007)",
+        "aat": "300054713"
       }
     },
     {
@@ -40,23 +78,26 @@
       "key": "exhibition",
       "label_en": "exhibition",
       "label_de": "Ausstellung",
-      "description_en": "A temporary presentation of artworks at a venue.",
+      "description_en": "A temporary presentation of artworks and other objects at a venue.",
       "equivalents": {
         "wikidata": "Q464980",
         "cidoc": "E7_Activity",
-        "linked_art": "Activity",
-        "lido": "lido:eventType = Exhibition (lido00045)"
+        "linked_art": "Activity (classified_as aat:300054766)",
+        "lido": "lido:eventType = Exhibition (lido00225)",
+        "aat": "300054766"
       }
     },
     {
       "key": "catalogue",
-      "label_en": "catalogue",
-      "label_de": "Katalog",
-      "description_en": "A published catalogue, for example the book that accompanies an exhibition.",
+      "label_en": "exhibition catalogue",
+      "former_labels_en": ["catalogue"],
+      "label_de": "Ausstellungskatalog",
+      "description_en": "A published book that documents an exhibition.",
       "equivalents": {
-        "wikidata": "Q2352616",
+        "wikidata": "Q780605",
         "cidoc": "E31_Document",
-        "linked_art": "LinguisticObject"
+        "linked_art": "LinguisticObject (classified_as aat:300026096)",
+        "aat": "300026096"
       }
     },
     {
@@ -124,7 +165,7 @@
       "label_de": "lokale ID",
       "description_en": "Identifier of the record in the source CSV files, used to make loads repeatable.",
       "datatype": "external-id",
-      "used_on": ["artwork", "person", "exhibition", "catalogue", "organization", "material", "object_type", "place"],
+      "used_on": ["artwork", "work", "natural_object", "production", "person", "exhibition", "catalogue", "organization", "material", "object_type", "place"],
       "equivalents": {
         "cidoc": "P1_is_identified_by (E42_Identifier)",
         "linked_art": "identified_by (Identifier)",
@@ -135,9 +176,9 @@
       "key": "instance_of",
       "label_en": "Type",
       "label_de": "Instanz von (Haupt-)",
-      "description_en": "Main class of the artwork, usually a work of art or specific type of object.",
+      "description_en": "Class of the item, and for objects also their specific type.",
       "datatype": "wikibase-item",
-      "used_on": ["artwork", "person", "exhibition", "catalogue", "organization", "material", "object_type", "place"],
+      "used_on": ["artwork", "work", "natural_object", "production", "person", "exhibition", "catalogue", "organization", "material", "object_type", "place"],
       "equivalents": {
         "wikidata": "P31",
         "cidoc": "P2_has_type",
@@ -163,27 +204,40 @@
       "key": "title",
       "label_en": "Title",
       "label_de": "Titel",
-      "description_en": "Title of the artwork, exhibition or catalogue.",
+      "description_en": "Title of the artwork, work, exhibition or exhibition catalogue.",
       "datatype": "monolingualtext",
-      "used_on": ["artwork", "exhibition", "catalogue"],
+      "used_on": ["artwork", "work", "exhibition", "catalogue"],
       "equivalents": {
         "wikidata": "P1476",
         "cidoc": "P102_has_title (E35_Title)",
-        "linked_art": "identified_by (Name, classified_as title)",
+        "linked_art": "identified_by (Name, classified_as aat:300404670)",
         "lido": "lido:titleWrap/lido:titleSet/lido:appellationValue"
+      }
+    },
+    {
+      "key": "produced_by",
+      "label_en": "Produced by",
+      "label_de": "Hergestellt durch",
+      "description_en": "Production in which the artwork or work was made. Creator, date and place are recorded on the production.",
+      "datatype": "wikibase-item",
+      "used_on": ["artwork", "work"],
+      "equivalents": {
+        "cidoc": "P108i_was_produced_by (E12_Production)",
+        "linked_art": "produced_by",
+        "lido": "lido:eventSet/lido:event (eventType Production)"
       }
     },
     {
       "key": "creator",
       "label_en": "Creator",
       "label_de": "Urheber/in",
-      "description_en": "Person who made the artwork.",
+      "description_en": "Person or organization that carried out the production.",
       "datatype": "wikibase-item",
-      "used_on": ["artwork"],
+      "used_on": ["production"],
       "equivalents": {
         "wikidata": "P170",
-        "cidoc": "P108i_was_produced_by > E12_Production > P14_carried_out_by",
-        "linked_art": "produced_by.carried_out_by",
+        "cidoc": "P14_carried_out_by (E39_Actor)",
+        "linked_art": "carried_out_by",
         "lido": "lido:eventSet (Production)/lido:eventActor"
       }
     },
@@ -191,13 +245,13 @@
       "key": "inception",
       "label_en": "Date of creation",
       "label_de": "Entstehungsdatum",
-      "description_en": "Date the artwork was created.",
+      "description_en": "Date of the production. For a production that spans several years, 'Start date' and 'End date' are used instead.",
       "datatype": "time",
-      "used_on": ["artwork"],
+      "used_on": ["production"],
       "equivalents": {
         "wikidata": "P571",
-        "cidoc": "P108i_was_produced_by > E12_Production > P4_has_time-span",
-        "linked_art": "produced_by.timespan",
+        "cidoc": "P4_has_time-span (E52_Time-Span)",
+        "linked_art": "timespan",
         "lido": "lido:eventSet (Production)/lido:eventDate"
       }
     },
@@ -207,10 +261,10 @@
       "label_de": "Entstehungsdatum (Angabe)",
       "description_en": "Date of creation exactly as given in the source, for example 1972-73 or 1970s.",
       "datatype": "string",
-      "used_on": ["artwork"],
+      "used_on": ["production"],
       "equivalents": {
-        "cidoc": "P3_has_note",
-        "linked_art": "referred_to_by",
+        "cidoc": "P4_has_time-span > P1_is_identified_by (E41_Appellation)",
+        "linked_art": "timespan.identified_by (Name)",
         "lido": "lido:eventDate/lido:displayDate"
       }
     },
@@ -250,7 +304,7 @@
       "equivalents": {
         "wikidata": "P921",
         "cidoc": "P129_is_about (E1_CRM_Entity)",
-        "linked_art": "subject_of",
+        "linked_art": "shows.about (VisualItem)",
         "lido": "lido:subjectWrap/lido:subjectSet/lido:subject"
       }
     },
@@ -272,9 +326,9 @@
       "key": "made_from_material",
       "label_en": "Material",
       "label_de": "Material",
-      "description_en": "Material the artwork is made from.",
+      "description_en": "Material the artwork or work is made from.",
       "datatype": "wikibase-item",
-      "used_on": ["artwork"],
+      "used_on": ["artwork", "work"],
       "equivalents": {
         "wikidata": "P186",
         "cidoc": "P45_consists_of (E57_Material)",
@@ -288,7 +342,7 @@
       "label_de": "Höhe",
       "description_en": "Height in centimetres.",
       "datatype": "quantity",
-      "used_on": ["artwork"],
+      "used_on": ["artwork", "work", "natural_object"],
       "equivalents": {
         "wikidata": "P2048",
         "cidoc": "P43_has_dimension (E54_Dimension, type height)",
@@ -302,7 +356,7 @@
       "label_de": "Breite",
       "description_en": "Width in centimetres.",
       "datatype": "quantity",
-      "used_on": ["artwork"],
+      "used_on": ["artwork", "work", "natural_object"],
       "equivalents": {
         "wikidata": "P2049",
         "cidoc": "P43_has_dimension (E54_Dimension, type width)",
@@ -316,7 +370,7 @@
       "label_de": "Tiefe",
       "description_en": "Depth in centimetres.",
       "datatype": "quantity",
-      "used_on": ["artwork"],
+      "used_on": ["artwork", "work", "natural_object"],
       "equivalents": {
         "wikidata": "P5524",
         "cidoc": "P43_has_dimension (E54_Dimension, type depth)",
@@ -328,9 +382,9 @@
       "key": "inventory_number",
       "label_en": "Inventory no.",
       "label_de": "Inventarnummer",
-      "description_en": "Identifier of the physical object in a collection.",
+      "description_en": "Identifier of the physical object in a collection, including natural history collections.",
       "datatype": "string",
-      "used_on": ["artwork"],
+      "used_on": ["artwork", "work", "natural_object"],
       "equivalents": {
         "wikidata": "P217",
         "cidoc": "P1_is_identified_by (E42_Identifier, type inventory number)",
@@ -356,23 +410,36 @@
       "key": "location",
       "label_en": "location",
       "label_de": "Standort",
-      "description_en": "Current location (collection or venue) of the artwork, or venue of an exhibition.",
+      "description_en": "Current location (collection or venue) of an object, venue of an exhibition, or place of a production.",
       "datatype": "wikibase-item",
-      "used_on": ["artwork", "exhibition"],
+      "used_on": ["artwork", "work", "natural_object", "production", "exhibition"],
       "equivalents": {
         "wikidata": "P276",
         "cidoc": "P55_has_current_location (E53_Place)",
         "linked_art": "current_location",
         "lido": "lido:repositorySet/lido:repositoryLocation"
+      },
+      "equivalents_by_class": {
+        "production": {
+          "wikidata": "P1071",
+          "cidoc": "P7_took_place_at (E53_Place)",
+          "linked_art": "took_place_at",
+          "lido": "lido:eventSet/lido:event/lido:eventPlace/lido:place"
+        },
+        "exhibition": {
+          "cidoc": "P7_took_place_at (E53_Place)",
+          "linked_art": "took_place_at",
+          "lido": "lido:eventSet/lido:event/lido:eventPlace/lido:place"
+        }
       }
     },
     {
       "key": "image_url",
       "label_en": "Image",
       "label_de": "Bild",
-      "description_en": "URL of an image of the artwork or the catalogue cover.",
+      "description_en": "URL of an image of the object or the exhibition catalogue cover.",
       "datatype": "url",
-      "used_on": ["artwork", "catalogue"],
+      "used_on": ["artwork", "work", "natural_object", "catalogue"],
       "equivalents": {
         "wikidata": "P6500",
         "cidoc": "P138i_has_representation (E36_Visual_Item)",
@@ -389,8 +456,8 @@
       "used_on": ["artwork"],
       "equivalents": {
         "wikidata": "P179",
-        "cidoc": "P108_has_produced (E65_Creation)",
-        "linked_art": "part_of_series",
+        "cidoc": "P46i_forms_part_of (E22_Human-Made_Object)",
+        "linked_art": "member_of (Set)",
         "lido": "lido:relatedWorkSet/lido:relatedWork"
       }
     },
@@ -403,8 +470,8 @@
       "used_on": ["artwork"],
       "equivalents": {
         "wikidata": "P180",
-        "cidoc": "P129_is_about",
-        "linked_art": "depicts",
+        "cidoc": "P62_depicts (E1_CRM_Entity)",
+        "linked_art": "shows.represents (VisualItem), or shows.represents_instance_of_type for a type of thing",
         "lido": "lido:subjectWrap/lido:subjectSet/lido:subject"
       }
     },
@@ -418,7 +485,7 @@
       "equivalents": {
         "wikidata": "P1257",
         "cidoc": "P62_depicts (E55_Type, Iconclass concept)",
-        "linked_art": "shows.represents (Type)",
+        "linked_art": "shows.represents_instance_of_type (Type)",
         "lido": "lido:subjectWrap/lido:subjectSet/lido:subject/lido:subjectConcept/lido:conceptID"
       }
     },
@@ -426,13 +493,13 @@
       "key": "exhibited_at",
       "label_en": "Exhibited at",
       "label_de": "Ausgestellt in",
-      "description_en": "Exhibition in which the artwork was shown. Catalogue details are added as qualifiers.",
+      "description_en": "Exhibition in which the artwork, work or natural object was shown. Catalogue details are added as qualifiers.",
       "datatype": "wikibase-item",
-      "used_on": ["artwork"],
+      "used_on": ["artwork", "work", "natural_object"],
       "equivalents": {
         "wikidata": "P608",
-        "cidoc": "P9i_forms_part_of (E7_Activity)",
-        "linked_art": "part_of / shown_at",
+        "cidoc": "P16i_was_used_for (E7_Activity)",
+        "linked_art": "member_of (Set that is used_specific_object of the exhibition)",
         "lido": "lido:eventSet/lido:event"
       }
     },
@@ -445,7 +512,7 @@
       "used_on": ["artwork"],
       "equivalents": {
         "wikidata": "P127",
-        "cidoc": "P50_has_current_keeper",
+        "cidoc": "P52_has_current_owner (E39_Actor)",
         "linked_art": "current_owner",
         "lido": "lido:repositorySet/lido:repositoryName"
       }
@@ -459,8 +526,8 @@
       "used_on": ["artwork"],
       "equivalents": {
         "wikidata": "P373",
-        "cidoc": "P138i_has_representation",
-        "linked_art": "related",
+        "cidoc": "P129i_is_subject_of (E73_Information_Object)",
+        "linked_art": "subject_of.digitally_carried_by (DigitalObject, classified_as aat:300264578)",
         "lido": "lido:resourceWrap/lido:resourceSet"
       }
     },
@@ -470,7 +537,7 @@
       "label_de": "Wikidata-QID",
       "description_en": "Identifier of the matching Wikidata item.",
       "datatype": "external-id",
-      "used_on": ["artwork", "person", "exhibition", "catalogue", "organization", "material", "object_type", "place"],
+      "used_on": ["artwork", "work", "natural_object", "person", "exhibition", "catalogue", "organization", "material", "object_type", "place"],
       "equivalents": {
         "cidoc": "P1_is_identified_by (E42_Identifier) or owl:sameAs",
         "linked_art": "equivalent",
@@ -492,6 +559,66 @@
       }
     },
     {
+      "key": "ulan_id",
+      "label_en": "ULAN ID",
+      "label_de": "ULAN-ID",
+      "description_en": "Identifier in the Getty Union List of Artist Names, for example 500098854.",
+      "datatype": "external-id",
+      "pattern": "500\\d{6}",
+      "used_on": ["person", "organization"],
+      "equivalents": {
+        "wikidata": "P245",
+        "cidoc": "P1_is_identified_by (E42_Identifier)",
+        "linked_art": "equivalent",
+        "lido": "lido:actorID (type ULAN)"
+      }
+    },
+    {
+      "key": "orcid_id",
+      "label_en": "ORCID iD",
+      "label_de": "ORCID iD",
+      "description_en": "ORCID identifier of a person, without the https://orcid.org/ prefix.",
+      "datatype": "external-id",
+      "pattern": "\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]",
+      "used_on": ["person"],
+      "equivalents": {
+        "wikidata": "P496",
+        "cidoc": "P1_is_identified_by (E42_Identifier)",
+        "linked_art": "identified_by (Identifier)",
+        "lido": "lido:actorID (type ORCID)"
+      }
+    },
+    {
+      "key": "ror_id",
+      "label_en": "ROR ID",
+      "label_de": "ROR-ID",
+      "description_en": "Research Organization Registry identifier, without the https://ror.org/ prefix.",
+      "datatype": "external-id",
+      "pattern": "0[a-hj-km-np-tv-z0-9]{6}\\d{2}",
+      "used_on": ["organization"],
+      "equivalents": {
+        "wikidata": "P6782",
+        "cidoc": "P1_is_identified_by (E42_Identifier)",
+        "linked_art": "equivalent",
+        "lido": "lido:actorID (type ROR)"
+      }
+    },
+    {
+      "key": "doi",
+      "label_en": "DOI",
+      "label_de": "DOI",
+      "description_en": "Digital Object Identifier, without the https://doi.org/ prefix.",
+      "datatype": "external-id",
+      "pattern": "10\\.\\d{4,9}/\\S+",
+      "used_on": ["person", "organization", "work", "catalogue"],
+      "equivalents": {
+        "wikidata": "P356",
+        "cidoc": "P1_is_identified_by (E42_Identifier)",
+        "linked_art": "identified_by (Identifier)",
+        "lido": "lido:actorID / lido:objectID (type DOI)"
+      }
+    },
+    {
       "key": "aat_id",
       "label_en": "AAT ID",
       "label_de": "AAT-ID",
@@ -509,9 +636,9 @@
       "key": "start_date",
       "label_en": "Start date",
       "label_de": "Beginn",
-      "description_en": "Date the exhibition opened.",
+      "description_en": "Date the exhibition opened, or first year or date of a production that spans several years.",
       "datatype": "time",
-      "used_on": ["exhibition"],
+      "used_on": ["exhibition", "production"],
       "equivalents": {
         "wikidata": "P580",
         "cidoc": "P4_has_time-span > P82a_begin_of_the_begin",
@@ -523,14 +650,42 @@
       "key": "end_date",
       "label_en": "End date",
       "label_de": "Ende",
-      "description_en": "Date the exhibition closed.",
+      "description_en": "Date the exhibition closed, or last year or date of a production that spans several years.",
       "datatype": "time",
-      "used_on": ["exhibition"],
+      "used_on": ["exhibition", "production"],
       "equivalents": {
         "wikidata": "P582",
         "cidoc": "P4_has_time-span > P82b_end_of_the_end",
         "linked_art": "timespan.end_of_the_end",
         "lido": "lido:eventDate/lido:date/lido:latestDate"
+      }
+    },
+    {
+      "key": "organizer",
+      "label_en": "Organizer",
+      "label_de": "Veranstalter",
+      "description_en": "Organization or person that organized the exhibition. Not the venue, which is given by 'location'.",
+      "datatype": "wikibase-item",
+      "used_on": ["exhibition"],
+      "equivalents": {
+        "wikidata": "P664",
+        "cidoc": "P14_carried_out_by (E39_Actor)",
+        "linked_art": "carried_out_by",
+        "lido": "lido:eventSet/lido:event/lido:eventActor"
+      }
+    },
+    {
+      "key": "part_of_exhibition",
+      "label_en": "Part of exhibition",
+      "label_de": "Teil der Ausstellung",
+      "description_en": "Travelling exhibition that this showing at one venue belongs to.",
+      "datatype": "wikibase-item",
+      "used_on": ["exhibition"],
+      "equivalents": {
+        "wikidata": "P361",
+        "cidoc": "P9i_forms_part_of (E7_Activity)",
+        "linked_art": "part_of",
+        "lido": "lido:eventSet/lido:event/lido:relatedEventSet"
       }
     },
     {
@@ -578,7 +733,7 @@
       "key": "note",
       "label_en": "note",
       "label_de": "Anmerkung",
-      "description_en": "Free-text note. Qualifier of 'Exhibited at' and 'Appears in catalogue'.",
+      "description_en": "Free-text note. Qualifier of 'Exhibited at' and 'Appears in exhibition catalogue'.",
       "datatype": "string",
       "used_on": ["qualifier"],
       "equivalents": {
@@ -591,7 +746,7 @@
       "key": "subtitle",
       "label_en": "Subtitle",
       "label_de": "Untertitel",
-      "description_en": "Subtitle of the catalogue as printed.",
+      "description_en": "Subtitle of the exhibition catalogue as printed.",
       "datatype": "string",
       "used_on": ["catalogue"],
       "equivalents": {
@@ -603,20 +758,20 @@
       "key": "author",
       "label_en": "Author",
       "label_de": "Autor",
-      "description_en": "Person who wrote texts in the catalogue.",
+      "description_en": "Person who wrote texts in the exhibition catalogue.",
       "datatype": "wikibase-item",
       "used_on": ["catalogue"],
       "equivalents": {
         "wikidata": "P50",
-        "cidoc": "E39_Actor",
-        "linked_art": "created_by"
+        "cidoc": "P94i_was_created_by > E65_Creation > P14_carried_out_by",
+        "linked_art": "created_by.carried_out_by"
       }
     },
     {
       "key": "publisher",
       "label_en": "Publisher",
       "label_de": "Verleger",
-      "description_en": "Publishing house or institution that published the catalogue.",
+      "description_en": "Publishing house or institution that published the exhibition catalogue.",
       "datatype": "wikibase-item",
       "used_on": ["catalogue"],
       "equivalents": {
@@ -628,7 +783,7 @@
       "key": "publication_date",
       "label_en": "Publication date",
       "label_de": "Erscheinungsdatum",
-      "description_en": "Year or date when the catalogue was published.",
+      "description_en": "Year or date when the exhibition catalogue was published.",
       "datatype": "time",
       "used_on": ["catalogue"],
       "equivalents": {
@@ -652,7 +807,7 @@
       "key": "dnb_edition_id",
       "label_en": "DNB edition ID",
       "label_de": "DNB-Nummer",
-      "description_en": "Identifier (IDN) of the catalogue record in the German National Library.",
+      "description_en": "Identifier (IDN) of the exhibition catalogue record in the German National Library.",
       "datatype": "external-id",
       "used_on": ["catalogue"],
       "equivalents": {
@@ -664,7 +819,7 @@
       "key": "described_at_url",
       "label_en": "Described at URL",
       "label_de": "Beschrieben unter URL",
-      "description_en": "Web page that describes the catalogue, for example its record in the German National Library.",
+      "description_en": "Web page that describes the exhibition catalogue, for example its record in the German National Library.",
       "datatype": "url",
       "used_on": ["catalogue"],
       "equivalents": {
@@ -674,9 +829,10 @@
     },
     {
       "key": "catalogue_of",
-      "label_en": "Catalogue of",
-      "label_de": "Katalog zu",
-      "description_en": "Exhibition that the catalogue documents. Inverse of 'Exhibition catalogue'.",
+      "label_en": "Exhibition catalogue of",
+      "former_labels_en": ["Catalogue of"],
+      "label_de": "Ausstellungskatalog zu",
+      "description_en": "Exhibition that the exhibition catalogue documents. Inverse of 'Exhibition catalogue'.",
       "datatype": "wikibase-item",
       "used_on": ["catalogue"],
       "equivalents": {
@@ -689,7 +845,7 @@
       "key": "exhibition_catalogue",
       "label_en": "Exhibition catalogue",
       "label_de": "Ausstellungskatalog",
-      "description_en": "Catalogue that documents the exhibition. Inverse of 'Catalogue of'.",
+      "description_en": "Exhibition catalogue that documents the exhibition. Inverse of 'Exhibition catalogue of'.",
       "datatype": "wikibase-item",
       "used_on": ["exhibition"],
       "equivalents": {
@@ -700,9 +856,10 @@
     },
     {
       "key": "appears_in_catalogue",
-      "label_en": "Appears in catalogue",
-      "label_de": "Kommt im Katalog vor",
-      "description_en": "Catalogue in which the artwork appears, for example the catalogue the record was taken from. Optional qualifiers give the scan page and region so that the extraction can be reviewed.",
+      "label_en": "Appears in exhibition catalogue",
+      "former_labels_en": ["Appears in catalogue"],
+      "label_de": "Kommt im Ausstellungskatalog vor",
+      "description_en": "Exhibition catalogue in which the artwork appears, for example the exhibition catalogue the record was taken from. Optional qualifiers give the scan page and region so that the extraction can be reviewed.",
       "datatype": "wikibase-item",
       "used_on": ["artwork"],
       "equivalents": {
@@ -715,31 +872,29 @@
       "key": "scan_page",
       "label_en": "Scan page",
       "label_de": "Scanseite",
-      "description_en": "Sequence number of the scanned page (first scan page = 1) on which the artwork was found. Not the printed page number. Qualifier of 'Appears in catalogue'.",
+      "description_en": "Sequence number of the scanned page (first scan page = 1) on which the artwork was found. Not the printed page number. Qualifier of 'Appears in exhibition catalogue'.",
       "datatype": "string",
       "used_on": ["qualifier"],
       "equivalents": {
-        "cidoc": "P3_has_note (E62_String, scan page)",
-        "linked_art": "part_of (Canvas)"
+        "cidoc": "P3_has_note (E62_String, scan page)"
       }
     },
     {
       "key": "scan_region",
       "label_en": "Scan region",
       "label_de": "Scanbereich",
-      "description_en": "Rectangle on the scanned page where the entry is, as a W3C Media Fragment, for example xywh=percent:10,20,40,8 (x, y, width, height in percent of the page). Qualifier of 'Appears in catalogue'.",
+      "description_en": "Rectangle on the scanned page where the entry is, as a W3C Media Fragment, for example xywh=percent:10,20,40,8 (x, y, width, height in percent of the page). Qualifier of 'Appears in exhibition catalogue'.",
       "datatype": "string",
       "used_on": ["qualifier"],
       "equivalents": {
-        "cidoc": "P3_has_note (E62_String, region)",
-        "linked_art": "FragmentSelector"
+        "cidoc": "P3_has_note (E62_String, region)"
       }
     },
     {
       "key": "extraction_method",
       "label_en": "Extraction method",
       "label_de": "Extraktionsmethode",
-      "description_en": "How the entry was found, for example 'plan-c qwen3-vl:8b', 'plan-b hocr' or 'manual'. Qualifier of 'Appears in catalogue'.",
+      "description_en": "How the entry was found, for example 'plan-c qwen3-vl:8b', 'plan-b hocr' or 'manual'. Qualifier of 'Appears in exhibition catalogue'.",
       "datatype": "string",
       "used_on": ["qualifier"],
       "equivalents": {
@@ -750,7 +905,7 @@
       "key": "review_status",
       "label_en": "Review status",
       "label_de": "Prüfstatus",
-      "description_en": "Result of the manual check: unreviewed, confirmed, corrected or rejected. Qualifier of 'Appears in catalogue'.",
+      "description_en": "Result of the manual check: unreviewed, confirmed, corrected or rejected. Qualifier of 'Appears in exhibition catalogue'.",
       "datatype": "string",
       "used_on": ["qualifier"],
       "equivalents": {

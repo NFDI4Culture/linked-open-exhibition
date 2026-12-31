@@ -2,11 +2,11 @@
 
 Reads  : baldessari-artwork.csv (artwork_id, title, creator, date, object_type, materials, height_cm, width_cm)
          term.csv / person.csv (existing curated rows are kept as they are)
-Writes : artwork.csv, term.csv, person.csv, exhibition-item.csv, catalogue.csv in the same folder.
+Writes : artwork.csv, production.csv, term.csv, person.csv, exhibition-item.csv, catalogue.csv in the same folder.
 
 Free-text object types and materials are normalised to shared terms (see OBJECT_TYPES and MATERIAL_ALIASES).
 Film/video details are kept: specific film types are object types, colour / black-and-white / sound / 16 mm
-are material terms. Dates such as 1972-73 and 1970s are loaded as they are (see the notebook).
+are material terms. Ranges such as 1972-73 become a start and an end date; 1970s stays as it is (see the notebook).
 """
 import csv
 import re
@@ -68,7 +68,7 @@ MATERIALS = {
     "sound": ("sound", "Ton", ""),
     "16 mm": ("16 mm", "16 mm", ""),
 }
-# term.csv rows that were curated by hand; every other row is regenerated
+# term.csv rows that were curated by hand; places and organizations are also kept, every other row is regenerated
 BASE_TERM_IDS = {"MAT001", "MAT002", "MAT003", "TYP001", "TYP002", "PLC001"}
 
 MATERIAL_ALIASES = {
@@ -90,26 +90,26 @@ MATERIAL_ALIASES = {
     "color": "color", "black-and-white": "black-and-white", "sound": "sound", "16 mm": "16 mm",
 }
 
+# name -> (wikidata_qid, gnd_id, ulan_id)
 PERSONS = {
-    "John Baldessari": ("Q683378", "118506153"),
-    "Laurence Sterne": ("Q218960", "11861794X"),
+    "John Baldessari": ("Q683378", "118506153", "500098854"),
+    "Laurence Sterne": ("Q218960", "11861794X", ""),
     # authors of the texts in the catalogue (GND from the DNB record 957409494)
-    "Meg Cranston": ("", "119555522"),
-    "Diedrich Diederichsen": ("", "130448001"),
-    "Thomas Weski": ("", "119093022"),
+    "Meg Cranston": ("", "119555522", ""),
+    "Diedrich Diederichsen": ("", "130448001", ""),
+    "Thomas Weski": ("", "119093022", ""),
 }
 
-# the exhibition catalogue (DNB record 957409494) and its publisher
-ORGANIZATIONS = [("ORG001", "König", "König")]
+# the exhibition catalogue (DNB record 957409494); its publisher ORG001 is in term.csv
 CATALOGUE_HEADER = ["catalogue_id", "title", "subtitle", "author_ids", "publisher_id", "publication_date",
-                    "isbn13", "dnb_edition_id", "described_at_url", "image_url", "exhibition_id", "wikidata_qid"]
+                    "isbn13", "dnb_edition_id", "doi", "described_at_url", "image_url", "exhibition_id", "wikidata_qid"]
 CATALOGUE_ROWS = [[
     "CAT001", "Baldessari",
     "while something is happening here, something else is happening there ; works 1988 - 1999 ; "
     "Spectrum - Internationaler Preis für Fotografie der Stiftung Niedersachsen ; "
     "[Sprengel-Museum Hannover, 26.9.1999 - 2.1.2000 und Staatliche Kunstsammlungen Dresden, "
     "Gemäldegalerie Neue Meister, 15.1. - 2.4.2000]",
-    "PER003; PER004; PER005", "ORG001", "1999", "978-3-88375-396-6", "957409494",
+    "PER003; PER004; PER005", "ORG001", "1999", "978-3-88375-396-6", "957409494", "",
     "https://d-nb.info/957409494", "", EXHIBITION_ID, "",
 ]]
 
@@ -185,7 +185,8 @@ def main():
 
     # --- terms: keep existing curated rows, then add what is missing
     existing = [{k: v.strip() for k, v in r.items()} for r in read(TEMPLATES / "term.csv")]
-    terms = [t for t in existing if t["term_id"] in BASE_TERM_IDS]
+    terms = [t for t in existing if t["term_id"] in BASE_TERM_IDS or t["term_type"] == "place"]
+    organizations = [t for t in existing if t["term_type"] == "organization"]
     by_key = {(t["term_type"], t["label_en"].lower()): t["term_id"] for t in terms}
     counters = {"material": 0, "object_type": 0, "place": 0}
     prefix = {"material": "MAT", "object_type": "TYP", "place": "PLC"}
@@ -198,11 +199,12 @@ def main():
             counters[term_type] += 1
             tid = f"{prefix[term_type]}{counters[term_type]:03d}"
             terms.append({"term_id": tid, "term_type": term_type, "label_en": label_en,
-                          "label_de": label_de, "aat_id": "", "wikidata_qid": qid})
+                          "label_de": label_de, "aat_id": "", "wikidata_qid": qid,
+                          "ulan_id": "", "ror_id": "", "doi": ""})
             by_key[key] = tid
         return by_key[key]
 
-    artworks, items, problems = [], [], []
+    artworks, productions, items, problems = [], [], [], []
     for r in src:
         aid = r["artwork_id"]
         title = r["title"].strip()
@@ -224,24 +226,34 @@ def main():
         mat_ids = [term_id("material", *MATERIALS[a]) for a in atoms]
         date = r["date"].strip()
         person = "PER001" if r["creator"] == "John Baldessari" else "PER002"
-        artworks.append([aid, title, ot_id, person, date, "; ".join(mat_ids),
+        production_id = "PRD" + aid[3:]
+        rng = re.fullmatch(r"(\d{2})(\d{2})-(\d{2})", date)
+        if rng and int(rng.group(3)) > 12:  # 1988-89 is a range, 1988-09 a month
+            dates = ["", rng.group(1) + rng.group(2), rng.group(1) + rng.group(3)]
+        else:
+            dates = [date, "", ""]
+        productions.append([production_id, f"Production of {title}", person, *dates, date, ""])
+        artworks.append([aid, title, ot_id, production_id, "; ".join(mat_ids),
                          r["height_cm"], r["width_cm"], "", "", "", "", "", "",
-                         r["date"].strip(), r["object_type"].strip(), r["materials"].strip()])
+                         r["object_type"].strip(), r["materials"].strip()])
         items.append([aid, EXHIBITION_ID, "", KNOWN_PAGES.get((title, date), ""), "", ""])
 
     write(TEMPLATES / "artwork.csv",
-          ["artwork_id", "title", "object_type_id", "creator_id", "date_created", "material_ids",
+          ["artwork_id", "title", "object_type_id", "production_id", "material_ids",
            "height_cm", "width_cm", "depth_cm", "inventory_number", "current_location_id",
            "image_url", "iconclass_notations", "wikidata_qid",
-           "date_text", "object_type_text", "materials_text"], artworks)
+           "object_type_text", "materials_text"], artworks)
+    write(TEMPLATES / "production.csv",
+          ["production_id", "label", "creator_ids", "date_created", "start_date", "end_date", "date_text", "place_id"], productions)
     write(TEMPLATES / "exhibition-item.csv",
-          ["artwork_id", "exhibition_id", "catalogue_number", "catalogue_page",
+          ["item_id", "exhibition_id", "catalogue_number", "catalogue_page",
            "title_as_exhibited", "notes"], items)
-    write(TEMPLATES / "term.csv", ["term_id", "term_type", "label_en", "label_de", "aat_id", "wikidata_qid"],
-          [[t["term_id"], t["term_type"], t["label_en"], t["label_de"], t["aat_id"], t["wikidata_qid"]] for t in terms]
-          + [[oid, "organization", en, de, "", ""] for oid, en, de in ORGANIZATIONS])
-    write(TEMPLATES / "person.csv", ["person_id", "name", "wikidata_qid", "gnd_id"],
-          [[f"PER{i:03d}", n, q, g] for i, (n, (q, g)) in enumerate(PERSONS.items(), 1)])
+    term_header = ["term_id", "term_type", "label_en", "label_de", "aat_id", "wikidata_qid", "ulan_id", "ror_id", "doi"]
+    write(TEMPLATES / "term.csv", term_header,
+          [[t[c] for c in term_header] for t in terms]
+          + [[t[c] for c in term_header] for t in organizations])
+    write(TEMPLATES / "person.csv", ["person_id", "name", "wikidata_qid", "gnd_id", "ulan_id", "orcid_id", "doi"],
+          [[f"PER{i:03d}", n, q, g, u, "", ""] for i, (n, (q, g, u)) in enumerate(PERSONS.items(), 1)])
     write(TEMPLATES / "catalogue.csv", CATALOGUE_HEADER, CATALOGUE_ROWS)
 
     print(f"{len(artworks)} artworks, {len(items)} exhibition items, {len(terms)} terms, {len(PERSONS)} persons")

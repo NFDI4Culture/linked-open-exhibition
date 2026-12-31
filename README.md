@@ -1,4 +1,4 @@
-﻿# Linked Open Exhibition
+# Linked Open Exhibition
 
 > Helping art exhibitions attract more visitors and enable deeper engagement using Linked Open Data.
 
@@ -95,7 +95,7 @@ This repository accompanies an eight-session course introducing students to Link
 | Session | Activity | Status |
 |---|---|---|
 | 1 | Manual entry of Sprengel Museum exhibitions in **Wikidata** | Done |
-| 2 | Added artists, catalogues; AI-assisted SPARQL experiments | Done |
+| 2 | Added artists, exhibition catalogues; AI-assisted SPARQL experiments | Done |
 | 3 | Museum visit — Sprengel Museum Hannover (19 March 2026) | Done |
 | 4–8 | Quarto website + Jupyter pipeline + SPARQL queries + Wikibase upload | Done |
 

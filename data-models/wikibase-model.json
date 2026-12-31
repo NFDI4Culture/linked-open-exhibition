@@ -1,6 +1,6 @@
 {
   "model": "linked-open-exhibition artwork and exhibition model",
-  "version": "0.4-provisional",
+  "version": "0.5-provisional",
   "language_defaults": {
     "label_languages": ["en", "de"],
     "title_language": "mul"
@@ -700,6 +700,20 @@
       }
     },
     {
+      "key": "participant",
+      "label_en": "Participant",
+      "label_de": "Teilnehmer",
+      "description_en": "Person or organization that took part in the exhibition, for example an exhibited artist. Whoever organized it is given by 'Organizer'.",
+      "datatype": "wikibase-item",
+      "used_on": ["exhibition"],
+      "equivalents": {
+        "wikidata": "P710",
+        "cidoc": "P11_had_participant (E39_Actor)",
+        "linked_art": "participant",
+        "lido": "lido:eventSet/lido:event/lido:eventActor"
+      }
+    },
+    {
       "key": "part_of_exhibition",
       "label_en": "Part of exhibition",
       "label_de": "Teil der Ausstellung",
@@ -711,6 +725,19 @@
         "cidoc": "P9i_forms_part_of (E7_Activity)",
         "linked_art": "part_of",
         "lido": "lido:eventSet/lido:event/lido:relatedEventSet"
+      }
+    },
+    {
+      "key": "official_website",
+      "label_en": "Official website",
+      "label_de": "offizielle Website",
+      "description_en": "URL of the official web page of the exhibition, for example on the website of the museum.",
+      "datatype": "url",
+      "used_on": ["exhibition"],
+      "equivalents": {
+        "wikidata": "P856",
+        "cidoc": "P129i_is_subject_of (E73_Information_Object)",
+        "linked_art": "subject_of.digitally_carried_by (DigitalObject, classified_as aat:300264578)"
       }
     },
     {

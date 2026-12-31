@@ -321,6 +321,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     EXHIBITION }o--o| PLACE : "location"
     EXHIBITION }o--o{ PERSON : "organizer"
     EXHIBITION }o--o{ ORGANIZATION : "organizer"
+    EXHIBITION }o--o{ PERSON : "participant"
+    EXHIBITION }o--o{ ORGANIZATION : "participant"
     EXHIBITION }o--o| EXHIBITION : "part_of_exhibition"
     EXHIBITION_CATALOGUE }o--o{ PERSON : "author"
     EXHIBITION_CATALOGUE }o--o| ORGANIZATION : "publisher"
@@ -401,6 +403,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         string title "monolingualtext"
         string start_date "time"
         string end_date "time"
+        string official_website "url"
         string wikidata_qid "external-id"
     }
     EXHIBITION_CATALOGUE {
@@ -1753,7 +1756,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/edit/main/data-models/portability/er-model.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/778d120">778d120</a></p>
+<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/8d7a6a9">8d7a6a9</a></p>
 </div>
   </div>
 </footer>

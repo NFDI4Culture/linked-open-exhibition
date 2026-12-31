@@ -443,7 +443,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The field list is <strong>provisional</strong> (version 0.4). Properties are mapped to four schemas: Wikidata, CIDOC CRM 7.1.3, Linked Art and LIDO. Iconclass and AAT are used as controlled vocabularies for subjects and terms, and AAT also gives the type of an exhibition. The earlier Wikibase4Research column is no longer part of the model.</p>
+<p>The field list is <strong>provisional</strong> (version 0.5). Properties are mapped to four schemas: Wikidata, CIDOC CRM 7.1.3, Linked Art and LIDO. Iconclass and AAT are used as controlled vocabularies for subjects and terms, and AAT also gives the type of an exhibition. The earlier Wikibase4Research column is no longer part of the model.</p>
 </div>
 </div>
 </section>
@@ -479,6 +479,8 @@ Note
     EXHIBITION |o--o{ EXHIBITION : "travelling exhibition of"
     PERSON }o--o{ EXHIBITION : "organizes"
     ORGANIZATION }o--o{ EXHIBITION : "organizes"
+    PERSON }o--o{ EXHIBITION : "participates in"
+    ORGANIZATION }o--o{ EXHIBITION : "participates in"
     EXHIBITION |o--o{ EXHIBITION_CATALOGUE : "documented in"
     PERSON }o--o{ EXHIBITION_CATALOGUE : "author"
     ORGANIZATION |o--o{ EXHIBITION_CATALOGUE : "publishes"
@@ -569,7 +571,9 @@ Note
         date end_date
         string venue_id FK
         string organizer_ids FK
+        string participant_ids FK "person or organization"
         string part_of_id FK "travelling exhibition"
+        url official_website
         string wikidata_qid
     }
     EXHIBITION_CATALOGUE {
@@ -2126,6 +2130,16 @@ Note
 <td>lido:eventSet/lido:event/lido:eventActor</td>
 </tr>
 <tr class="even">
+<td><strong>participant</strong></td>
+<td>Participant / Teilnehmer</td>
+<td>wikibase-item</td>
+<td>exhibition</td>
+<td>P710</td>
+<td>P11_had_participant (E39_Actor)</td>
+<td>participant</td>
+<td>lido:eventSet/lido:event/lido:eventActor</td>
+</tr>
+<tr class="odd">
 <td><strong>part_of_exhibition</strong></td>
 <td>Part of exhibition / Teil der Ausstellung</td>
 <td>wikibase-item</td>
@@ -2134,6 +2148,16 @@ Note
 <td>P9i_forms_part_of (E7_Activity)</td>
 <td>part_of</td>
 <td>lido:eventSet/lido:event/lido:relatedEventSet</td>
+</tr>
+<tr class="even">
+<td><strong>official_website</strong></td>
+<td>Official website / offizielle Website</td>
+<td>url</td>
+<td>exhibition</td>
+<td>P856</td>
+<td>P129i_is_subject_of (E73_Information_Object)</td>
+<td>subject_of.digitally_carried_by (DigitalObject, classified_as aat:300264578)</td>
+<td></td>
 </tr>
 <tr class="odd">
 <td><strong>exhibition_catalogue</strong></td>
@@ -2185,7 +2209,7 @@ Note
 <p>In all three schemas the value is a place (E53_Place, <code>Place</code>, <code>lido:place</code>). The following rules come from the Linked Art <a href="https://linked.art/model/exhibition/">exhibition</a> and <a href="https://linked.art/model/place/">place</a> models:</p>
 <ul>
 <li>The venue is the site, not the institution. A museum that organises the exhibition is a separate <code>Group</code>, linked with <code>carried_out_by</code> (<code>organizer</code> in this model).</li>
-<li>An exhibition shown at several venues has one item per venue (<code>EXH001</code> in Hannover, <code>EXH002</code> in Dresden). Both point to the travelling exhibition <code>EXH003</code> with <code>Part of exhibition</code>. The travelling exhibition has the overall dates but no venue and no objects of its own. An exhibition that others are part of gets the type <a href="http://vocab.getty.edu/aat/300054773">AAT 300054773</a> “traveling exhibitions” in the export.</li>
+<li>An exhibition shown at several venues has one item per venue (<code>EXH001</code> in Hannover, <code>EXH002</code> in Dresden). These two are connected by their shared exhibition catalogue <code>CAT001</code>. If the tour needs a record of its own, add a further exhibition with the overall dates but no venue and no objects, and point to it from each venue with <code>Part of exhibition</code>. An exhibition that others are part of gets the type <a href="http://vocab.getty.edu/aat/300054773">AAT 300054773</a> “traveling exhibitions” in the export.</li>
 <li>The type of the activity is <a href="http://vocab.getty.edu/aat/300054766">AAT 300054766</a> “exhibitions (events)”. The LIDO event type <a href="http://terminology.lido-schema.org/lido00225">lido00225</a> is an exact match for it.</li>
 </ul>
 <p><code>EXH001</code> in Linked Art, as written by the <a href="#linked-art-export">export</a>:</p>
@@ -2250,19 +2274,14 @@ Note
 <span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Sprengel Museum Hannover"</span></span>
 <span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
 <span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"part_of"</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH003.json"</span><span class="fu">,</span></span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Activity"</span><span class="fu">,</span></span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span></span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"used_specific_object"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/set/EXH001-objects.json"</span><span class="fu">,</span></span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Set"</span><span class="fu">,</span></span>
-<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Objects in BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span></span>
-<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
-<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
-<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"used_specific_object"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/set/EXH001-objects.json"</span><span class="fu">,</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Set"</span><span class="fu">,</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Objects in BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="example-1" class="level3">
 <h3 class="anchored" data-anchor-id="example-1">Example</h3>
@@ -2300,10 +2319,6 @@ Note
 <td><code>ORG002</code> (Sprengel Museum Hannover, the organization)</td>
 </tr>
 <tr class="even">
-<td>Part of exhibition</td>
-<td><code>EXH003</code> (travelling exhibition)</td>
-</tr>
-<tr class="odd">
 <td>Exhibition catalogue</td>
 <td><code>CAT001</code></td>
 </tr>
@@ -2366,10 +2381,22 @@ Note
 <td><code>;</code>-separated IDs of an <code>organization</code> in <code>term.csv</code> or from <code>person.csv</code>. A museum that is both organizer and venue has two rows in <code>term.csv</code>, one as <code>organization</code> and one as <code>place</code></td>
 </tr>
 <tr class="odd">
+<td><code>participant_ids</code></td>
+<td>Participant (<code>participant</code>)</td>
+<td>No</td>
+<td><code>;</code>-separated IDs from <code>person.csv</code> or of an <code>organization</code> in <code>term.csv</code>, for example the exhibited artists</td>
+</tr>
+<tr class="even">
 <td><code>part_of_id</code></td>
 <td>Part of exhibition (<code>part_of_exhibition</code>)</td>
 <td>No</td>
 <td>ID of the travelling exhibition, also a row in <code>exhibition.csv</code>; one level only</td>
+</tr>
+<tr class="odd">
+<td><code>official_website</code></td>
+<td>Official website (<code>official_website</code>)</td>
+<td>No</td>
+<td>URL of the web page of the exhibition, starting with <code>http://</code> or <code>https://</code></td>
 </tr>
 <tr class="even">
 <td><code>wikidata_qid</code></td>
@@ -2397,16 +2424,6 @@ Note
 <td>Curator</td>
 <td>P1640</td>
 <td>P14_carried_out_by</td>
-</tr>
-<tr class="even">
-<td>Participant</td>
-<td>P710</td>
-<td>P11_had_participant</td>
-</tr>
-<tr class="odd">
-<td>Official website</td>
-<td>P856</td>
-<td>P1_is_identified_by</td>
 </tr>
 <tr class="even">
 <td>Country</td>
@@ -2540,7 +2557,7 @@ Note
 </tr>
 </tbody>
 </table>
-<p>The shared properties <code>local_id</code>, <code>instance_of</code> and <code>wikidata_qid</code> are listed <a href="#shared-properties">above</a>. A person is used as <code>creator</code> of a <a href="#production">production</a> and as <code>author</code> of an exhibition catalogue. A person can also be the <code>organizer</code> of an exhibition.</p>
+<p>The shared properties <code>local_id</code>, <code>instance_of</code> and <code>wikidata_qid</code> are listed <a href="#shared-properties">above</a>. A person is used as <code>creator</code> of a <a href="#production">production</a> and as <code>author</code> of an exhibition catalogue. A person can also be the <code>organizer</code> or a <code>participant</code> of an exhibition.</p>
 </section>
 <section id="example-2" class="level3">
 <h3 class="anchored" data-anchor-id="example-2">Example</h3>
@@ -3237,7 +3254,7 @@ Note
 <tbody>
 <tr class="odd">
 <td>Assertion</td>
-<td>title, dates, venue, organizer, travelling exhibition, links to Wikidata</td>
+<td>title, dates, venue, organizer, links to Wikidata; also participants, official website and travelling exhibition if they are entered</td>
 </tr>
 <tr class="even">
 <td>Provenance</td>
@@ -4422,7 +4439,7 @@ Note
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/edit/main/data-models/data-models.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/778d120">778d120</a></p>
+<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/8d7a6a9">8d7a6a9</a></p>
 </div>
   </div>
 </footer>

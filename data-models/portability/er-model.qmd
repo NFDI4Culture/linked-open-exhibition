@@ -14,6 +14,8 @@ erDiagram
     EXHIBITION }o--o| PLACE : "location"
     EXHIBITION }o--o{ PERSON : "organizer"
     EXHIBITION }o--o{ ORGANIZATION : "organizer"
+    EXHIBITION }o--o{ PERSON : "participant"
+    EXHIBITION }o--o{ ORGANIZATION : "participant"
     EXHIBITION }o--o| EXHIBITION : "part_of_exhibition"
     EXHIBITION_CATALOGUE }o--o{ PERSON : "author"
     EXHIBITION_CATALOGUE }o--o| ORGANIZATION : "publisher"
@@ -94,6 +96,7 @@ erDiagram
         string title "monolingualtext"
         string start_date "time"
         string end_date "time"
+        string official_website "url"
         string wikidata_qid "external-id"
     }
     EXHIBITION_CATALOGUE {

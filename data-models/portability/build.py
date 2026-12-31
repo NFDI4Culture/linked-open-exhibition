@@ -73,7 +73,7 @@ SINGLE = {
     "inventory_number", "location", "image_url", "wikidata_qid", "gnd_id", "aat_id", "start_date",
     "end_date", "subtitle", "publisher", "publication_date", "isbn13", "dnb_edition_id",
     "described_at_url", "commons_category", "produced_by", "ulan_id", "orcid_id", "ror_id", "doi",
-    "part_of_exhibition",
+    "part_of_exhibition", "official_website",
 }
 REQUIRED = {"title"}
 
@@ -101,7 +101,9 @@ SPECS = [
      "cols": [("title", "title"), ("start_date", "start_date"), ("end_date", "end_date"),
               ("venue_id", "location", {"range": ["place"]}),
               ("organizer_ids", "organizer", {"range": ["person", "organization"], "multi": True}),
-              ("part_of_id", "part_of_exhibition", {"range": ["exhibition"]}), ("wikidata_qid", "wikidata_qid")]},
+              ("participant_ids", "participant", {"range": ["person", "organization"], "multi": True}),
+              ("part_of_id", "part_of_exhibition", {"range": ["exhibition"]}),
+              ("official_website", "official_website"), ("wikidata_qid", "wikidata_qid")]},
     {"file": "catalogue.csv", "id": "catalogue_id", "class": "catalogue",
      "cols": [("title", "title"), ("subtitle", "subtitle"),
               ("author_ids", "author", {"range": ["person"], "multi": True}),

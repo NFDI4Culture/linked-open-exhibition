@@ -41,8 +41,7 @@ NANOPUBS = {
     "EXH001": {
         "sources": ["https://d-nb.info/957409494", "http://www.wikidata.org/entity/Q141747732"],
         "note": "Title, dates and venue follow the sources. The organizer is not named in them; the project team "
-                "recorded the museum that hosted the exhibition. The travelling exhibition was derived from the "
-                "record of the exhibition catalogue, which lists both venues.",
+                "recorded the museum that hosted the exhibition.",
     },
 }
 
@@ -60,10 +59,11 @@ LINKS = {
     "classified_as": (CRM["P2_has_type"], CRM["E55_Type"]),
     "took_place_at": (CRM["P7_took_place_at"], CRM["E53_Place"]),
     "carried_out_by": (CRM["P14_carried_out_by"], None),
+    "participant": (CRM["P11_had_participant"], None),
     "part_of": (CRM["P9i_forms_part_of"], CRM["E7_Activity"]),
 }
 ACTORS = {"Person": CRM["E21_Person"], "Group": CRM["E74_Group"]}
-HANDLED = {*LINKS, "@context", "id", "type", "_label", "equivalent", "timespan"}
+HANDLED = {*LINKS, "@context", "id", "type", "_label", "equivalent", "timespan", "subject_of"}
 LEFT_OUT = {"identified_by", "used_specific_object"}  # the title is the label; the objects shown are not asserted
 
 
@@ -85,6 +85,12 @@ def add_assertion(g, record: dict, by_id: dict[str, dict]) -> None:
         values = record.get(key, [])
         for node in values if isinstance(values, list) else [values]:
             g.add((exhibition, prop, describe(node, rdf_class or ACTORS[node["type"]])))
+    for text in record.get("subject_of", []):
+        for carrier in text["digitally_carried_by"]:
+            for page in carrier["access_point"]:
+                g.add((exhibition, CRM["P129i_is_subject_of"], URIRef(page["id"])))
+                g.add((URIRef(page["id"]), RDF.type, CRM["E73_Information_Object"]))
+                g.add((URIRef(page["id"]), RDFS.label, Literal(text["_label"])))
     if span := record.get("timespan"):
         g.add((exhibition, CRM["P4_has_time-span"], THIS["timespan"]))
         g.add((THIS["timespan"], RDF.type, CRM["E52_Time-Span"]))

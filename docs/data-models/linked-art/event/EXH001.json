@@ -59,11 +59,6 @@
       "_label": "Sprengel Museum Hannover"
     }
   ],
-  "part_of": {
-    "id": "https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH003.json",
-    "type": "Activity",
-    "_label": "BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"
-  },
   "used_specific_object": [
     {
       "id": "https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/set/EXH001-objects.json",

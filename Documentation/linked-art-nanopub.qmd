@@ -126,7 +126,7 @@ A [nanopublication](https://nanopub.net/) has three parts:
 
 | Part | Question it answers |
 |---|---|
-| **Assertion** | What is stated? Title, dates, venue, organizer and travelling exhibition |
+| **Assertion** | What is stated? Title, dates, venue and organizer, plus participants, official website and travelling exhibition if they are entered |
 | **Provenance** | Where does the statement come from? Sources, who makes it, and what the sources do not say |
 | **Publication info** | Who published it, when, and under which licence? |
 
@@ -159,7 +159,7 @@ This writes an unsigned draft with a temporary address. If the data has not chan
 show("nanopub/EXH001.trig", "turtle")
 ```
 
-Read the note in the provenance part. It is written by hand in the script and has to be updated when the sources or the organizer change.
+Read the note in the provenance part. It is written by hand in the script and has to be updated when the sources, organizer, participants or official website change.
 
 ### 3. Sign it and send it to the test server
 

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!DOCTYPE loe SYSTEM "linked-open-exhibition.dtd">
-<loe model="linked-open-exhibition artwork and exhibition model" version="0.4-provisional">
+<loe model="linked-open-exhibition artwork and exhibition model" version="0.5-provisional">
   <artwork id="ART001" wikibase="Q50" source="artwork.csv:2">
     <instance_of ref="TYP003"/>
     <title xml:lang="mul">Duck Pond Bar, National City, California</title>
@@ -1475,7 +1475,6 @@
     <start_date>1999-09-26</start_date>
     <end_date>2000-01-02</end_date>
     <organizer ref="ORG002"/>
-    <part_of_exhibition ref="EXH003"/>
     <exhibition_catalogue ref="CAT001"/>
   </exhibition>
   <exhibition id="EXH002" wikibase="Q213" source="exhibition.csv:3">
@@ -1486,13 +1485,7 @@
     <end_date>2000-04-02</end_date>
     <organizer ref="ORG003"/>
     <organizer ref="ORG004"/>
-    <part_of_exhibition ref="EXH003"/>
     <exhibition_catalogue ref="CAT001"/>
-  </exhibition>
-  <exhibition id="EXH003" source="exhibition.csv:4">
-    <title xml:lang="mul">BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999</title>
-    <start_date>1999-09-26</start_date>
-    <end_date>2000-04-02</end_date>
   </exhibition>
   <catalogue id="CAT001" wikibase="Q211" source="catalogue.csv:2">
     <title xml:lang="mul">BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999</title>

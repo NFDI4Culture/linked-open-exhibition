@@ -9,7 +9,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 this:provenance {
-    this:assertion rdfs:comment "Title, dates and venue follow the sources. The organizer is not named in them; the project team recorded the museum that hosted the exhibition. The travelling exhibition was derived from the record of the exhibition catalogue, which lists both venues."@en ;
+    this:assertion rdfs:comment "Title, dates and venue follow the sources. The organizer is not named in them; the project team recorded the museum that hosted the exhibition."@en ;
         prov:wasAttributedTo <https://orcid.org/0000-0002-8579-9717> ;
         prov:wasDerivedFrom <http://www.wikidata.org/entity/Q141747732>,
             <https://d-nb.info/957409494> .
@@ -29,7 +29,6 @@ this:assertion {
         crm:P2_has_type <http://vocab.getty.edu/aat/300054766> ;
         crm:P4_has_time-span this:timespan ;
         crm:P7_took_place_at <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/place/PLC001.json> ;
-        crm:P9i_forms_part_of <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH003.json> ;
         la:equivalent <http://www.wikidata.org/entity/Q141747732> .
 
     this:timespan a crm:E52_Time-Span ;
@@ -38,9 +37,6 @@ this:assertion {
 
     <http://vocab.getty.edu/aat/300054766> a crm:E55_Type ;
         rdfs:label "Exhibiting" .
-
-    <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH003.json> a crm:E7_Activity ;
-        rdfs:label "BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999" .
 
     <https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/group/ORG002.json> a crm:E74_Group ;
         rdfs:label "Sprengel Museum Hannover" ;
@@ -53,7 +49,7 @@ this:assertion {
 
 this:pubinfo {
     this: rdfs:label "Exhibition: BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999" ;
-        dcterms:created "2026-12-31T11:04:21+00:00"^^xsd:dateTime ;
+        dcterms:created "2026-12-31T18:00:53+00:00"^^xsd:dateTime ;
         dcterms:creator <https://orcid.org/0000-0002-8579-9717> ;
         dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> .
 

@@ -101,6 +101,7 @@ TRAVELLING_EXHIBITION = aat("300054773", "Exhibiting in Multiple Locations")
 EXHIBITION_COLLECTION = aat("300378926", "Exhibition Collection")
 EXHIBITION_CATALOGUE = aat("300026096", "Exhibition Catalogue")
 DIGITAL_IMAGE = aat("300215302", "Digital Image")
+WEB_PAGE = aat("300264578", "Web Page")
 DIMENSIONS = {"height": aat("300055644", "Height"), "width": aat("300055647", "Width"), "depth": aat("300072633", "Depth")}
 CENTIMETRES = {"id": AAT + "300379098", "type": "MeasurementUnit", "_label": "centimeters"}
 LANGUAGES = {"en": {"id": AAT + "300388277", "type": "Language", "_label": "English"},
@@ -309,6 +310,10 @@ class Exporter:
             "timespan": self.timespan(st),
             "took_place_at": [self.ref(v) for v in st.values("location")],
             "carried_out_by": [self.ref(v) for v in st.values("organizer")],
+            "participant": [self.ref(v) for v in st.values("participant")],
+            "subject_of": [{"type": "LinguisticObject", "_label": "Official website", "digitally_carried_by": [
+                {"type": "DigitalObject", "classified_as": [WEB_PAGE], "access_point": [{"id": url, "type": "DigitalObject"}]}]}
+                for url in st.values("official_website")],
             "part_of": self.ref(parent) if parent else None,
             "used_specific_object": [self.set_ref(ent.id)] if ent.id in self.shown else [],
         })

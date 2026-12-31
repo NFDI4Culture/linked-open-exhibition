@@ -496,19 +496,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Sprengel Museum Hannover"</span></span>
 <span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
 <span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"part_of"</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH003.json"</span><span class="fu">,</span></span>
-<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Activity"</span><span class="fu">,</span></span>
-<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span></span>
-<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
-<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"used_specific_object"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
-<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/set/EXH001-objects.json"</span><span class="fu">,</span></span>
-<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Set"</span><span class="fu">,</span></span>
-<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Objects in BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span></span>
-<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
-<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
-<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"used_specific_object"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/set/EXH001-objects.json"</span><span class="fu">,</span></span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Set"</span><span class="fu">,</span></span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Objects in BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span></span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -555,7 +550,7 @@ Important
 <tbody>
 <tr class="odd">
 <td><strong>Assertion</strong></td>
-<td>What is stated? Title, dates, venue, organizer and travelling exhibition</td>
+<td>What is stated? Title, dates, venue and organizer, plus participants, official website and travelling exhibition if they are entered</td>
 </tr>
 <tr class="even">
 <td><strong>Provenance</strong></td>
@@ -615,7 +610,7 @@ Warning
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
 this:provenance {
-    this:assertion rdfs:comment "Title, dates and venue follow the sources. The organizer is not named in them; the project team recorded the museum that hosted the exhibition. The travelling exhibition was derived from the record of the exhibition catalogue, which lists both venues."@en ;
+    this:assertion rdfs:comment "Title, dates and venue follow the sources. The organizer is not named in them; the project team recorded the museum that hosted the exhibition."@en ;
         prov:wasAttributedTo &lt;https://orcid.org/0000-0002-8579-9717&gt; ;
         prov:wasDerivedFrom &lt;http://www.wikidata.org/entity/Q141747732&gt;,
             &lt;https://d-nb.info/957409494&gt; .
@@ -635,7 +630,6 @@ this:assertion {
         crm:P2_has_type &lt;http://vocab.getty.edu/aat/300054766&gt; ;
         crm:P4_has_time-span this:timespan ;
         crm:P7_took_place_at &lt;https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/place/PLC001.json&gt; ;
-        crm:P9i_forms_part_of &lt;https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH003.json&gt; ;
         la:equivalent &lt;http://www.wikidata.org/entity/Q141747732&gt; .
 
     this:timespan a crm:E52_Time-Span ;
@@ -644,9 +638,6 @@ this:assertion {
 
     &lt;http://vocab.getty.edu/aat/300054766&gt; a crm:E55_Type ;
         rdfs:label "Exhibiting" .
-
-    &lt;https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH003.json&gt; a crm:E7_Activity ;
-        rdfs:label "BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999" .
 
     &lt;https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/group/ORG002.json&gt; a crm:E74_Group ;
         rdfs:label "Sprengel Museum Hannover" ;
@@ -659,7 +650,7 @@ this:assertion {
 
 this:pubinfo {
     this: rdfs:label "Exhibition: BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999" ;
-        dcterms:created "2026-12-31T11:04:21+00:00"^^xsd:dateTime ;
+        dcterms:created "2026-12-31T18:00:53+00:00"^^xsd:dateTime ;
         dcterms:creator &lt;https://orcid.org/0000-0002-8579-9717&gt; ;
         dcterms:license &lt;https://creativecommons.org/publicdomain/zero/1.0/&gt; .
 
@@ -668,7 +659,7 @@ this:pubinfo {
 </div>
 </div>
 </div>
-<p>Read the note in the provenance part. It is written by hand in the script and has to be updated when the sources or the organizer change.</p>
+<p>Read the note in the provenance part. It is written by hand in the script and has to be updated when the sources, organizer, participants or official website change.</p>
 </section>
 <section id="sign-it-and-send-it-to-the-test-server" class="level3">
 <h3 class="anchored" data-anchor-id="sign-it-and-send-it-to-the-test-server">3. Sign it and send it to the test server</h3>
@@ -1898,7 +1889,7 @@ this:pubinfo {
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/edit/main/Documentation/linked-art-nanopub.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/778d120">778d120</a></p>
+<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/8d7a6a9">8d7a6a9</a></p>
 </div>
   </div>
 </footer>

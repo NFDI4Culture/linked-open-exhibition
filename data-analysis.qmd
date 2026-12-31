@@ -69,20 +69,22 @@ print(f"Records with ISBN: {has_isbn.sum()} / {len(df)}")
 
 ## Step 4 — SPARQL summary from Wikibase
 
-After running Notebooks 04 and 05, the data is in Wikibase. Query to count uploaded items:
+The data is in the project Wikibase, [cps.tibwiki.io](https://cps.tibwiki.io/). Query to count the items:
 
 ```{python}
 import os, requests
 from dotenv import load_dotenv
 
 load_dotenv(Path(".env"))
-WB_URL = os.getenv("WB_URL", "https://wikibase.wbworkshop.tibwiki.io")
-SPARQL_URL = os.getenv("SPARQL_URL", "https://query.wbworkshop.tibwiki.io/sparql")
+WB_URL = os.getenv("WB_URL", "https://cps.tibwiki.io")
+SPARQL_URL = os.getenv("SPARQL_URL", "https://cps.tibwiki.io/query/proxy/sparql")
 
-# Use the confirmed-working count query (wdt: prefix not auto-resolved on local Wikibase)
 SPARQL = """
-SELECT (COUNT(?item) AS ?count) WHERE {
-  ?item ?p ?o .
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX schema: <http://schema.org/>
+SELECT (COUNT(DISTINCT ?item) AS ?count) WHERE {
+  ?item wikibase:statements ?n ; schema:version ?v .
+  FILTER(CONTAINS(STR(?item), "/entity/Q"))
 }
 """
 

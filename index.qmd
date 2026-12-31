@@ -56,7 +56,7 @@ DNB SRU API → MARC21-XML → CSV → Wikibase → SPARQL → Quarto website
 ## Course & resources
 
 - **Wikiversity course page:** [BIM-126-02-Data-Science-Linked-Open-Exhibition](https://en.wikiversity.org/wiki/BIM-126-02-Data-Science-Linked-Open-Exhibition)
-- **Wikibase instance:** [wikibase.wbworkshop.tibwiki.io](https://wikibase.wbworkshop.tibwiki.io/)
+- **Wikibase instance:** [cps.tibwiki.io](https://cps.tibwiki.io/)
 - **Source repository:** [NFDI4Culture/linked-open-exhibition](https://github.com/NFDI4Culture/linked-open-exhibition)
 - **Sprengel Museum Hannover:** [sprengel-museum.de](https://www.sprengel-museum.de/)
 

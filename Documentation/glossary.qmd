@@ -233,7 +233,7 @@ A string that uniquely identifies a resource. In Linked Data, URIs are used as i
 A reference data model developed by NFDI4Culture (Rossenova, Sohmen, Duchesne) that defines a set of generic classes and properties for a research-purpose Wikibase instance. Repository: <https://gitlab.com/nfdi4culture/wikibase4research/model/>. The CSV file `WB4R/wikibase_generic_model.csv` is used as a property and class alignment reference in this project.
 
 **Wikibase**  
-An open-source software platform (part of the Wikimedia suite) for creating structured, linked knowledge bases. In this project, the hosted instance at `https://wikibase.wbworkshop.tibwiki.io/` is used to store exhibition metadata.
+An open-source software platform (part of the Wikimedia suite) for creating structured, linked knowledge bases. In this project, the hosted instance at `https://cps.tibwiki.io/` is used to store exhibition metadata.
 
 **wikibaseintegrator**  
 A Python library for reading and writing data to Wikibase instances via the MediaWiki API. Used for programmatic upload of exhibition records.

@@ -178,6 +178,9 @@ def self_check_model() -> None:
     names = [xml_name(k) for k in PROPS if k not in EXCLUDED]
     assert len(names) == len(set(names)), "XML element name collision"
     assert not set(names) & set(CLASSES), "XML element name collides with a class name"
+    for c in CLASSES.values():
+        unknown = set(c.get("subclass_of", [])) - set(CLASSES)
+        assert not unknown, f"subclass_of of class {c['key']} names unknown classes: {unknown}"
     for p in PROPS.values():
         unused = set(p.get("equivalents_by_class", {})) - set(p["used_on"])
         assert not unused, f"equivalents_by_class of {p['key']} names classes not in used_on: {unused}"
@@ -805,7 +808,7 @@ PIPELINE = """flowchart LR
         SQL[("SQLite EAV<br/>+ triggers + views")]
     end
     LOADER["Loader notebook<br/>wikibase-artwork-load.ipynb"]
-    WB[("Local Wikibase<br/>localhost:8090")]
+    WB[("Project Wikibase<br/>cps.tibwiki.io")]
     WD[("Wikidata")]
     MODEL -->|generates| DTD
     MODEL -->|generates properties| LOADER

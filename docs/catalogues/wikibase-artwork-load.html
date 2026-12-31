@@ -374,56 +374,57 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> re</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> io <span class="im">import</span> StringIO</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> urllib.parse <span class="im">import</span> urlparse</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dotenv <span class="im">import</span> load_dotenv</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>DRY_RUN <span class="op">=</span> <span class="va">True</span>  <span class="co"># set to False to write to Wikibase</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>REPO <span class="op">=</span> Path.cwd().parent <span class="cf">if</span> Path.cwd().name <span class="op">==</span> <span class="st">"catalogues"</span> <span class="cf">else</span> Path.cwd()</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>load_dotenv(REPO <span class="op">/</span> <span class="st">".env"</span>)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>load_dotenv(REPO <span class="op">/</span> <span class="st">".env.local"</span>, override<span class="op">=</span><span class="va">True</span>)  <span class="co"># local Wikibase (localhost:8090) overrides .env</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>WB_URL <span class="op">=</span> os.getenv(<span class="st">"WB_URL"</span>, <span class="st">"https://wikibase.wbworkshop.tibwiki.io"</span>).rstrip(<span class="st">"/"</span>)</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>SPARQL_URL <span class="op">=</span> os.getenv(<span class="st">"SPARQL_URL"</span>, <span class="st">"https://query.wbworkshop.tibwiki.io/sparql"</span>)</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>WB_USER <span class="op">=</span> os.getenv(<span class="st">"WB_USER"</span>)</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>WB_PASS <span class="op">=</span> os.getenv(<span class="st">"WB_PASSWORD"</span>)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>NEXTCLOUD_SHARE_URL <span class="op">=</span> os.getenv(<span class="st">"NEXTCLOUD_SHARE_URL"</span>, <span class="st">""</span>).rstrip(<span class="st">"/"</span>)</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>NEXTCLOUD_SHARE_PASSWORD <span class="op">=</span> os.getenv(<span class="st">"NEXTCLOUD_SHARE_PASSWORD"</span>, <span class="st">""</span>)</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>API <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>WB_URL<span class="sc">}</span><span class="ss">/w/api.php"</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>MODEL_PATH <span class="op">=</span> REPO <span class="op">/</span> <span class="st">"data-models"</span> <span class="op">/</span> <span class="st">"wikibase-model.json"</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>LOCAL_CSV_DIR <span class="op">=</span> REPO <span class="op">/</span> <span class="st">"data-models"</span> <span class="op">/</span> <span class="st">"import"</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>ID_MAP_PATH <span class="op">=</span> REPO <span class="op">/</span> <span class="st">"data-models"</span> <span class="op">/</span> <span class="st">"wikibase-ids.json"</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>CSV_FILES <span class="op">=</span> {</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">"person"</span>: <span class="st">"person.csv"</span>,</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">"term"</span>: <span class="st">"term.csv"</span>,</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="st">"exhibition"</span>: <span class="st">"exhibition.csv"</span>,</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"production"</span>: <span class="st">"production.csv"</span>,</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"artwork"</span>: <span class="st">"artwork.csv"</span>,</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"work"</span>: <span class="st">"work.csv"</span>,</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="st">"natural_object"</span>: <span class="st">"natural-object.csv"</span>,</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="st">"exhibition_item"</span>: <span class="st">"exhibition-item.csv"</span>,</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    <span class="st">"catalogue"</span>: <span class="st">"catalogue.csv"</span>,</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    <span class="st">"scan_location"</span>: <span class="st">"scan-location.csv"</span>,</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>SESSION <span class="op">=</span> requests.Session()</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>SESSION.headers[<span class="st">"User-Agent"</span>] <span class="op">=</span> <span class="st">"LinkedOpenExhibition/0.1 (NFDI4Culture; Hochschule Hannover)"</span></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> json.loads(MODEL_PATH.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>))</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>NS <span class="op">=</span> model[<span class="st">"namespaces"</span>]</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>LABEL_LANGS <span class="op">=</span> model[<span class="st">"language_defaults"</span>][<span class="st">"label_languages"</span>]</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>TITLE_LANG <span class="op">=</span> model[<span class="st">"language_defaults"</span>][<span class="st">"title_language"</span>]</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"DRY_RUN = </span><span class="sc">{</span>DRY_RUN<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Wikibase: </span><span class="sc">{</span>WB_URL<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Model: </span><span class="sc">{</span>model[<span class="st">'model'</span>]<span class="sc">}</span><span class="ss"> v</span><span class="sc">{</span>model[<span class="st">'version'</span>]<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">len</span>(model[<span class="st">'classes'</span>])<span class="sc">}</span><span class="ss"> classes, </span><span class="sc">{</span><span class="bu">len</span>(model[<span class="st">'properties'</span>])<span class="sc">}</span><span class="ss"> properties"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> io <span class="im">import</span> StringIO</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> urllib.parse <span class="im">import</span> urlparse</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dotenv <span class="im">import</span> load_dotenv</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>DRY_RUN <span class="op">=</span> <span class="va">True</span>  <span class="co"># set to False to write to Wikibase</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>REPO <span class="op">=</span> Path.cwd().parent <span class="cf">if</span> Path.cwd().name <span class="op">==</span> <span class="st">"catalogues"</span> <span class="cf">else</span> Path.cwd()</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>load_dotenv(REPO <span class="op">/</span> <span class="st">".env"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>load_dotenv(REPO <span class="op">/</span> <span class="st">".env.local"</span>, override<span class="op">=</span><span class="va">True</span>)  <span class="co"># optional: a local test Wikibase overrides .env</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>WB_URL <span class="op">=</span> os.getenv(<span class="st">"WB_URL"</span>, <span class="st">"https://cps.tibwiki.io"</span>).rstrip(<span class="st">"/"</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>SPARQL_URL <span class="op">=</span> os.getenv(<span class="st">"SPARQL_URL"</span>, <span class="st">"https://cps.tibwiki.io/query/proxy/sparql"</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>WB_USER <span class="op">=</span> os.getenv(<span class="st">"WB_USER"</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>WB_PASS <span class="op">=</span> os.getenv(<span class="st">"WB_PASSWORD"</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>NEXTCLOUD_SHARE_URL <span class="op">=</span> os.getenv(<span class="st">"NEXTCLOUD_SHARE_URL"</span>, <span class="st">""</span>).rstrip(<span class="st">"/"</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>NEXTCLOUD_SHARE_PASSWORD <span class="op">=</span> os.getenv(<span class="st">"NEXTCLOUD_SHARE_PASSWORD"</span>, <span class="st">""</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>API <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>WB_URL<span class="sc">}</span><span class="ss">/w/api.php"</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>MODEL_PATH <span class="op">=</span> REPO <span class="op">/</span> <span class="st">"data-models"</span> <span class="op">/</span> <span class="st">"wikibase-model.json"</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>LOCAL_CSV_DIR <span class="op">=</span> REPO <span class="op">/</span> <span class="st">"data-models"</span> <span class="op">/</span> <span class="st">"import"</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>ID_MAP_PATH <span class="op">=</span> REPO <span class="op">/</span> <span class="st">"data-models"</span> <span class="op">/</span> <span class="st">"wikibase-ids.json"</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>CSV_FILES <span class="op">=</span> {</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">"person"</span>: <span class="st">"person.csv"</span>,</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="st">"term"</span>: <span class="st">"term.csv"</span>,</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"exhibition"</span>: <span class="st">"exhibition.csv"</span>,</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"production"</span>: <span class="st">"production.csv"</span>,</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"artwork"</span>: <span class="st">"artwork.csv"</span>,</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="st">"work"</span>: <span class="st">"work.csv"</span>,</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="st">"natural_object"</span>: <span class="st">"natural-object.csv"</span>,</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    <span class="st">"exhibition_item"</span>: <span class="st">"exhibition-item.csv"</span>,</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    <span class="st">"catalogue"</span>: <span class="st">"catalogue.csv"</span>,</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    <span class="st">"scan_location"</span>: <span class="st">"scan-location.csv"</span>,</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>SESSION <span class="op">=</span> requests.Session()</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>SESSION.headers[<span class="st">"User-Agent"</span>] <span class="op">=</span> <span class="st">"LinkedOpenExhibition/0.1 (NFDI4Culture; Hochschule Hannover)"</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> json.loads(MODEL_PATH.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>))</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>NS <span class="op">=</span> model[<span class="st">"namespaces"</span>]</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>LABEL_LANGS <span class="op">=</span> model[<span class="st">"language_defaults"</span>][<span class="st">"label_languages"</span>]</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>TITLE_LANG <span class="op">=</span> model[<span class="st">"language_defaults"</span>][<span class="st">"title_language"</span>]</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"DRY_RUN = </span><span class="sc">{</span>DRY_RUN<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Wikibase: </span><span class="sc">{</span>WB_URL<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Model: </span><span class="sc">{</span>model[<span class="st">'model'</span>]<span class="sc">}</span><span class="ss"> v</span><span class="sc">{</span>model[<span class="st">'version'</span>]<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span><span class="bu">len</span>(model[<span class="st">'classes'</span>])<span class="sc">}</span><span class="ss"> classes, </span><span class="sc">{</span><span class="bu">len</span>(model[<span class="st">'properties'</span>])<span class="sc">}</span><span class="ss"> properties"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>DRY_RUN = True
 Wikibase: http://localhost:8090
@@ -742,6 +743,7 @@ Source: c:\git\linked-open-exhibition\data-models\import</code></pre>
 <section id="wikibase-connection-and-helpers" class="level2">
 <h2 class="anchored" data-anchor-id="wikibase-connection-and-helpers">4. Wikibase connection and helpers</h2>
 <p>Reading (search, SPARQL) needs no login. Writing needs <code>WB_USER</code> and <code>WB_PASSWORD</code> and <code>DRY_RUN = False</code>.</p>
+<p>A failed request is repeated. If the Wikibase still does not answer, a real load stops, because items that cannot be found would be created a second time. New IDs are saved after every creation, so an interrupted load can be run again.</p>
 <div id="7cab226b" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>wbi <span class="op">=</span> <span class="va">None</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> DRY_RUN:</span>
@@ -767,132 +769,148 @@ Source: c:\git\linked-open-exhibition\data-models\import</code></pre>
 <span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>KNOWN <span class="op">=</span> {<span class="st">"property"</span>: {}, <span class="st">"item"</span>: {}}  <span class="co"># property and class IDs saved by an earlier run on this Wikibase</span></span>
 <span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> ID_MAP_PATH.exists():</span>
 <span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>    saved <span class="op">=</span> json.loads(ID_MAP_PATH.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>))</span>
-<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    IDS.update(saved.get(<span class="st">"items"</span>, {}))</span>
-<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Loaded </span><span class="sc">{</span><span class="bu">len</span>(IDS)<span class="sc">}</span><span class="ss"> known IDs from </span><span class="sc">{</span>ID_MAP_PATH<span class="sc">.</span>name<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> saved.get(<span class="st">"wikibase"</span>) <span class="op">==</span> WB_URL:</span>
-<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>        KNOWN <span class="op">=</span> {<span class="st">"property"</span>: saved.get(<span class="st">"properties"</span>, {}), <span class="st">"item"</span>: saved.get(<span class="st">"classes"</span>, {})}</span>
-<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>_net_warned <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> saved.get(<span class="st">"wikibase"</span>) <span class="op">==</span> WB_URL:</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>        IDS.update(saved.get(<span class="st">"items"</span>, {}))</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>        KNOWN <span class="op">=</span> {<span class="st">"property"</span>: saved.get(<span class="st">"properties"</span>, {}), <span class="st">"item"</span>: saved.get(<span class="st">"classes"</span>, {})}</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Loaded </span><span class="sc">{</span><span class="bu">len</span>(IDS)<span class="sc">}</span><span class="ss"> known IDs from </span><span class="sc">{</span>ID_MAP_PATH<span class="sc">.</span>name<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:  <span class="co"># the numbers of another Wikibase would point to the wrong items here</span></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Ignored </span><span class="sc">{</span>ID_MAP_PATH<span class="sc">.</span>name<span class="sc">}</span><span class="ss">: its IDs belong to </span><span class="sc">{</span>saved<span class="sc">.</span>get(<span class="st">'wikibase'</span>)<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> api_get(<span class="op">**</span>params):</span>
-<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>    <span class="kw">global</span> _net_warned</span>
-<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>    params[<span class="st">"format"</span>] <span class="op">=</span> <span class="st">"json"</span></span>
-<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
-<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>        r <span class="op">=</span> SESSION.get(API, params<span class="op">=</span>params, timeout<span class="op">=</span><span class="dv">30</span>)</span>
-<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>        r.raise_for_status()</span>
-<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> r.json()</span>
-<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> requests.RequestException <span class="im">as</span> e:</span>
-<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> _net_warned:</span>
-<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"WARNING: Wikibase API not reachable (</span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">); treating everything as new."</span>)</span>
-<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>            _net_warned <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {}</span>
-<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> search_exact(label, entity_type):</span>
-<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Entities whose English label equals `label` (case-insensitive)."""</span></span>
-<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> api_get(action<span class="op">=</span><span class="st">"wbsearchentities"</span>, search<span class="op">=</span>label, language<span class="op">=</span><span class="st">"en"</span>, uselang<span class="op">=</span><span class="st">"en"</span>,</span>
-<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>                   <span class="bu">type</span><span class="op">=</span>entity_type, limit<span class="op">=</span><span class="dv">20</span>)</span>
-<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [h <span class="cf">for</span> h <span class="kw">in</span> data.get(<span class="st">"search"</span>, []) <span class="cf">if</span> h.get(<span class="st">"label"</span>, <span class="st">""</span>).casefold() <span class="op">==</span> label.casefold()]</span>
-<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> english_label(entity_id):</span>
-<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> api_get(action<span class="op">=</span><span class="st">"wbgetentities"</span>, ids<span class="op">=</span>entity_id, props<span class="op">=</span><span class="st">"labels"</span>, languages<span class="op">=</span><span class="st">"en"</span>)</span>
-<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> data.get(<span class="st">"entities"</span>, {}).get(entity_id, {}).get(<span class="st">"labels"</span>, {}).get(<span class="st">"en"</span>, {}).get(<span class="st">"value"</span>)</span>
-<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_model_entity(spec, entity_type):</span>
-<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Return (ID, English label) of the property or class item for a model entry, or (None, None).</span></span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>_net_warned <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_json(url, params):</span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""GET with retries. In a real load a lasting failure stops the notebook, to avoid duplicates."""</span></span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>    <span class="kw">global</span> _net_warned</span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> DRY_RUN <span class="kw">and</span> _net_warned:</span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> {}</span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> wait <span class="kw">in</span> (<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="va">None</span>):</span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span>:</span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>            r <span class="op">=</span> SESSION.get(url, params<span class="op">=</span>{<span class="op">**</span>params, <span class="st">"format"</span>: <span class="st">"json"</span>}, timeout<span class="op">=</span><span class="dv">30</span>)</span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>            r.raise_for_status()</span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>            result <span class="op">=</span> r.json()</span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>            code <span class="op">=</span> result.get(<span class="st">"error"</span>, {}).get(<span class="st">"code"</span>)</span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> code <span class="op">==</span> <span class="st">"no-such-entity"</span>:</span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> {}</span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> code:</span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>                <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"API error </span><span class="sc">{</span>code<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> result</span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>        <span class="cf">except</span> (requests.RequestException, <span class="pp">ValueError</span>) <span class="im">as</span> e:</span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a>            error <span class="op">=</span> e</span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> wait:</span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a>                time.sleep(wait)</span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> DRY_RUN:</span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="ss">f"No answer from </span><span class="sc">{</span>url<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>error<span class="sc">}</span><span class="ss">. Nothing more was written; run the notebook again later."</span>)</span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"WARNING: no answer from </span><span class="sc">{</span>url<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>error<span class="sc">}</span><span class="ss">). The rest of this dry run treats unknown entities as new."</span>)</span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>    _net_warned <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {}</span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a><span class="co">    The ID saved by an earlier run comes first, then the label, then former labels.</span></span>
-<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
-<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a>    saved_id <span class="op">=</span> KNOWN[entity_type].get(spec[<span class="st">"key"</span>])</span>
-<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> saved_id <span class="kw">and</span> (label <span class="op">:=</span> english_label(saved_id)):</span>
-<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> saved_id, label</span>
-<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> label <span class="kw">in</span> [spec[<span class="st">"label_en"</span>], <span class="op">*</span>spec.get(<span class="st">"former_labels_en"</span>, [])]:</span>
-<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a>        matches <span class="op">=</span> search_exact(label, entity_type)</span>
-<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> matches:</span>
-<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> matches[<span class="dv">0</span>][<span class="st">"id"</span>], matches[<span class="dv">0</span>][<span class="st">"label"</span>]</span>
-<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">None</span>, <span class="va">None</span></span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> api_get(<span class="op">**</span>params):</span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> get_json(API, params)</span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> search_exact(label, entity_type):</span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Entities whose English label equals `label` (case-insensitive)."""</span></span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> api_get(action<span class="op">=</span><span class="st">"wbsearchentities"</span>, search<span class="op">=</span>label, language<span class="op">=</span><span class="st">"en"</span>, uselang<span class="op">=</span><span class="st">"en"</span>,</span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a>                   <span class="bu">type</span><span class="op">=</span>entity_type, limit<span class="op">=</span><span class="dv">20</span>)</span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [h <span class="cf">for</span> h <span class="kw">in</span> data.get(<span class="st">"search"</span>, []) <span class="cf">if</span> h.get(<span class="st">"label"</span>, <span class="st">""</span>).casefold() <span class="op">==</span> label.casefold()]</span>
+<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rename_if_former(entity_id, current_label, spec, entity_type):</span>
-<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Give an existing entity its new name if it still has a former one."""</span></span>
-<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> current_label.casefold() <span class="kw">not</span> <span class="kw">in</span> {x.casefold() <span class="cf">for</span> x <span class="kw">in</span> spec.get(<span class="st">"former_labels_en"</span>, [])}:</span>
-<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
-<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  rename  </span><span class="sc">{</span>entity_id<span class="sc">:7}</span><span class="ss"> </span><span class="sc">{</span>current_label<span class="sc">}</span><span class="ss"> -&gt; </span><span class="sc">{</span>spec[<span class="st">'label_en'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> DRY_RUN:</span>
-<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
-<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a>    entity <span class="op">=</span> (wbi.<span class="bu">property</span> <span class="cf">if</span> entity_type <span class="op">==</span> <span class="st">"property"</span> <span class="cf">else</span> wbi.item).get(entity_id)</span>
-<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a>    entity.labels.<span class="bu">set</span>(language<span class="op">=</span><span class="st">"en"</span>, value<span class="op">=</span>spec[<span class="st">"label_en"</span>])</span>
-<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a>    entity.labels.<span class="bu">set</span>(language<span class="op">=</span><span class="st">"de"</span>, value<span class="op">=</span>spec[<span class="st">"label_de"</span>])</span>
-<span id="cb8-84"><a href="#cb8-84" aria-hidden="true" tabindex="-1"></a>    entity.descriptions.<span class="bu">set</span>(language<span class="op">=</span><span class="st">"en"</span>, value<span class="op">=</span>spec[<span class="st">"description_en"</span>])</span>
-<span id="cb8-85"><a href="#cb8-85" aria-hidden="true" tabindex="-1"></a>    entity.write(summary<span class="op">=</span><span class="st">"Rename to match the linked-open-exhibition model"</span>)</span>
-<span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-87"><a href="#cb8-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-88"><a href="#cb8-88" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_datatype(pid):</span>
-<span id="cb8-89"><a href="#cb8-89" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> api_get(action<span class="op">=</span><span class="st">"wbgetentities"</span>, ids<span class="op">=</span>pid, props<span class="op">=</span><span class="st">"datatype"</span>)</span>
-<span id="cb8-90"><a href="#cb8-90" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> data.get(<span class="st">"entities"</span>, {}).get(pid, {}).get(<span class="st">"datatype"</span>)</span>
+<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> english_label(entity_id):</span>
+<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> api_get(action<span class="op">=</span><span class="st">"wbgetentities"</span>, ids<span class="op">=</span>entity_id, props<span class="op">=</span><span class="st">"labels"</span>, languages<span class="op">=</span><span class="st">"en"</span>)</span>
+<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> data.get(<span class="st">"entities"</span>, {}).get(entity_id, {}).get(<span class="st">"labels"</span>, {}).get(<span class="st">"en"</span>, {}).get(<span class="st">"value"</span>)</span>
+<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_model_entity(spec, entity_type):</span>
+<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Return (ID, English label) of the property or class item for a model entry, or (None, None).</span></span>
+<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a><span class="co">    The ID saved by an earlier run comes first, then the label, then former labels.</span></span>
+<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a>    saved_id <span class="op">=</span> KNOWN[entity_type].get(spec[<span class="st">"key"</span>])</span>
+<span id="cb8-84"><a href="#cb8-84" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> saved_id <span class="kw">and</span> (label <span class="op">:=</span> english_label(saved_id)):</span>
+<span id="cb8-85"><a href="#cb8-85" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> saved_id, label</span>
+<span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> label <span class="kw">in</span> [spec[<span class="st">"label_en"</span>], <span class="op">*</span>spec.get(<span class="st">"former_labels_en"</span>, [])]:</span>
+<span id="cb8-87"><a href="#cb8-87" aria-hidden="true" tabindex="-1"></a>        matches <span class="op">=</span> search_exact(label, entity_type)</span>
+<span id="cb8-88"><a href="#cb8-88" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> matches:</span>
+<span id="cb8-89"><a href="#cb8-89" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> matches[<span class="dv">0</span>][<span class="st">"id"</span>], matches[<span class="dv">0</span>][<span class="st">"label"</span>]</span>
+<span id="cb8-90"><a href="#cb8-90" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">None</span>, <span class="va">None</span></span>
 <span id="cb8-91"><a href="#cb8-91" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-92"><a href="#cb8-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-93"><a href="#cb8-93" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> is_placeholder(value):</span>
-<span id="cb8-94"><a href="#cb8-94" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"?"</span> <span class="kw">in</span> value <span class="kw">or</span> value.startswith(<span class="st">"DRY:"</span>)</span>
-<span id="cb8-95"><a href="#cb8-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-96"><a href="#cb8-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-97"><a href="#cb8-97" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sparql_find_by_local_id(local_id):</span>
-<span id="cb8-98"><a href="#cb8-98" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">"local_id"</span> <span class="kw">not</span> <span class="kw">in</span> PID <span class="kw">or</span> is_placeholder(PID[<span class="st">"local_id"</span>]):</span>
-<span id="cb8-99"><a href="#cb8-99" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
-<span id="cb8-100"><a href="#cb8-100" aria-hidden="true" tabindex="-1"></a>    escaped <span class="op">=</span> local_id.replace(<span class="st">"</span><span class="ch">\\</span><span class="st">"</span>, <span class="st">"</span><span class="ch">\\\\</span><span class="st">"</span>).replace(<span class="st">'"'</span>, <span class="st">'</span><span class="ch">\\</span><span class="st">"'</span>)</span>
-<span id="cb8-101"><a href="#cb8-101" aria-hidden="true" tabindex="-1"></a>    query <span class="op">=</span> (<span class="ss">f"PREFIX wdt: &lt;</span><span class="sc">{</span>WB_URL<span class="sc">}</span><span class="ss">/prop/direct/&gt;</span><span class="ch">\n</span><span class="ss">"</span></span>
-<span id="cb8-102"><a href="#cb8-102" aria-hidden="true" tabindex="-1"></a>             <span class="ss">f'SELECT ?item WHERE </span><span class="ch">{{</span><span class="ss"> ?item wdt:</span><span class="sc">{</span>PID[<span class="st">"local_id"</span>]<span class="sc">}</span><span class="ss"> "</span><span class="sc">{</span>escaped<span class="sc">}</span><span class="ss">" . </span><span class="ch">}}</span><span class="ss"> LIMIT 1'</span>)</span>
-<span id="cb8-103"><a href="#cb8-103" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
-<span id="cb8-104"><a href="#cb8-104" aria-hidden="true" tabindex="-1"></a>        r <span class="op">=</span> SESSION.get(SPARQL_URL, params<span class="op">=</span>{<span class="st">"query"</span>: query, <span class="st">"format"</span>: <span class="st">"json"</span>}, timeout<span class="op">=</span><span class="dv">30</span>)</span>
-<span id="cb8-105"><a href="#cb8-105" aria-hidden="true" tabindex="-1"></a>        r.raise_for_status()</span>
-<span id="cb8-106"><a href="#cb8-106" aria-hidden="true" tabindex="-1"></a>        rows <span class="op">=</span> r.json()[<span class="st">"results"</span>][<span class="st">"bindings"</span>]</span>
-<span id="cb8-107"><a href="#cb8-107" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> rows[<span class="dv">0</span>][<span class="st">"item"</span>][<span class="st">"value"</span>].rsplit(<span class="st">"/"</span>, <span class="dv">1</span>)[<span class="op">-</span><span class="dv">1</span>] <span class="cf">if</span> rows <span class="cf">else</span> <span class="va">None</span></span>
-<span id="cb8-108"><a href="#cb8-108" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> (requests.RequestException, <span class="pp">KeyError</span>, <span class="pp">ValueError</span>):</span>
-<span id="cb8-109"><a href="#cb8-109" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb8-93"><a href="#cb8-93" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> rename_if_former(entity_id, current_label, spec, entity_type):</span>
+<span id="cb8-94"><a href="#cb8-94" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Give an existing entity its new name if it still has a former one."""</span></span>
+<span id="cb8-95"><a href="#cb8-95" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> current_label.casefold() <span class="kw">not</span> <span class="kw">in</span> {x.casefold() <span class="cf">for</span> x <span class="kw">in</span> spec.get(<span class="st">"former_labels_en"</span>, [])}:</span>
+<span id="cb8-96"><a href="#cb8-96" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb8-97"><a href="#cb8-97" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  rename  </span><span class="sc">{</span>entity_id<span class="sc">:7}</span><span class="ss"> </span><span class="sc">{</span>current_label<span class="sc">}</span><span class="ss"> -&gt; </span><span class="sc">{</span>spec[<span class="st">'label_en'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-98"><a href="#cb8-98" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> DRY_RUN:</span>
+<span id="cb8-99"><a href="#cb8-99" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb8-100"><a href="#cb8-100" aria-hidden="true" tabindex="-1"></a>    entity <span class="op">=</span> (wbi.<span class="bu">property</span> <span class="cf">if</span> entity_type <span class="op">==</span> <span class="st">"property"</span> <span class="cf">else</span> wbi.item).get(entity_id)</span>
+<span id="cb8-101"><a href="#cb8-101" aria-hidden="true" tabindex="-1"></a>    entity.labels.<span class="bu">set</span>(language<span class="op">=</span><span class="st">"en"</span>, value<span class="op">=</span>spec[<span class="st">"label_en"</span>])</span>
+<span id="cb8-102"><a href="#cb8-102" aria-hidden="true" tabindex="-1"></a>    entity.labels.<span class="bu">set</span>(language<span class="op">=</span><span class="st">"de"</span>, value<span class="op">=</span>spec[<span class="st">"label_de"</span>])</span>
+<span id="cb8-103"><a href="#cb8-103" aria-hidden="true" tabindex="-1"></a>    entity.descriptions.<span class="bu">set</span>(language<span class="op">=</span><span class="st">"en"</span>, value<span class="op">=</span>spec[<span class="st">"description_en"</span>])</span>
+<span id="cb8-104"><a href="#cb8-104" aria-hidden="true" tabindex="-1"></a>    entity.write(summary<span class="op">=</span><span class="st">"Rename to match the linked-open-exhibition model"</span>)</span>
+<span id="cb8-105"><a href="#cb8-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-106"><a href="#cb8-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-107"><a href="#cb8-107" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_datatype(pid):</span>
+<span id="cb8-108"><a href="#cb8-108" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> api_get(action<span class="op">=</span><span class="st">"wbgetentities"</span>, ids<span class="op">=</span>pid, props<span class="op">=</span><span class="st">"datatype"</span>)</span>
+<span id="cb8-109"><a href="#cb8-109" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> data.get(<span class="st">"entities"</span>, {}).get(pid, {}).get(<span class="st">"datatype"</span>)</span>
 <span id="cb8-110"><a href="#cb8-110" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-111"><a href="#cb8-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-112"><a href="#cb8-112" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_by_local_id(local_id):</span>
-<span id="cb8-113"><a href="#cb8-113" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> IDS.get(local_id) <span class="kw">or</span> sparql_find_by_local_id(local_id)</span>
+<span id="cb8-112"><a href="#cb8-112" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> is_placeholder(value):</span>
+<span id="cb8-113"><a href="#cb8-113" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">"?"</span> <span class="kw">in</span> value <span class="kw">or</span> value.startswith(<span class="st">"DRY:"</span>)</span>
 <span id="cb8-114"><a href="#cb8-114" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-115"><a href="#cb8-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-116"><a href="#cb8-116" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> equivalent_url(schema, value):</span>
-<span id="cb8-117"><a href="#cb8-117" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Turn a model equivalent into a URL, or None if it is a path or free text."""</span></span>
-<span id="cb8-118"><a href="#cb8-118" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> value:</span>
-<span id="cb8-119"><a href="#cb8-119" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
-<span id="cb8-120"><a href="#cb8-120" aria-hidden="true" tabindex="-1"></a>    value <span class="op">=</span> re.sub(<span class="vs">r"</span><span class="dv">\s</span><span class="op">*</span><span class="ch">\(</span><span class="dv">.</span><span class="op">*</span><span class="ch">\)</span><span class="dv">\s</span><span class="op">*</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">""</span>, value.split(<span class="st">" (inverse"</span>)[<span class="dv">0</span>]).strip()</span>
-<span id="cb8-121"><a href="#cb8-121" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> schema <span class="op">==</span> <span class="st">"wikidata"</span>:</span>
-<span id="cb8-122"><a href="#cb8-122" aria-hidden="true" tabindex="-1"></a>        m <span class="op">=</span> re.match(<span class="vs">r"</span><span class="dv">^</span><span class="kw">(</span><span class="pp">[PQ]</span><span class="dv">\d</span><span class="op">+</span><span class="kw">)</span><span class="vs">"</span>, value)</span>
-<span id="cb8-123"><a href="#cb8-123" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> NS[<span class="st">"wikidata"</span>] <span class="op">+</span> m.group(<span class="dv">1</span>) <span class="cf">if</span> m <span class="cf">else</span> <span class="va">None</span></span>
-<span id="cb8-124"><a href="#cb8-124" aria-hidden="true" tabindex="-1"></a>    value <span class="op">=</span> value.removeprefix(<span class="st">"lido:"</span>)</span>
-<span id="cb8-125"><a href="#cb8-125" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> re.fullmatch(<span class="vs">r"</span><span class="pp">[A-Za-z0-9_</span><span class="ch">\-</span><span class="pp">]</span><span class="op">+</span><span class="vs">"</span>, value):</span>
-<span id="cb8-126"><a href="#cb8-126" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> NS[schema] <span class="op">+</span> value</span>
-<span id="cb8-127"><a href="#cb8-127" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb8-116"><a href="#cb8-116" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sparql_find_by_local_id(local_id):</span>
+<span id="cb8-117"><a href="#cb8-117" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">"local_id"</span> <span class="kw">not</span> <span class="kw">in</span> PID <span class="kw">or</span> is_placeholder(PID[<span class="st">"local_id"</span>]):</span>
+<span id="cb8-118"><a href="#cb8-118" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb8-119"><a href="#cb8-119" aria-hidden="true" tabindex="-1"></a>    escaped <span class="op">=</span> local_id.replace(<span class="st">"</span><span class="ch">\\</span><span class="st">"</span>, <span class="st">"</span><span class="ch">\\\\</span><span class="st">"</span>).replace(<span class="st">'"'</span>, <span class="st">'</span><span class="ch">\\</span><span class="st">"'</span>)</span>
+<span id="cb8-120"><a href="#cb8-120" aria-hidden="true" tabindex="-1"></a>    query <span class="op">=</span> (<span class="ss">f"PREFIX wdt: &lt;</span><span class="sc">{</span>WB_URL<span class="sc">}</span><span class="ss">/prop/direct/&gt;</span><span class="ch">\n</span><span class="ss">"</span></span>
+<span id="cb8-121"><a href="#cb8-121" aria-hidden="true" tabindex="-1"></a>             <span class="ss">f'SELECT ?item WHERE </span><span class="ch">{{</span><span class="ss"> ?item wdt:</span><span class="sc">{</span>PID[<span class="st">"local_id"</span>]<span class="sc">}</span><span class="ss"> "</span><span class="sc">{</span>escaped<span class="sc">}</span><span class="ss">" . </span><span class="ch">}}</span><span class="ss"> LIMIT 1'</span>)</span>
+<span id="cb8-122"><a href="#cb8-122" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> get_json(SPARQL_URL, {<span class="st">"query"</span>: query}).get(<span class="st">"results"</span>, {}).get(<span class="st">"bindings"</span>, [])</span>
+<span id="cb8-123"><a href="#cb8-123" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rows[<span class="dv">0</span>][<span class="st">"item"</span>][<span class="st">"value"</span>].rsplit(<span class="st">"/"</span>, <span class="dv">1</span>)[<span class="op">-</span><span class="dv">1</span>] <span class="cf">if</span> rows <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb8-124"><a href="#cb8-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-125"><a href="#cb8-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-126"><a href="#cb8-126" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_by_local_id(local_id):</span>
+<span id="cb8-127"><a href="#cb8-127" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> IDS.get(local_id) <span class="kw">or</span> sparql_find_by_local_id(local_id)</span>
 <span id="cb8-128"><a href="#cb8-128" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-129"><a href="#cb8-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-130"><a href="#cb8-130" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> equivalent_urls(spec):</span>
-<span id="cb8-131"><a href="#cb8-131" aria-hidden="true" tabindex="-1"></a>    urls, skipped <span class="op">=</span> [], []</span>
-<span id="cb8-132"><a href="#cb8-132" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> schema, value <span class="kw">in</span> spec.get(<span class="st">"equivalents"</span>, {}).items():</span>
-<span id="cb8-133"><a href="#cb8-133" aria-hidden="true" tabindex="-1"></a>        url <span class="op">=</span> equivalent_url(schema, value)</span>
-<span id="cb8-134"><a href="#cb8-134" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> url:</span>
-<span id="cb8-135"><a href="#cb8-135" aria-hidden="true" tabindex="-1"></a>            urls.append(url)</span>
-<span id="cb8-136"><a href="#cb8-136" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> value:</span>
-<span id="cb8-137"><a href="#cb8-137" aria-hidden="true" tabindex="-1"></a>            skipped.append(<span class="ss">f"</span><span class="sc">{</span>schema<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb8-138"><a href="#cb8-138" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> urls, skipped</span>
-<span id="cb8-139"><a href="#cb8-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-140"><a href="#cb8-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-141"><a href="#cb8-141" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> save_id_map():</span>
-<span id="cb8-142"><a href="#cb8-142" aria-hidden="true" tabindex="-1"></a>    ID_MAP_PATH.write_text(</span>
-<span id="cb8-143"><a href="#cb8-143" aria-hidden="true" tabindex="-1"></a>        json.dumps({<span class="st">"wikibase"</span>: WB_URL, <span class="st">"properties"</span>: PID, <span class="st">"classes"</span>: QID, <span class="st">"items"</span>: IDS},</span>
-<span id="cb8-144"><a href="#cb8-144" aria-hidden="true" tabindex="-1"></a>                   indent<span class="op">=</span><span class="dv">2</span>, ensure_ascii<span class="op">=</span><span class="va">False</span>, sort_keys<span class="op">=</span><span class="va">True</span>),</span>
-<span id="cb8-145"><a href="#cb8-145" aria-hidden="true" tabindex="-1"></a>        encoding<span class="op">=</span><span class="st">"utf-8"</span>,</span>
-<span id="cb8-146"><a href="#cb8-146" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb8-147"><a href="#cb8-147" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Saved </span><span class="sc">{</span>ID_MAP_PATH<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb8-148"><a href="#cb8-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-149"><a href="#cb8-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-150"><a href="#cb8-150" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Helpers ready."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-130"><a href="#cb8-130" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> equivalent_url(schema, value):</span>
+<span id="cb8-131"><a href="#cb8-131" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Turn a model equivalent into a URL, or None if it is a path or free text."""</span></span>
+<span id="cb8-132"><a href="#cb8-132" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> value:</span>
+<span id="cb8-133"><a href="#cb8-133" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb8-134"><a href="#cb8-134" aria-hidden="true" tabindex="-1"></a>    value <span class="op">=</span> re.sub(<span class="vs">r"</span><span class="dv">\s</span><span class="op">*</span><span class="ch">\(</span><span class="dv">.</span><span class="op">*</span><span class="ch">\)</span><span class="dv">\s</span><span class="op">*</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">""</span>, value.split(<span class="st">" (inverse"</span>)[<span class="dv">0</span>]).strip()</span>
+<span id="cb8-135"><a href="#cb8-135" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> schema <span class="op">==</span> <span class="st">"wikidata"</span>:</span>
+<span id="cb8-136"><a href="#cb8-136" aria-hidden="true" tabindex="-1"></a>        m <span class="op">=</span> re.match(<span class="vs">r"</span><span class="dv">^</span><span class="kw">(</span><span class="pp">[PQ]</span><span class="dv">\d</span><span class="op">+</span><span class="kw">)</span><span class="vs">"</span>, value)</span>
+<span id="cb8-137"><a href="#cb8-137" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> NS[<span class="st">"wikidata"</span>] <span class="op">+</span> m.group(<span class="dv">1</span>) <span class="cf">if</span> m <span class="cf">else</span> <span class="va">None</span></span>
+<span id="cb8-138"><a href="#cb8-138" aria-hidden="true" tabindex="-1"></a>    value <span class="op">=</span> value.removeprefix(<span class="st">"lido:"</span>)</span>
+<span id="cb8-139"><a href="#cb8-139" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> re.fullmatch(<span class="vs">r"</span><span class="pp">[A-Za-z0-9_</span><span class="ch">\-</span><span class="pp">]</span><span class="op">+</span><span class="vs">"</span>, value):</span>
+<span id="cb8-140"><a href="#cb8-140" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> NS[schema] <span class="op">+</span> value</span>
+<span id="cb8-141"><a href="#cb8-141" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb8-142"><a href="#cb8-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-143"><a href="#cb8-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-144"><a href="#cb8-144" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> equivalent_urls(spec):</span>
+<span id="cb8-145"><a href="#cb8-145" aria-hidden="true" tabindex="-1"></a>    urls, skipped <span class="op">=</span> [], []</span>
+<span id="cb8-146"><a href="#cb8-146" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> schema, value <span class="kw">in</span> spec.get(<span class="st">"equivalents"</span>, {}).items():</span>
+<span id="cb8-147"><a href="#cb8-147" aria-hidden="true" tabindex="-1"></a>        url <span class="op">=</span> equivalent_url(schema, value)</span>
+<span id="cb8-148"><a href="#cb8-148" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> url:</span>
+<span id="cb8-149"><a href="#cb8-149" aria-hidden="true" tabindex="-1"></a>            urls.append(url)</span>
+<span id="cb8-150"><a href="#cb8-150" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> value:</span>
+<span id="cb8-151"><a href="#cb8-151" aria-hidden="true" tabindex="-1"></a>            skipped.append(<span class="ss">f"</span><span class="sc">{</span>schema<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-152"><a href="#cb8-152" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> urls, skipped</span>
+<span id="cb8-153"><a href="#cb8-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-154"><a href="#cb8-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-155"><a href="#cb8-155" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> save_id_map(quiet<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb8-156"><a href="#cb8-156" aria-hidden="true" tabindex="-1"></a>    ID_MAP_PATH.write_text(</span>
+<span id="cb8-157"><a href="#cb8-157" aria-hidden="true" tabindex="-1"></a>        json.dumps({<span class="st">"wikibase"</span>: WB_URL, <span class="st">"properties"</span>: {<span class="op">**</span>KNOWN[<span class="st">"property"</span>], <span class="op">**</span>PID},</span>
+<span id="cb8-158"><a href="#cb8-158" aria-hidden="true" tabindex="-1"></a>                    <span class="st">"classes"</span>: {<span class="op">**</span>KNOWN[<span class="st">"item"</span>], <span class="op">**</span>QID}, <span class="st">"items"</span>: IDS},</span>
+<span id="cb8-159"><a href="#cb8-159" aria-hidden="true" tabindex="-1"></a>                   indent<span class="op">=</span><span class="dv">2</span>, ensure_ascii<span class="op">=</span><span class="va">False</span>, sort_keys<span class="op">=</span><span class="va">True</span>),</span>
+<span id="cb8-160"><a href="#cb8-160" aria-hidden="true" tabindex="-1"></a>        encoding<span class="op">=</span><span class="st">"utf-8"</span>,</span>
+<span id="cb8-161"><a href="#cb8-161" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb8-162"><a href="#cb8-162" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> quiet:</span>
+<span id="cb8-163"><a href="#cb8-163" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Saved </span><span class="sc">{</span>ID_MAP_PATH<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-164"><a href="#cb8-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-165"><a href="#cb8-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-166"><a href="#cb8-166" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Helpers ready."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Dry run: no login, no writes.
 Helpers ready.</code></pre>
@@ -926,20 +944,22 @@ Helpers ready.</code></pre>
 <span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>        prop.claims.add([datatypes.URL(prop_nr<span class="op">=</span>equivalent_pid, value<span class="op">=</span>u) <span class="cf">for</span> u <span class="kw">in</span> urls])</span>
 <span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>    prop.write(summary<span class="op">=</span><span class="st">"Create property for the linked-open-exhibition model"</span>)</span>
 <span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>    PID[key] <span class="op">=</span> prop.<span class="bu">id</span></span>
-<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  created </span><span class="sc">{</span>prop<span class="sc">.</span><span class="bu">id</span><span class="sc">:7}</span><span class="ss"> </span><span class="sc">{</span>label<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>    save_id_map(quiet<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  created </span><span class="sc">{</span>prop<span class="sc">.</span><span class="bu">id</span><span class="sc">:7}</span><span class="ss"> </span><span class="sc">{</span>label<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>props_by_key <span class="op">=</span> {p[<span class="st">"key"</span>]: p <span class="cf">for</span> p <span class="kw">in</span> model[<span class="st">"properties"</span>]}</span>
-<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Properties:"</span>)</span>
-<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a>ensure_property(props_by_key[<span class="st">"equivalent_property"</span>])</span>
-<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> model[<span class="st">"properties"</span>]:</span>
-<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> p[<span class="st">"key"</span>] <span class="op">!=</span> <span class="st">"equivalent_property"</span>:</span>
-<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>        ensure_property(p, PID[<span class="st">"equivalent_property"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>props_by_key <span class="op">=</span> {p[<span class="st">"key"</span>]: p <span class="cf">for</span> p <span class="kw">in</span> model[<span class="st">"properties"</span>]}</span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Properties:"</span>)</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>ensure_property(props_by_key[<span class="st">"equivalent_property"</span>])</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> p <span class="kw">in</span> model[<span class="st">"properties"</span>]:</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> p[<span class="st">"key"</span>] <span class="op">!=</span> <span class="st">"equivalent_property"</span>:</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>        ensure_property(p, PID[<span class="st">"equivalent_property"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="class-items" class="level2">
 <h2 class="anchored" data-anchor-id="class-items">6. Class items</h2>
-<p>One item per class (artwork, work, natural object, production, person, exhibition, exhibition catalogue, organization, material, object type, place), looked up in the same way as the properties. Existing items with the same label (for example an earlier <code>exhibition</code> item) are reused.</p>
+<p>One item per class (artwork, work, natural object, production, person, exhibition, exhibition catalogue, organization, material, object type, place, and <code>class</code> itself), looked up in the same way as the properties. Existing items with the same label (for example an earlier <code>exhibition</code> item) are reused.</p>
+<p>Each class item is then marked as a class with a <code>Type</code> statement that points to the item <code>class</code>. Broader classes from the model are added with <code>Subclass of</code>. Statements that are already on the items are kept.</p>
 <div id="bfc9844e" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ensure_class(spec):</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    key, label <span class="op">=</span> spec[<span class="st">"key"</span>], spec[<span class="st">"label_en"</span>]</span>
@@ -962,12 +982,38 @@ Helpers ready.</code></pre>
 <span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>        item.claims.add([datatypes.URL(prop_nr<span class="op">=</span>PID[<span class="st">"equivalent_property"</span>], value<span class="op">=</span>u) <span class="cf">for</span> u <span class="kw">in</span> urls])</span>
 <span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>    item.write(summary<span class="op">=</span><span class="st">"Create class item for the linked-open-exhibition model"</span>)</span>
 <span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>    QID[key] <span class="op">=</span> item.<span class="bu">id</span></span>
-<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  created </span><span class="sc">{</span>item<span class="sc">.</span><span class="bu">id</span><span class="sc">:7}</span><span class="ss"> </span><span class="sc">{</span>label<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>    save_id_map(quiet<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  created </span><span class="sc">{</span>item<span class="sc">.</span><span class="bu">id</span><span class="sc">:7}</span><span class="ss"> </span><span class="sc">{</span>label<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Classes:"</span>)</span>
-<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> model[<span class="st">"classes"</span>]:</span>
-<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>    ensure_class(c)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mark_class(spec):</span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Mark an item as a class and link it to its broader classes. Existing statements are kept."""</span></span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a>    wanted <span class="op">=</span> [(<span class="st">"instance_of"</span>, <span class="st">"class"</span>)] <span class="op">+</span> [(<span class="st">"subclass_of"</span>, parent) <span class="cf">for</span> parent <span class="kw">in</span> spec.get(<span class="st">"subclass_of"</span>, [])]</span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a>    qid <span class="op">=</span> QID[spec[<span class="st">"key"</span>]]</span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> DRY_RUN:</span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>        missing <span class="op">=</span> wanted</span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a>        item <span class="op">=</span> wbi.item.get(qid)</span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a>        missing <span class="op">=</span> [(prop, target) <span class="cf">for</span> prop, target <span class="kw">in</span> wanted</span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a>                   <span class="cf">if</span> QID[target] <span class="kw">not</span> <span class="kw">in</span> {(c.mainsnak.datavalue <span class="kw">or</span> {}).get(<span class="st">"value"</span>, {}).get(<span class="st">"id"</span>)</span>
+<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a>                                          <span class="cf">for</span> c <span class="kw">in</span> item.claims.get(PID[prop])}]</span>
+<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> missing:</span>
+<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a>            item.claims.add([datatypes.Item(prop_nr<span class="op">=</span>PID[prop], value<span class="op">=</span>QID[target]) <span class="cf">for</span> prop, target <span class="kw">in</span> missing],</span>
+<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>                            action_if_exists<span class="op">=</span>ActionIfExists.FORCE_APPEND)</span>
+<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>            item.write(summary<span class="op">=</span><span class="st">"Mark as a class of the linked-open-exhibition model"</span>)</span>
+<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> missing:</span>
+<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a>        text <span class="op">=</span> <span class="st">", "</span>.join(<span class="ss">f"</span><span class="sc">{</span>props_by_key[prop][<span class="st">'label_en'</span>]<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>target<span class="sc">}</span><span class="ss">"</span> <span class="cf">for</span> prop, target <span class="kw">in</span> missing)</span>
+<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  mark    </span><span class="sc">{</span>qid<span class="sc">:7}</span><span class="ss"> </span><span class="sc">{</span>spec[<span class="st">'label_en'</span>]<span class="sc">}</span><span class="ss">  (</span><span class="sc">{</span>text<span class="sc">}</span><span class="ss">)"</span>)</span>
+<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-46"><a href="#cb11-46" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Classes:"</span>)</span>
+<span id="cb11-47"><a href="#cb11-47" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> model[<span class="st">"classes"</span>]:</span>
+<span id="cb11-48"><a href="#cb11-48" aria-hidden="true" tabindex="-1"></a>    ensure_class(c)</span>
+<span id="cb11-49"><a href="#cb11-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-50"><a href="#cb11-50" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Mark as classes:"</span>)</span>
+<span id="cb11-51"><a href="#cb11-51" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> model[<span class="st">"classes"</span>]:</span>
+<span id="cb11-52"><a href="#cb11-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> c[<span class="st">"key"</span>] <span class="op">!=</span> <span class="st">"class"</span>:</span>
+<span id="cb11-53"><a href="#cb11-53" aria-hidden="true" tabindex="-1"></a>        mark_class(c)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="item-builders" class="level2">
@@ -998,88 +1044,91 @@ Helpers ready.</code></pre>
 <span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>    ])</span>
 <span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>    item.write(summary<span class="op">=</span><span class="st">"Create unit item"</span>)</span>
 <span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>    IDS[CM_LOCAL_ID] <span class="op">=</span> item.<span class="bu">id</span></span>
-<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  created </span><span class="sc">{</span>item<span class="sc">.</span><span class="bu">id</span><span class="sc">:7}</span><span class="ss"> centimetre (unit)"</span>)</span>
-<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> item.<span class="bu">id</span></span>
-<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>    save_id_map(quiet<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  created </span><span class="sc">{</span>item<span class="sc">.</span><span class="bu">id</span><span class="sc">:7}</span><span class="ss"> centimetre (unit)"</span>)</span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> item.<span class="bu">id</span></span>
 <span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> to_wbi(statements):</span>
-<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>    out <span class="op">=</span> []</span>
-<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> stmt <span class="kw">in</span> statements:</span>
-<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>        kind, key, value <span class="op">=</span> stmt[:<span class="dv">3</span>]</span>
-<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>        pid <span class="op">=</span> PID[key]</span>
-<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> kind <span class="op">==</span> <span class="st">"item"</span>:</span>
-<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>            out.append(datatypes.Item(prop_nr<span class="op">=</span>pid, value<span class="op">=</span>value))</span>
-<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> kind <span class="op">==</span> <span class="st">"string"</span>:</span>
-<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a>            out.append(datatypes.String(prop_nr<span class="op">=</span>pid, value<span class="op">=</span>value))</span>
-<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> kind <span class="op">==</span> <span class="st">"external-id"</span>:</span>
-<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a>            out.append(datatypes.ExternalID(prop_nr<span class="op">=</span>pid, value<span class="op">=</span>value))</span>
-<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> kind <span class="op">==</span> <span class="st">"url"</span>:</span>
-<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>            out.append(datatypes.URL(prop_nr<span class="op">=</span>pid, value<span class="op">=</span>value))</span>
-<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> kind <span class="op">==</span> <span class="st">"mono"</span>:</span>
-<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a>            out.append(datatypes.MonolingualText(prop_nr<span class="op">=</span>pid, text<span class="op">=</span>value, language<span class="op">=</span>TITLE_LANG))</span>
-<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> kind <span class="op">==</span> <span class="st">"time"</span>:</span>
-<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a>            time_value, precision <span class="op">=</span> value</span>
-<span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a>            out.append(datatypes.Time(prop_nr<span class="op">=</span>pid, time<span class="op">=</span>time_value,</span>
-<span id="cb12-47"><a href="#cb12-47" aria-hidden="true" tabindex="-1"></a>                                      precision<span class="op">=</span><span class="bu">getattr</span>(WikibaseTimePrecision, precision)))</span>
-<span id="cb12-48"><a href="#cb12-48" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> kind <span class="op">==</span> <span class="st">"quantity"</span>:</span>
-<span id="cb12-49"><a href="#cb12-49" aria-hidden="true" tabindex="-1"></a>            unit_qid <span class="op">=</span> IDS[CM_LOCAL_ID]</span>
-<span id="cb12-50"><a href="#cb12-50" aria-hidden="true" tabindex="-1"></a>            out.append(datatypes.Quantity(prop_nr<span class="op">=</span>pid, amount<span class="op">=</span>value, unit<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>WB_URL<span class="sc">}</span><span class="ss">/entity/</span><span class="sc">{</span>unit_qid<span class="sc">}</span><span class="ss">"</span>))</span>
-<span id="cb12-51"><a href="#cb12-51" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
-<span id="cb12-52"><a href="#cb12-52" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"unknown statement kind </span><span class="sc">{</span>kind<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb12-53"><a href="#cb12-53" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> qualifier <span class="kw">in</span> (stmt[<span class="dv">3</span>] <span class="cf">if</span> <span class="bu">len</span>(stmt) <span class="op">&gt;</span> <span class="dv">3</span> <span class="cf">else</span> []):</span>
-<span id="cb12-54"><a href="#cb12-54" aria-hidden="true" tabindex="-1"></a>            out[<span class="op">-</span><span class="dv">1</span>].qualifiers.add(to_wbi([qualifier])[<span class="dv">0</span>])</span>
-<span id="cb12-55"><a href="#cb12-55" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> out</span>
-<span id="cb12-56"><a href="#cb12-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> to_wbi(statements):</span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>    out <span class="op">=</span> []</span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> stmt <span class="kw">in</span> statements:</span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>        kind, key, value <span class="op">=</span> stmt[:<span class="dv">3</span>]</span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>        pid <span class="op">=</span> PID[key]</span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> kind <span class="op">==</span> <span class="st">"item"</span>:</span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>            out.append(datatypes.Item(prop_nr<span class="op">=</span>pid, value<span class="op">=</span>value))</span>
+<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> kind <span class="op">==</span> <span class="st">"string"</span>:</span>
+<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a>            out.append(datatypes.String(prop_nr<span class="op">=</span>pid, value<span class="op">=</span>value))</span>
+<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> kind <span class="op">==</span> <span class="st">"external-id"</span>:</span>
+<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a>            out.append(datatypes.ExternalID(prop_nr<span class="op">=</span>pid, value<span class="op">=</span>value))</span>
+<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> kind <span class="op">==</span> <span class="st">"url"</span>:</span>
+<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a>            out.append(datatypes.URL(prop_nr<span class="op">=</span>pid, value<span class="op">=</span>value))</span>
+<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> kind <span class="op">==</span> <span class="st">"mono"</span>:</span>
+<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a>            out.append(datatypes.MonolingualText(prop_nr<span class="op">=</span>pid, text<span class="op">=</span>value, language<span class="op">=</span>TITLE_LANG))</span>
+<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> kind <span class="op">==</span> <span class="st">"time"</span>:</span>
+<span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a>            time_value, precision <span class="op">=</span> value</span>
+<span id="cb12-47"><a href="#cb12-47" aria-hidden="true" tabindex="-1"></a>            out.append(datatypes.Time(prop_nr<span class="op">=</span>pid, time<span class="op">=</span>time_value,</span>
+<span id="cb12-48"><a href="#cb12-48" aria-hidden="true" tabindex="-1"></a>                                      precision<span class="op">=</span><span class="bu">getattr</span>(WikibaseTimePrecision, precision)))</span>
+<span id="cb12-49"><a href="#cb12-49" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> kind <span class="op">==</span> <span class="st">"quantity"</span>:</span>
+<span id="cb12-50"><a href="#cb12-50" aria-hidden="true" tabindex="-1"></a>            unit_qid <span class="op">=</span> IDS[CM_LOCAL_ID]</span>
+<span id="cb12-51"><a href="#cb12-51" aria-hidden="true" tabindex="-1"></a>            out.append(datatypes.Quantity(prop_nr<span class="op">=</span>pid, amount<span class="op">=</span>value, unit<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span>WB_URL<span class="sc">}</span><span class="ss">/entity/</span><span class="sc">{</span>unit_qid<span class="sc">}</span><span class="ss">"</span>))</span>
+<span id="cb12-52"><a href="#cb12-52" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb12-53"><a href="#cb12-53" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"unknown statement kind </span><span class="sc">{</span>kind<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb12-54"><a href="#cb12-54" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> qualifier <span class="kw">in</span> (stmt[<span class="dv">3</span>] <span class="cf">if</span> <span class="bu">len</span>(stmt) <span class="op">&gt;</span> <span class="dv">3</span> <span class="cf">else</span> []):</span>
+<span id="cb12-55"><a href="#cb12-55" aria-hidden="true" tabindex="-1"></a>            out[<span class="op">-</span><span class="dv">1</span>].qualifiers.add(to_wbi([qualifier])[<span class="dv">0</span>])</span>
+<span id="cb12-56"><a href="#cb12-56" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> out</span>
 <span id="cb12-57"><a href="#cb12-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-58"><a href="#cb12-58" aria-hidden="true" tabindex="-1"></a>STATS <span class="op">=</span> {<span class="st">"created"</span>: <span class="dv">0</span>, <span class="st">"updated"</span>: <span class="dv">0</span>, <span class="st">"dry"</span>: <span class="dv">0</span>}</span>
-<span id="cb12-59"><a href="#cb12-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-58"><a href="#cb12-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-59"><a href="#cb12-59" aria-hidden="true" tabindex="-1"></a>STATS <span class="op">=</span> {<span class="st">"created"</span>: <span class="dv">0</span>, <span class="st">"updated"</span>: <span class="dv">0</span>, <span class="st">"dry"</span>: <span class="dv">0</span>}</span>
 <span id="cb12-60"><a href="#cb12-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-61"><a href="#cb12-61" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> upsert(local_id, labels, description, statements, obsolete<span class="op">=</span>()):</span>
-<span id="cb12-62"><a href="#cb12-62" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Create the item for `local_id`, or update it if it already exists.</span></span>
-<span id="cb12-63"><a href="#cb12-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-64"><a href="#cb12-64" aria-hidden="true" tabindex="-1"></a><span class="co">    Updating replaces the values of the properties in `statements` and leaves other properties alone.</span></span>
-<span id="cb12-65"><a href="#cb12-65" aria-hidden="true" tabindex="-1"></a><span class="co">    `obsolete` lists property keys whose old values are removed from an existing item.</span></span>
-<span id="cb12-66"><a href="#cb12-66" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
-<span id="cb12-67"><a href="#cb12-67" aria-hidden="true" tabindex="-1"></a>    existing <span class="op">=</span> find_by_local_id(local_id)</span>
-<span id="cb12-68"><a href="#cb12-68" aria-hidden="true" tabindex="-1"></a>    shown <span class="op">=</span> labels.get(<span class="st">"en"</span>) <span class="kw">or</span> <span class="bu">next</span>(<span class="bu">iter</span>(labels.values()))</span>
-<span id="cb12-69"><a href="#cb12-69" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> DRY_RUN:</span>
-<span id="cb12-70"><a href="#cb12-70" aria-hidden="true" tabindex="-1"></a>        action <span class="op">=</span> <span class="st">"update"</span> <span class="cf">if</span> existing <span class="cf">else</span> <span class="st">"create"</span></span>
-<span id="cb12-71"><a href="#cb12-71" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>action<span class="sc">:7}</span><span class="ss"> </span><span class="sc">{</span>local_id<span class="sc">:9}</span><span class="ss"> </span><span class="sc">{</span>shown<span class="sc">}</span><span class="ss">  (</span><span class="sc">{</span><span class="bu">len</span>(statements)<span class="sc">}</span><span class="ss"> statements)"</span></span>
-<span id="cb12-72"><a href="#cb12-72" aria-hidden="true" tabindex="-1"></a>              <span class="op">+</span> (<span class="ss">f", removes old </span><span class="sc">{</span><span class="st">', '</span><span class="sc">.</span>join(obsolete)<span class="sc">}</span><span class="ss">"</span> <span class="cf">if</span> existing <span class="kw">and</span> obsolete <span class="cf">else</span> <span class="st">""</span>))</span>
-<span id="cb12-73"><a href="#cb12-73" aria-hidden="true" tabindex="-1"></a>        IDS[local_id] <span class="op">=</span> existing <span class="kw">or</span> <span class="ss">f"DRY:</span><span class="sc">{</span>local_id<span class="sc">}</span><span class="ss">"</span></span>
-<span id="cb12-74"><a href="#cb12-74" aria-hidden="true" tabindex="-1"></a>        STATS[<span class="st">"dry"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb12-75"><a href="#cb12-75" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> IDS[local_id]</span>
-<span id="cb12-76"><a href="#cb12-76" aria-hidden="true" tabindex="-1"></a>    item <span class="op">=</span> wbi.item.get(existing) <span class="cf">if</span> existing <span class="cf">else</span> wbi.item.new()</span>
-<span id="cb12-77"><a href="#cb12-77" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> lang, text <span class="kw">in</span> labels.items():</span>
-<span id="cb12-78"><a href="#cb12-78" aria-hidden="true" tabindex="-1"></a>        item.labels.<span class="bu">set</span>(language<span class="op">=</span>lang, value<span class="op">=</span>text[:<span class="dv">250</span>])</span>
-<span id="cb12-79"><a href="#cb12-79" aria-hidden="true" tabindex="-1"></a>    item.descriptions.<span class="bu">set</span>(language<span class="op">=</span><span class="st">"en"</span>, value<span class="op">=</span>description[:<span class="dv">250</span>])</span>
-<span id="cb12-80"><a href="#cb12-80" aria-hidden="true" tabindex="-1"></a>    item.claims.add(to_wbi(statements), action_if_exists<span class="op">=</span>ActionIfExists.REPLACE_ALL)</span>
-<span id="cb12-81"><a href="#cb12-81" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> key <span class="kw">in</span> obsolete:</span>
-<span id="cb12-82"><a href="#cb12-82" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> claim <span class="kw">in</span> item.claims.get(PID[key]):</span>
-<span id="cb12-83"><a href="#cb12-83" aria-hidden="true" tabindex="-1"></a>            claim.remove()</span>
-<span id="cb12-84"><a href="#cb12-84" aria-hidden="true" tabindex="-1"></a>    item.write(summary<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span><span class="st">'Update'</span> <span class="cf">if</span> existing <span class="cf">else</span> <span class="st">'Create'</span><span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>local_id<span class="sc">}</span><span class="ss"> from CSV"</span>)</span>
-<span id="cb12-85"><a href="#cb12-85" aria-hidden="true" tabindex="-1"></a>    IDS[local_id] <span class="op">=</span> item.<span class="bu">id</span></span>
-<span id="cb12-86"><a href="#cb12-86" aria-hidden="true" tabindex="-1"></a>    STATS[<span class="st">"updated"</span> <span class="cf">if</span> existing <span class="cf">else</span> <span class="st">"created"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb12-87"><a href="#cb12-87" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span><span class="st">'updated'</span> <span class="cf">if</span> existing <span class="cf">else</span> <span class="st">'created'</span><span class="sc">:7}</span><span class="ss"> </span><span class="sc">{</span>item<span class="sc">.</span><span class="bu">id</span><span class="sc">:7}</span><span class="ss"> </span><span class="sc">{</span>local_id<span class="sc">:9}</span><span class="ss"> </span><span class="sc">{</span>shown<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb12-88"><a href="#cb12-88" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> item.<span class="bu">id</span></span>
-<span id="cb12-89"><a href="#cb12-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-90"><a href="#cb12-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-91"><a href="#cb12-91" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> labels_for(text):</span>
-<span id="cb12-92"><a href="#cb12-92" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {lang: text <span class="cf">for</span> lang <span class="kw">in</span> LABEL_LANGS}</span>
+<span id="cb12-61"><a href="#cb12-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-62"><a href="#cb12-62" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> upsert(local_id, labels, description, statements, obsolete<span class="op">=</span>()):</span>
+<span id="cb12-63"><a href="#cb12-63" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Create the item for `local_id`, or update it if it already exists.</span></span>
+<span id="cb12-64"><a href="#cb12-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-65"><a href="#cb12-65" aria-hidden="true" tabindex="-1"></a><span class="co">    Updating replaces the values of the properties in `statements` and leaves other properties alone.</span></span>
+<span id="cb12-66"><a href="#cb12-66" aria-hidden="true" tabindex="-1"></a><span class="co">    `obsolete` lists property keys whose old values are removed from an existing item.</span></span>
+<span id="cb12-67"><a href="#cb12-67" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb12-68"><a href="#cb12-68" aria-hidden="true" tabindex="-1"></a>    existing <span class="op">=</span> find_by_local_id(local_id)</span>
+<span id="cb12-69"><a href="#cb12-69" aria-hidden="true" tabindex="-1"></a>    shown <span class="op">=</span> labels.get(<span class="st">"en"</span>) <span class="kw">or</span> <span class="bu">next</span>(<span class="bu">iter</span>(labels.values()))</span>
+<span id="cb12-70"><a href="#cb12-70" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> DRY_RUN:</span>
+<span id="cb12-71"><a href="#cb12-71" aria-hidden="true" tabindex="-1"></a>        action <span class="op">=</span> <span class="st">"update"</span> <span class="cf">if</span> existing <span class="cf">else</span> <span class="st">"create"</span></span>
+<span id="cb12-72"><a href="#cb12-72" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>action<span class="sc">:7}</span><span class="ss"> </span><span class="sc">{</span>local_id<span class="sc">:9}</span><span class="ss"> </span><span class="sc">{</span>shown<span class="sc">}</span><span class="ss">  (</span><span class="sc">{</span><span class="bu">len</span>(statements)<span class="sc">}</span><span class="ss"> statements)"</span></span>
+<span id="cb12-73"><a href="#cb12-73" aria-hidden="true" tabindex="-1"></a>              <span class="op">+</span> (<span class="ss">f", removes old </span><span class="sc">{</span><span class="st">', '</span><span class="sc">.</span>join(obsolete)<span class="sc">}</span><span class="ss">"</span> <span class="cf">if</span> existing <span class="kw">and</span> obsolete <span class="cf">else</span> <span class="st">""</span>))</span>
+<span id="cb12-74"><a href="#cb12-74" aria-hidden="true" tabindex="-1"></a>        IDS[local_id] <span class="op">=</span> existing <span class="kw">or</span> <span class="ss">f"DRY:</span><span class="sc">{</span>local_id<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb12-75"><a href="#cb12-75" aria-hidden="true" tabindex="-1"></a>        STATS[<span class="st">"dry"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb12-76"><a href="#cb12-76" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> IDS[local_id]</span>
+<span id="cb12-77"><a href="#cb12-77" aria-hidden="true" tabindex="-1"></a>    item <span class="op">=</span> wbi.item.get(existing) <span class="cf">if</span> existing <span class="cf">else</span> wbi.item.new()</span>
+<span id="cb12-78"><a href="#cb12-78" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> lang, text <span class="kw">in</span> labels.items():</span>
+<span id="cb12-79"><a href="#cb12-79" aria-hidden="true" tabindex="-1"></a>        item.labels.<span class="bu">set</span>(language<span class="op">=</span>lang, value<span class="op">=</span>text[:<span class="dv">250</span>])</span>
+<span id="cb12-80"><a href="#cb12-80" aria-hidden="true" tabindex="-1"></a>    item.descriptions.<span class="bu">set</span>(language<span class="op">=</span><span class="st">"en"</span>, value<span class="op">=</span>description[:<span class="dv">250</span>])</span>
+<span id="cb12-81"><a href="#cb12-81" aria-hidden="true" tabindex="-1"></a>    item.claims.add(to_wbi(statements), action_if_exists<span class="op">=</span>ActionIfExists.REPLACE_ALL)</span>
+<span id="cb12-82"><a href="#cb12-82" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> key <span class="kw">in</span> obsolete:</span>
+<span id="cb12-83"><a href="#cb12-83" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> claim <span class="kw">in</span> item.claims.get(PID[key]):</span>
+<span id="cb12-84"><a href="#cb12-84" aria-hidden="true" tabindex="-1"></a>            claim.remove()</span>
+<span id="cb12-85"><a href="#cb12-85" aria-hidden="true" tabindex="-1"></a>    item.write(summary<span class="op">=</span><span class="ss">f"</span><span class="sc">{</span><span class="st">'Update'</span> <span class="cf">if</span> existing <span class="cf">else</span> <span class="st">'Create'</span><span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>local_id<span class="sc">}</span><span class="ss"> from CSV"</span>)</span>
+<span id="cb12-86"><a href="#cb12-86" aria-hidden="true" tabindex="-1"></a>    IDS[local_id] <span class="op">=</span> item.<span class="bu">id</span></span>
+<span id="cb12-87"><a href="#cb12-87" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> existing:</span>
+<span id="cb12-88"><a href="#cb12-88" aria-hidden="true" tabindex="-1"></a>        save_id_map(quiet<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb12-89"><a href="#cb12-89" aria-hidden="true" tabindex="-1"></a>    STATS[<span class="st">"updated"</span> <span class="cf">if</span> existing <span class="cf">else</span> <span class="st">"created"</span>] <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb12-90"><a href="#cb12-90" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span><span class="st">'updated'</span> <span class="cf">if</span> existing <span class="cf">else</span> <span class="st">'created'</span><span class="sc">:7}</span><span class="ss"> </span><span class="sc">{</span>item<span class="sc">.</span><span class="bu">id</span><span class="sc">:7}</span><span class="ss"> </span><span class="sc">{</span>local_id<span class="sc">:9}</span><span class="ss"> </span><span class="sc">{</span>shown<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb12-91"><a href="#cb12-91" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> item.<span class="bu">id</span></span>
+<span id="cb12-92"><a href="#cb12-92" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-93"><a href="#cb12-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-94"><a href="#cb12-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-95"><a href="#cb12-95" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> add_if(statements, kind, key, value):</span>
-<span id="cb12-96"><a href="#cb12-96" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> value:</span>
-<span id="cb12-97"><a href="#cb12-97" aria-hidden="true" tabindex="-1"></a>        statements.append((kind, key, value))</span>
-<span id="cb12-98"><a href="#cb12-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-99"><a href="#cb12-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-100"><a href="#cb12-100" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> date_statement(statements, key, value, context):</span>
-<span id="cb12-101"><a href="#cb12-101" aria-hidden="true" tabindex="-1"></a>    parsed <span class="op">=</span> parse_date(value)</span>
-<span id="cb12-102"><a href="#cb12-102" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> parsed:</span>
-<span id="cb12-103"><a href="#cb12-103" aria-hidden="true" tabindex="-1"></a>        statements.append((<span class="st">"time"</span>, key, (parsed[<span class="dv">0</span>], parsed[<span class="dv">1</span>])))</span>
-<span id="cb12-104"><a href="#cb12-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-105"><a href="#cb12-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-106"><a href="#cb12-106" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Builders ready."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-94"><a href="#cb12-94" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> labels_for(text):</span>
+<span id="cb12-95"><a href="#cb12-95" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {lang: text <span class="cf">for</span> lang <span class="kw">in</span> LABEL_LANGS}</span>
+<span id="cb12-96"><a href="#cb12-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-97"><a href="#cb12-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-98"><a href="#cb12-98" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> add_if(statements, kind, key, value):</span>
+<span id="cb12-99"><a href="#cb12-99" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> value:</span>
+<span id="cb12-100"><a href="#cb12-100" aria-hidden="true" tabindex="-1"></a>        statements.append((kind, key, value))</span>
+<span id="cb12-101"><a href="#cb12-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-102"><a href="#cb12-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-103"><a href="#cb12-103" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> date_statement(statements, key, value, context):</span>
+<span id="cb12-104"><a href="#cb12-104" aria-hidden="true" tabindex="-1"></a>    parsed <span class="op">=</span> parse_date(value)</span>
+<span id="cb12-105"><a href="#cb12-105" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> parsed:</span>
+<span id="cb12-106"><a href="#cb12-106" aria-hidden="true" tabindex="-1"></a>        statements.append((<span class="st">"time"</span>, key, (parsed[<span class="dv">0</span>], parsed[<span class="dv">1</span>])))</span>
+<span id="cb12-107"><a href="#cb12-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-108"><a href="#cb12-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-109"><a href="#cb12-109" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Builders ready."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="load" class="level2">
@@ -2375,7 +2424,7 @@ Helpers ready.</code></pre>
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/NFDI4Culture/linked-open-exhibition/blob/main/catalogues/wikibase-artwork-load.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/dd8dbdd">dd8dbdd</a></p>
+<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/778d120">778d120</a></p>
 </div>
   </div>
 </footer>

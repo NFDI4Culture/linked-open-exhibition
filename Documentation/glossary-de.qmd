@@ -233,7 +233,7 @@ Eine Zeichenkette zur eindeutigen Identifikation einer Ressource. In Linked Data
 Ein Referenz-Datenmodell, entwickelt von NFDI4Culture (Rossenova, Sohmen, Duchesne), das einen Satz generischer Klassen und Eigenschaften für eine forschungsorientierte Wikibase-Instanz definiert. Repository: <https://gitlab.com/nfdi4culture/wikibase4research/model/>. Die CSV-Datei `WB4R/wikibase_generic_model.csv` dient in diesem Projekt als Referenz für Eigenschafts- und Klassen-Alignments.
 
 **Wikibase**  
-Eine quelloffene Softwareplattform (Teil der Wikimedia-Suite) zur Erstellung strukturierter, verlinkter Wissensbasen. In diesem Projekt wird die gehostete Instanz unter `https://wikibase.wbworkshop.tibwiki.io/` zur Speicherung von Ausstellungsmetadaten verwendet.
+Eine quelloffene Softwareplattform (Teil der Wikimedia-Suite) zur Erstellung strukturierter, verlinkter Wissensbasen. In diesem Projekt wird die gehostete Instanz unter `https://cps.tibwiki.io/` zur Speicherung von Ausstellungsmetadaten verwendet.
 
 **wikibaseintegrator**  
 Eine Python-Bibliothek zum Lesen und Schreiben von Daten in Wikibase-Instanzen über die MediaWiki-API. Für den programmatischen Upload von Ausstellungsdatensätzen verwendet.

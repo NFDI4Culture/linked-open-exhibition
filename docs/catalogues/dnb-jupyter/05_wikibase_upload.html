@@ -304,6 +304,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<blockquote class="blockquote">
+<p><strong>Older data model.</strong> This notebook belongs to the first Wikibase of the project (<code>wikibase.wbworkshop.tibwiki.io</code>). It does not run on the current one, <code>cps.tibwiki.io</code>. Use <code>catalogues/wikibase-artwork-load.ipynb</code> there.</p>
+</blockquote>
 <p><strong>Project:</strong> Linked Open Exhibition — NFDI4Culture / Hochschule Hannover (BIM-126-02)<br>
 <strong>AI attribution:</strong> GitHub Copilot (Claude Sonnet 4.6)<br>
 <strong>Depends on:</strong> - <code>02_dnb_filter_exhibitions.ipynb</code> → <code>sprengel_exhibitions.csv</code> - <code>04_wikibase_data_model.ipynb</code> → <code>wikibase_property_map.json</code> - <code>.env</code> file with Wikibase credentials</p>
@@ -330,24 +333,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>load_dotenv(Path(<span class="st">"../../.env"</span>))</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>WB_URL  <span class="op">=</span> os.getenv(<span class="st">"WB_URL"</span>, <span class="st">"https://wikibase.wbworkshop.tibwiki.io"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>WB_URL  <span class="op">=</span> os.getenv(<span class="st">"WB_URL"</span>, <span class="st">"https://cps.tibwiki.io"</span>)</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>WB_USER <span class="op">=</span> os.getenv(<span class="st">"WB_USER"</span>)</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>WB_PASS <span class="op">=</span> os.getenv(<span class="st">"WB_PASSWORD"</span>)</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> WB_USER <span class="kw">or</span> <span class="kw">not</span> WB_PASS:</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">EnvironmentError</span>(<span class="st">"Set WB_USER and WB_PASSWORD in your .env file."</span>)</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># SPARQL endpoint is on a separate subdomain</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>SPARQL_URL <span class="op">=</span> os.getenv(<span class="st">"SPARQL_URL"</span>, <span class="st">"https://query.wbworkshop.tibwiki.io/sparql"</span>)</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>wbi_config[<span class="st">"MEDIAWIKI_API_URL"</span>]   <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>WB_URL<span class="sc">}</span><span class="ss">/w/api.php"</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>wbi_config[<span class="st">"SPARQL_ENDPOINT_URL"</span>] <span class="op">=</span> SPARQL_URL</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>wbi_config[<span class="st">"WIKIBASE_URL"</span>]        <span class="op">=</span> WB_URL</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># This notebook uses the first data model of the project. On the current Wikibase it would create</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># duplicate properties and items, so it stops there.</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">"cps.tibwiki.io"</span> <span class="kw">in</span> WB_URL:</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">SystemExit</span>(<span class="st">"Not for cps.tibwiki.io: use catalogues/wikibase-artwork-load.ipynb instead."</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> WB_USER <span class="kw">or</span> <span class="kw">not</span> WB_PASS:</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">EnvironmentError</span>(<span class="st">"Set WB_USER and WB_PASSWORD in your .env file."</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>SPARQL_URL <span class="op">=</span> os.getenv(<span class="st">"SPARQL_URL"</span>, <span class="st">"https://cps.tibwiki.io/query/proxy/sparql"</span>)</span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>login_instance <span class="op">=</span> wbi_login.Login(user<span class="op">=</span>WB_USER, password<span class="op">=</span>WB_PASS)</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>wbi <span class="op">=</span> WikibaseIntegrator(login<span class="op">=</span>login_instance)</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Connected to: </span><span class="sc">{</span>WB_URL<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"SPARQL endpoint: </span><span class="sc">{</span>SPARQL_URL<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>wbi_config[<span class="st">"MEDIAWIKI_API_URL"</span>]   <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>WB_URL<span class="sc">}</span><span class="ss">/w/api.php"</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>wbi_config[<span class="st">"SPARQL_ENDPOINT_URL"</span>] <span class="op">=</span> SPARQL_URL</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>wbi_config[<span class="st">"WIKIBASE_URL"</span>]        <span class="op">=</span> WB_URL</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>login_instance <span class="op">=</span> wbi_login.Login(user<span class="op">=</span>WB_USER, password<span class="op">=</span>WB_PASS)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>wbi <span class="op">=</span> WikibaseIntegrator(login<span class="op">=</span>login_instance)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Connected to: </span><span class="sc">{</span>WB_URL<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"SPARQL endpoint: </span><span class="sc">{</span>SPARQL_URL<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Connected to: https://wikibase.wbworkshop.tibwiki.io
 SPARQL endpoint: https://query.wbworkshop.tibwiki.io/sparql</code></pre>
@@ -13672,7 +13679,7 @@ Created: 0 | Skipped: 582 | Errors: 0</code></pre>
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/NFDI4Culture/linked-open-exhibition/blob/main/catalogues/dnb-jupyter/05_wikibase_upload.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/dd8dbdd">dd8dbdd</a></p>
+<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/778d120">778d120</a></p>
 </div>
   </div>
 </footer>

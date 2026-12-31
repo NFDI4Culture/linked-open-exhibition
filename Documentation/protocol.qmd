@@ -122,6 +122,7 @@ Data model created:
 | 2026-04-22 | AI attribution | GitHub Copilot (Claude Sonnet 4.6) credited in all documentation and notebooks |
 | 2026-04-22 | Idempotency | Notebooks 04 and 05 check for existing entities before creating, preventing duplicates |
 | 2026-04-22 | Wikibase instance | Temporary: `https://wikibase.wbworkshop.tibwiki.io/` — permanent URL TBD |
+| 2026-12-31 | Wikibase instance | Moved to `https://cps.tibwiki.io/` (SPARQL: `https://cps.tibwiki.io/query/proxy/sparql`). It holds the same items and IDs as the local Wikibase used before |
 
 ---
 

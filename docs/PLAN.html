@@ -533,10 +533,10 @@ SPARQLWrapper</code></pre>
 <ol type="1">
 <li><p><strong>Create <code>requirements.txt</code></strong> with the libraries listed above.</p></li>
 <li><p><strong>Create <code>.env.example</code></strong> with the following keys (no real values committed):</p>
-<pre><code>WB_URL=https://wikibase.wbworkshop.tibwiki.io
+<pre><code>WB_URL=https://cps.tibwiki.io
 WB_USER=your-bot-username
 WB_PASSWORD=your-bot-password
-MW_URL=https://wikibase.wbworkshop.tibwiki.io
+MW_URL=https://cps.tibwiki.io
 MW_USER=your-mediawiki-username
 MW_PASSWORD=your-mediawiki-password</code></pre></li>
 <li><p><strong>Update <code>.gitignore</code></strong> to ensure <code>.env</code> is excluded.</p></li>
@@ -753,7 +753,7 @@ KOR="Sprengel Museum" and SWW="Ausstellungskatalog"</code></pre>
 </section>
 <section id="exhibitions.qmd" class="level3">
 <h3 class="anchored" data-anchor-id="exhibitions.qmd"><code>exhibitions.qmd</code></h3>
-<p>Chronological exhibition timeline page, implemented as a <strong>Jupyter Notebook</strong> executed by Quarto at render time. - Executes a SPARQL query against the online Wikibase SPARQL endpoint (<code>https://query.wbworkshop.tibwiki.io/sparql</code>) to retrieve all Exhibition items - Renders a sortable table of exhibitions with: title, date range, link to DNB record, cover thumbnail - SPARQL query and results displayed inline so students can follow the data flow - <strong>Note on endpoint:</strong> The current temporary instance is at <code>https://wikibase.wbworkshop.tibwiki.io</code> (SPARQL: <code>https://query.wbworkshop.tibwiki.io/sparql</code>). These will be replaced with a permanent URL at a later date — update <code>WB_URL</code> and <code>SPARQL_URL</code> in <code>.env</code> when migrating. - <em>Approach matches the prototype pattern from Session 4 of BIM-126-02: SPARQL query → Jupyter Notebook → Quarto HTML render (see: https://github.com/mrchristian/prototype)</em></p>
+<p>Chronological exhibition timeline page, implemented as a <strong>Jupyter Notebook</strong> executed by Quarto at render time. - Executes a SPARQL query against the online Wikibase SPARQL endpoint (<code>https://cps.tibwiki.io/query/proxy/sparql</code>) to retrieve all Exhibition items - Renders a sortable table of exhibitions with: title, date range, link to DNB record, cover thumbnail - SPARQL query and results displayed inline so students can follow the data flow - <strong>Note on endpoint:</strong> The project instance is at <code>https://cps.tibwiki.io</code> (SPARQL: <code>https://cps.tibwiki.io/query/proxy/sparql</code>). It replaced the temporary workshop instance in December 2026. - <em>Approach matches the prototype pattern from Session 4 of BIM-126-02: SPARQL query → Jupyter Notebook → Quarto HTML render (see: https://github.com/mrchristian/prototype)</em></p>
 </section>
 <section id="data-analysis.qmd" class="level3">
 <h3 class="anchored" data-anchor-id="data-analysis.qmd"><code>data-analysis.qmd</code></h3>
@@ -854,7 +854,7 @@ Repository licence: CC BY-SA 4.0</p>
 <li><strong>Never commit your <code>.env</code> file.</strong> It contains passwords. Use <code>.env.example</code> as a template.</li>
 <li><strong>Run notebooks in order</strong> within each phase (01 → 02 → 03, then 04, then 05 → 06).</li>
 <li><strong>DNB rate limiting:</strong> The SRU interface is free but should not be hammered. The notebooks include <code>time.sleep()</code> calls between paginated requests.</li>
-<li><strong>Wikibase credentials</strong> for the online instance at <code>https://wikibase.wbworkshop.tibwiki.io</code> are required before running notebooks 04–06. A more permanent Wikibase instance will be provided at a later date — update <code>WB_URL</code> in <code>.env</code> when this changes.</li>
+<li><strong>Wikibase credentials</strong> for the online instance at <code>https://cps.tibwiki.io</code> are required before running <code>catalogues/wikibase-artwork-load.ipynb</code>. Notebooks 04–06 use the first data model and do not run on this instance.</li>
 <li><strong>Cover images are not stored in git.</strong> The <code>catalogues/images/</code> directory is gitignored. Re-run notebook 03 to recreate them locally.</li>
 </ol>
 <hr>
@@ -1987,7 +1987,7 @@ Repository licence: CC BY-SA 4.0</p>
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/edit/main/PLAN.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/dd8dbdd">dd8dbdd</a></p>
+<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/778d120">778d120</a></p>
 </div>
   </div>
 </footer>

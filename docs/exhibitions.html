@@ -67,7 +67,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -112,6 +112,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -242,7 +245,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Exhibitions</h1>
-<p class="subtitle lead">Sprengel Museum Hannover — Exhibition Catalogue Records</p>
+<p class="subtitle lead">Exhibitions in the project Wikibase</p>
 </div>
 
 
@@ -301,84 +304,117 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This page queries the project Wikibase instance live to display all uploaded Sprengel Museum exhibition catalogue records.</p>
+<p>This page queries the project Wikibase, <a href="https://cps.tibwiki.io/">cps.tibwiki.io</a>, and lists all exhibitions with their venue and exhibition catalogue.</p>
 <blockquote class="blockquote">
-<p><strong>Note:</strong> The Wikibase SPARQL endpoint must be reachable when this page is rendered. If the endpoint returns no results, the pipeline notebooks (01–05) may not have been run yet.</p>
+<p><strong>Note:</strong> The query runs when this page is rendered, so the Wikibase must be reachable then.</p>
 </blockquote>
 <div id="load-config" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>Querying: https://query.wbworkshop.tibwiki.io/sparql</code></pre>
+<pre><code>Querying: https://cps.tibwiki.io/query/proxy/sparql</code></pre>
 </div>
 </div>
 <div id="sparql-query" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># wdt: and wd: are NOT auto-resolved on local Wikibase — must declare prefixes explicitly</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>WDT <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>WB_URL<span class="sc">.</span>rstrip(<span class="st">'/'</span>)<span class="sc">}</span><span class="ss">/prop/direct/"</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>WD  <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>WB_URL<span class="sc">.</span>rstrip(<span class="st">'/'</span>)<span class="sc">}</span><span class="ss">/entity/"</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>SPARQL <span class="op">=</span> <span class="ss">f"""</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="ss">PREFIX wdt: &lt;</span><span class="sc">{</span>WDT<span class="sc">}</span><span class="ss">&gt;</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="ss">PREFIX wd:  &lt;</span><span class="sc">{</span>WD<span class="sc">}</span><span class="ss">&gt;</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ss">SELECT ?item ?title ?idn ?year WHERE </span><span class="ch">{{</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="ss">  ?item wdt:P1 wd:Q4 .</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="ss">  OPTIONAL </span><span class="ch">{{</span><span class="ss"> ?item wdt:P2 ?title . </span><span class="ch">}}</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="ss">  OPTIONAL </span><span class="ch">{{</span><span class="ss"> ?item wdt:P7 ?idn . </span><span class="ch">}}</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="ss">  OPTIONAL </span><span class="ch">{{</span><span class="ss"> ?item wdt:P3 ?year . </span><span class="ch">}}</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>SPARQL <span class="op">=</span> <span class="ss">f"""</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ss">PREFIX wdt: &lt;</span><span class="sc">{</span>WB_URL<span class="sc">}</span><span class="ss">/prop/direct/&gt;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ss">PREFIX wd: &lt;</span><span class="sc">{</span>WB_URL<span class="sc">}</span><span class="ss">/entity/&gt;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="ss">PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="ss">SELECT ?item ?title ?start ?end ?venue ?catalogue ?wikidata WHERE </span><span class="ch">{{</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="ss">  ?item wdt:</span><span class="sc">{</span>P[<span class="st">"instance_of"</span>]<span class="sc">}</span><span class="ss"> wd:</span><span class="sc">{</span>CLASS[<span class="st">"exhibition"</span>]<span class="sc">}</span><span class="ss"> ;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="ss">        wdt:</span><span class="sc">{</span>P[<span class="st">"title"</span>]<span class="sc">}</span><span class="ss"> ?title .</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ss">  OPTIONAL </span><span class="ch">{{</span><span class="ss"> ?item wdt:</span><span class="sc">{</span>P[<span class="st">"start_date"</span>]<span class="sc">}</span><span class="ss"> ?start . </span><span class="ch">}}</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="ss">  OPTIONAL </span><span class="ch">{{</span><span class="ss"> ?item wdt:</span><span class="sc">{</span>P[<span class="st">"end_date"</span>]<span class="sc">}</span><span class="ss"> ?end . </span><span class="ch">}}</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="ss">  OPTIONAL </span><span class="ch">{{</span><span class="ss"> ?item wdt:</span><span class="sc">{</span>P[<span class="st">"location"</span>]<span class="sc">}</span><span class="ss"> ?place . ?place rdfs:label ?venue . FILTER(LANG(?venue) = "en") </span><span class="ch">}}</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="ss">  OPTIONAL </span><span class="ch">{{</span><span class="ss"> ?item wdt:</span><span class="sc">{</span>P[<span class="st">"exhibition_catalogue"</span>]<span class="sc">}</span><span class="ss"> ?catalogue . </span><span class="ch">}}</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="ss">  OPTIONAL </span><span class="ch">{{</span><span class="ss"> ?item wdt:</span><span class="sc">{</span>P[<span class="st">"wikidata_qid"</span>]<span class="sc">}</span><span class="ss"> ?wikidata . </span><span class="ch">}}</span></span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="ch">}}</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="ss">ORDER BY DESC(?year)</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="ss">ORDER BY ?start DESC(?end)</span></span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="ss">"""</span></span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span>:</span>
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    resp <span class="op">=</span> requests.get(</span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>        SPARQL_ENDPOINT,</span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>        params<span class="op">=</span>{<span class="st">"query"</span>: SPARQL, <span class="st">"format"</span>: <span class="st">"json"</span>},</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>        headers<span class="op">=</span>{<span class="st">"Accept"</span>: <span class="st">"application/sparql-results+json"</span>},</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>        headers<span class="op">=</span>{<span class="st">"Accept"</span>: <span class="st">"application/sparql-results+json"</span>, <span class="st">"User-Agent"</span>: <span class="st">"LinkedOpenExhibition/0.1"</span>},</span>
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        timeout<span class="op">=</span><span class="dv">30</span>,</span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    resp.raise_for_status()</span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    bindings <span class="op">=</span> resp.json()[<span class="st">"results"</span>][<span class="st">"bindings"</span>]</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> []</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> b <span class="kw">in</span> bindings:</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>        qid   <span class="op">=</span> b[<span class="st">"item"</span>][<span class="st">"value"</span>].split(<span class="st">"/"</span>)[<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>        title <span class="op">=</span> b.get(<span class="st">"title"</span>, {}).get(<span class="st">"value"</span>, <span class="st">"—"</span>)</span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>        idn   <span class="op">=</span> b.get(<span class="st">"idn"</span>, {}).get(<span class="st">"value"</span>, <span class="st">""</span>)</span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>        year  <span class="op">=</span> b.get(<span class="st">"year"</span>, {}).get(<span class="st">"value"</span>, <span class="st">""</span>)[:<span class="dv">4</span>] <span class="cf">if</span> b.get(<span class="st">"year"</span>) <span class="cf">else</span> <span class="st">""</span></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"QID"</span>: qid, <span class="st">"Title"</span>: title, <span class="st">"Year"</span>: year, <span class="st">"DNB IDN"</span>: idn})</span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> pd.DataFrame(rows)</span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Records returned: </span><span class="sc">{</span><span class="bu">len</span>(df)<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:</span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"SPARQL query failed: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> pd.DataFrame(columns<span class="op">=</span>[<span class="st">"QID"</span>, <span class="st">"Title"</span>, <span class="st">"Year"</span>, <span class="st">"DNB IDN"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> [{k: v[<span class="st">"value"</span>] <span class="cf">for</span> k, v <span class="kw">in</span> b.items()} <span class="cf">for</span> b <span class="kw">in</span> resp.json()[<span class="st">"results"</span>][<span class="st">"bindings"</span>]]</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Exhibitions found: </span><span class="sc">{</span><span class="bu">len</span>(rows)<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"SPARQL query failed: </span><span class="sc">{</span>e<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> []</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Records returned: 0</code></pre>
+<pre><code>Exhibitions found: 2</code></pre>
 </div>
 </div>
-<div id="display-table" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> display, HTML</span>
+<div id="cell-display-table" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> HTML, display</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> df.empty:</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"No records found. Run the pipeline notebooks (01–05) first."</span>)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> make_link(row):</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        wb <span class="op">=</span> <span class="ss">f'&lt;a href="</span><span class="sc">{</span>WB_URL<span class="sc">}</span><span class="ss">/wiki/Item:</span><span class="sc">{</span>row[<span class="st">"QID"</span>]<span class="sc">}</span><span class="ss">" target="_blank"&gt;</span><span class="sc">{</span>row[<span class="st">"QID"</span>]<span class="sc">}</span><span class="ss">&lt;/a&gt;'</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> pd.Series({<span class="st">"Wikibase"</span>: wb, <span class="st">"Title"</span>: row[<span class="st">"Title"</span>], <span class="st">"Year"</span>: row[<span class="st">"Year"</span>],</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>                          <span class="st">"DNB IDN"</span>: row[<span class="st">"DNB IDN"</span>]})</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    display_df <span class="op">=</span> df.<span class="bu">apply</span>(make_link, axis<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    display(HTML(display_df.to_html(escape<span class="op">=</span><span class="va">False</span>, index<span class="op">=</span><span class="va">False</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>No records found. Run the pipeline notebooks (01–05) first.</code></pre>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> link(url, text):</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f'&lt;a href="</span><span class="sc">{</span>url<span class="sc">}</span><span class="ss">" target="_blank"&gt;</span><span class="sc">{</span>text<span class="sc">}</span><span class="ss">&lt;/a&gt;'</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> item_link(uri):</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    qid <span class="op">=</span> uri.rsplit(<span class="st">"/"</span>, <span class="dv">1</span>)[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> link(<span class="ss">f"</span><span class="sc">{</span>WB_URL<span class="sc">}</span><span class="ss">/wiki/Item:</span><span class="sc">{</span>qid<span class="sc">}</span><span class="ss">"</span>, qid)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> rows:</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"No exhibitions found."</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    table <span class="op">=</span> pd.DataFrame([{</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Wikibase"</span>: item_link(r[<span class="st">"item"</span>]),</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Title"</span>: r[<span class="st">"title"</span>],</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Start"</span>: r.get(<span class="st">"start"</span>, <span class="st">""</span>)[:<span class="dv">10</span>],</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>        <span class="st">"End"</span>: r.get(<span class="st">"end"</span>, <span class="st">""</span>)[:<span class="dv">10</span>],</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Venue"</span>: r.get(<span class="st">"venue"</span>, <span class="st">""</span>),</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Exhibition catalogue"</span>: item_link(r[<span class="st">"catalogue"</span>]) <span class="cf">if</span> <span class="st">"catalogue"</span> <span class="kw">in</span> r <span class="cf">else</span> <span class="st">""</span>,</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Wikidata"</span>: link(<span class="ss">f"https://www.wikidata.org/wiki/</span><span class="sc">{</span>r[<span class="st">'wikidata'</span>]<span class="sc">}</span><span class="ss">"</span>, r[<span class="st">"wikidata"</span>]) <span class="cf">if</span> <span class="st">"wikidata"</span> <span class="kw">in</span> r <span class="cf">else</span> <span class="st">""</span>,</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">for</span> r <span class="kw">in</span> rows])</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    display(HTML(table.to_html(escape<span class="op">=</span><span class="va">False</span>, index<span class="op">=</span><span class="va">False</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="display-table" class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Wikibase</th>
+<th data-quarto-table-cell-role="th">Title</th>
+<th data-quarto-table-cell-role="th">Start</th>
+<th data-quarto-table-cell-role="th">End</th>
+<th data-quarto-table-cell-role="th">Venue</th>
+<th data-quarto-table-cell-role="th">Exhibition catalogue</th>
+<th data-quarto-table-cell-role="th">Wikidata</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://cps.tibwiki.io/wiki/Item:Q49" target="_blank">Q49</a></td>
+<td>BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999</td>
+<td>1999-09-26</td>
+<td>2000-01-02</td>
+<td>Sprengel Museum Hannover</td>
+<td><a href="https://cps.tibwiki.io/wiki/Item:Q211" target="_blank">Q211</a></td>
+<td><a href="https://www.wikidata.org/wiki/Q141747732" target="_blank">Q141747732</a></td>
+</tr>
+<tr class="even">
+<td><a href="https://cps.tibwiki.io/wiki/Item:Q213" target="_blank">Q213</a></td>
+<td>BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999</td>
+<td>2000-01-15</td>
+<td>2000-04-02</td>
+<td>Staatliche Kunstsammlungen Dresden, Galerie Neue Meister</td>
+<td><a href="https://cps.tibwiki.io/wiki/Item:Q211" target="_blank">Q211</a></td>
+<td><a href="https://www.wikidata.org/wiki/Q142068274" target="_blank">Q142068274</a></td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 <section id="sparql-query-used" class="level2">
 <h2 class="anchored" data-anchor-id="sparql-query-used">SPARQL query used</h2>
-<p>The query above retrieves all items classified as <code>Exhibition Catalogue</code> (<code>instance of</code> P1 = Q4) from the project Wikibase. Properties used: P2 (title), P3 (start date), P7 (DNB IDN). Results are sorted by year descending.</p>
-<p>You can run this query directly at the Wikibase SPARQL interface: <a href="https://wikibase.wbworkshop.tibwiki.io/query">Open in Wikibase Query Service</a></p>
+<p>The query selects all items of the class <code>exhibition</code>. The property and class numbers come from <a href="data-models/wikibase-ids.json">wikibase-ids.json</a>. You can write your own queries in the <a href="https://cps.tibwiki.io/query/">Query Service</a> of the project Wikibase.</p>
 
 
 </section>
@@ -1506,7 +1542,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/edit/main/exhibitions.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/dd8dbdd">dd8dbdd</a></p>
+<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/778d120">778d120</a></p>
 </div>
   </div>
 </footer>

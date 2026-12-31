@@ -192,5 +192,5 @@
     "width": "P12",
     "wikidata_qid": "P24"
   },
-  "wikibase": "http://localhost:8090"
+  "wikibase": "https://cps.tibwiki.io"
 }

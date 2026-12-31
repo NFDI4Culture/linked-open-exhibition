@@ -1,6 +1,8 @@
 # Open Questions — baldessari-sprengel extraction
 
 ## Target Wikibase instance
+**Update, December 2026:** the project now uses https://cps.tibwiki.io. The notes below are kept as a record.
+
 The project documents reference `wbworkshop.tibwiki.io` as the upload target, but that instance was unreachable at time of writing. Options when ready to upload:
 - Upload to the TIB workshop Wikibase (if it comes back online)
 - Upload directly to Wikidata (requires community vetting)

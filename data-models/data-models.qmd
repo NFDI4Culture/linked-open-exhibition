@@ -26,7 +26,7 @@ This page describes all entities of the Linked Open Exhibition model in one plac
 The single source of truth is [wikibase-model.json](wikibase-model.json). The class and property tables on this page are generated from it, and the same file drives the creation of Wikibase properties and class items (see `catalogues/wikibase-artwork-load.ipynb`). The CSV-to-property tables describe what the load notebook does with each template column.
 
 ::: {.callout-note}
-The field list is **provisional** (version 0.3). Properties are mapped to four schemas: Wikidata, CIDOC CRM 7.1.3, Linked Art and LIDO. Iconclass and AAT are used as controlled vocabularies for subjects and terms, and AAT also gives the type of an exhibition. The earlier Wikibase4Research column is no longer part of the model.
+The field list is **provisional** (version 0.4). Properties are mapped to four schemas: Wikidata, CIDOC CRM 7.1.3, Linked Art and LIDO. Iconclass and AAT are used as controlled vocabularies for subjects and terms, and AAT also gives the type of an exhibition. The earlier Wikibase4Research column is no longer part of the model.
 :::
 
 ```{python}
@@ -270,6 +270,28 @@ print(prop_table(SHARED))
 ```
 
 `local_id` is the ID from the CSV files (for example `ART001`, `EXH001`) and makes loads repeatable. IDs are unique across all files.
+
+## Classes and properties {#classes}
+
+In Wikibase a **property** (P number) is the link in a statement, for example `location`. A **class** is a kind of thing, for example `exhibition`. A class is an ordinary item (Q number), so its ID does not show that it is a class. Two kinds of statements show it:
+
+- **`Type` (instance of)** says which class a thing belongs to: `EXH001` is an instance of `exhibition`. Every class of this model is itself an instance of the item `class`.
+- **`Subclass of`** says that one class is included in a broader one. `object type` is a subclass of `class`, so every object type (painting, photograph) is a class too.
+
+```{python}
+#| output: asis
+print(class_table(["class"]) + "\n")
+print(prop_table(["instance_of", "subclass_of"], "class"))
+```
+
+The loader adds these statements to the class items. A broader class is set with `subclass_of` at a class in `wikibase-model.json`. This query lists all classes (replace the names in angle brackets with the numbers from `wikibase-ids.json`):
+
+```sparql
+SELECT ?class ?classLabel WHERE {
+  ?class wdt:<instance_of>/wdt:<subclass_of>* wd:<class> .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,de". }
+}
+```
 
 ## Artwork {#artwork}
 

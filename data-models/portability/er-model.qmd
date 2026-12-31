@@ -256,7 +256,7 @@ flowchart LR
         SQL[("SQLite EAV<br/>+ triggers + views")]
     end
     LOADER["Loader notebook<br/>wikibase-artwork-load.ipynb"]
-    WB[("Local Wikibase<br/>localhost:8090")]
+    WB[("Project Wikibase<br/>cps.tibwiki.io")]
     WD[("Wikidata")]
     MODEL -->|generates| DTD
     MODEL -->|generates properties| LOADER

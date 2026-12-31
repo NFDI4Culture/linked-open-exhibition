@@ -1,6 +1,6 @@
 {
   "model": "linked-open-exhibition artwork and exhibition model",
-  "version": "0.3-provisional",
+  "version": "0.4-provisional",
   "language_defaults": {
     "label_languages": ["en", "de"],
     "title_language": "mul"
@@ -129,6 +129,7 @@
       "label_en": "object type",
       "label_de": "Objekttyp",
       "description_en": "A type of object such as painting, drawing, print, sculpture.",
+      "subclass_of": ["class"],
       "equivalents": {
         "wikidata": "Q151885",
         "cidoc": "E55_Type",
@@ -146,6 +147,17 @@
         "cidoc": "E53_Place",
         "linked_art": "Place",
         "lido": "lido:placeID"
+      }
+    },
+    {
+      "key": "class",
+      "label_en": "class",
+      "label_de": "Klasse",
+      "description_en": "A kind of thing. Every class of this model is an instance of it.",
+      "equivalents": {
+        "wikidata": "Q16889133",
+        "cidoc": "E55_Type",
+        "linked_art": "Type"
       }
     }
   ],
@@ -178,12 +190,25 @@
       "label_de": "Instanz von (Haupt-)",
       "description_en": "Class of the item, and for objects also their specific type.",
       "datatype": "wikibase-item",
-      "used_on": ["artwork", "work", "natural_object", "production", "person", "exhibition", "catalogue", "organization", "material", "object_type", "place"],
+      "used_on": ["artwork", "work", "natural_object", "production", "person", "exhibition", "catalogue", "organization", "material", "object_type", "place", "class"],
       "equivalents": {
         "wikidata": "P31",
         "cidoc": "P2_has_type",
         "linked_art": "classified_as",
         "lido": "lido:category / lido:objectWorkType"
+      }
+    },
+    {
+      "key": "subclass_of",
+      "label_en": "Subclass of",
+      "label_de": "Unterklasse von",
+      "description_en": "Broader class that includes all instances of this class.",
+      "datatype": "wikibase-item",
+      "used_on": ["class"],
+      "equivalents": {
+        "wikidata": "P279",
+        "cidoc": "P127_has_broader_term (E55_Type)",
+        "linked_art": "broader"
       }
     },
     {

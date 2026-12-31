@@ -239,9 +239,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
   <li><a href="#er-diagram" id="toc-er-diagram" class="nav-link" data-scroll-target="#er-diagram">ER Diagram</a></li>
   <li><a href="#shared-properties" id="toc-shared-properties" class="nav-link" data-scroll-target="#shared-properties">Properties for every class</a></li>
+  <li><a href="#classes" id="toc-classes" class="nav-link" data-scroll-target="#classes">Classes and properties</a></li>
   <li><a href="#artwork" id="toc-artwork" class="nav-link" data-scroll-target="#artwork">Artwork</a>
   <ul class="collapse">
-  <li><a href="#classes" id="toc-classes" class="nav-link" data-scroll-target="#classes">Classes</a></li>
+  <li><a href="#classes-1" id="toc-classes-1" class="nav-link" data-scroll-target="#classes-1">Classes</a></li>
   <li><a href="#properties" id="toc-properties" class="nav-link" data-scroll-target="#properties">Properties</a></li>
   <li><a href="#controlled-vocabularies" id="toc-controlled-vocabularies" class="nav-link" data-scroll-target="#controlled-vocabularies">Controlled vocabularies</a></li>
   <li><a href="#dimensions" id="toc-dimensions" class="nav-link" data-scroll-target="#dimensions">Dimensions</a></li>
@@ -295,7 +296,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#exhibition-catalogue" id="toc-exhibition-catalogue" class="nav-link" data-scroll-target="#exhibition-catalogue">Exhibition catalogue</a>
   <ul class="collapse">
-  <li><a href="#classes-1" id="toc-classes-1" class="nav-link" data-scroll-target="#classes-1">Classes</a></li>
+  <li><a href="#classes-2" id="toc-classes-2" class="nav-link" data-scroll-target="#classes-2">Classes</a></li>
   <li><a href="#properties-7" id="toc-properties-7" class="nav-link" data-scroll-target="#properties-7">Properties</a></li>
   <li><a href="#csv-source-fields-6" id="toc-csv-source-fields-6" class="nav-link" data-scroll-target="#csv-source-fields-6">CSV source fields</a></li>
   <li><a href="#which-exhibition-catalogue-an-artwork-appears-in-and-where" id="toc-which-exhibition-catalogue-an-artwork-appears-in-and-where" class="nav-link" data-scroll-target="#which-exhibition-catalogue-an-artwork-appears-in-and-where">Which exhibition catalogue an artwork appears in, and where</a></li>
@@ -442,7 +443,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The field list is <strong>provisional</strong> (version 0.3). Properties are mapped to four schemas: Wikidata, CIDOC CRM 7.1.3, Linked Art and LIDO. Iconclass and AAT are used as controlled vocabularies for subjects and terms, and AAT also gives the type of an exhibition. The earlier Wikibase4Research column is no longer part of the model.</p>
+<p>The field list is <strong>provisional</strong> (version 0.4). Properties are mapped to four schemas: Wikidata, CIDOC CRM 7.1.3, Linked Art and LIDO. Iconclass and AAT are used as controlled vocabularies for subjects and terms, and AAT also gives the type of an exhibition. The earlier Wikibase4Research column is no longer part of the model.</p>
 </div>
 </div>
 </section>
@@ -671,7 +672,7 @@ Note
 <td><strong>instance_of</strong></td>
 <td>Type / Instanz von (Haupt-)</td>
 <td>wikibase-item</td>
-<td>artwork, work, natural_object, production, person, exhibition, catalogue, organization, material, object_type, place</td>
+<td>artwork, work, natural_object, production, person, exhibition, catalogue, organization, material, object_type, place, class</td>
 <td>P31</td>
 <td>P2_has_type</td>
 <td>classified_as</td>
@@ -701,11 +702,94 @@ Note
 </table>
 <p><code>local_id</code> is the ID from the CSV files (for example <code>ART001</code>, <code>EXH001</code>) and makes loads repeatable. IDs are unique across all files.</p>
 </section>
+<section id="classes" class="level2">
+<h2 class="anchored" data-anchor-id="classes">Classes and properties</h2>
+<p>In Wikibase a <strong>property</strong> (P number) is the link in a statement, for example <code>location</code>. A <strong>class</strong> is a kind of thing, for example <code>exhibition</code>. A class is an ordinary item (Q number), so its ID does not show that it is a class. Two kinds of statements show it:</p>
+<ul>
+<li><strong><code>Type</code> (instance of)</strong> says which class a thing belongs to: <code>EXH001</code> is an instance of <code>exhibition</code>. Every class of this model is itself an instance of the item <code>class</code>.</li>
+<li><strong><code>Subclass of</code></strong> says that one class is included in a broader one. <code>object type</code> is a subclass of <code>class</code>, so every object type (painting, photograph) is a class too.</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Class</th>
+<th>Label (EN / DE)</th>
+<th>Wikidata</th>
+<th>CIDOC CRM</th>
+<th>Linked Art</th>
+<th>LIDO</th>
+<th>AAT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>class</strong></td>
+<td>class / Klasse</td>
+<td><a href="http://www.wikidata.org/entity/Q16889133">Q16889133</a></td>
+<td>E55_Type</td>
+<td>Type</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Label (EN / DE)</th>
+<th>Wikibase datatype</th>
+<th>Used on</th>
+<th>Wikidata</th>
+<th>CIDOC CRM</th>
+<th>Linked Art</th>
+<th>LIDO</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>instance_of</strong></td>
+<td>Type / Instanz von (Haupt-)</td>
+<td>wikibase-item</td>
+<td>artwork, work, natural_object, production, person, exhibition, catalogue, organization, material, object_type, place, class</td>
+<td>P31</td>
+<td>P2_has_type</td>
+<td>classified_as</td>
+<td>lido:category / lido:objectWorkType</td>
+</tr>
+<tr class="even">
+<td><strong>subclass_of</strong></td>
+<td>Subclass of / Unterklasse von</td>
+<td>wikibase-item</td>
+<td>class</td>
+<td>P279</td>
+<td>P127_has_broader_term (E55_Type)</td>
+<td>broader</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The loader adds these statements to the class items. A broader class is set with <code>subclass_of</code> at a class in <code>wikibase-model.json</code>. This query lists all classes (replace the names in angle brackets with the numbers from <code>wikibase-ids.json</code>):</p>
+<pre class="sparql"><code>SELECT ?class ?classLabel WHERE {
+  ?class wdt:&lt;instance_of&gt;/wdt:&lt;subclass_of&gt;* wd:&lt;class&gt; .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,de". }
+}</code></pre>
+</section>
 <section id="artwork" class="level2">
 <h2 class="anchored" data-anchor-id="artwork">Artwork</h2>
 <p>An artwork is a human-made object created as a work of art. Its <a href="#production">production</a>, materials, object types and places are separate items that the artwork points to. The creator and the date are recorded on the production, not on the artwork.</p>
-<section id="classes" class="level3">
-<h3 class="anchored" data-anchor-id="classes">Classes</h3>
+<section id="classes-1" class="level3">
+<h3 class="anchored" data-anchor-id="classes-1">Classes</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -2105,80 +2189,80 @@ Note
 <li>The type of the activity is <a href="http://vocab.getty.edu/aat/300054766">AAT 300054766</a> “exhibitions (events)”. The LIDO event type <a href="http://terminology.lido-schema.org/lido00225">lido00225</a> is an exact match for it.</li>
 </ul>
 <p><code>EXH001</code> in Linked Art, as written by the <a href="#linked-art-export">export</a>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"@context"</span><span class="fu">:</span> <span class="st">"https://linked.art/ns/v1/linked-art.json"</span><span class="fu">,</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH001.json"</span><span class="fu">,</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Activity"</span><span class="fu">,</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span><span class="fu">,</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"identified_by"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Name"</span><span class="fu">,</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"classified_as"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"http://vocab.getty.edu/aat/300404670"</span><span class="fu">,</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Type"</span><span class="fu">,</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Primary Name"</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"content"</span><span class="fu">:</span> <span class="st">"BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Identifier"</span><span class="fu">,</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"classified_as"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"http://vocab.getty.edu/aat/300435704"</span><span class="fu">,</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Type"</span><span class="fu">,</span></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"System-Assigned Number"</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"content"</span><span class="fu">:</span> <span class="st">"EXH001"</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"equivalent"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"http://www.wikidata.org/entity/Q141747732"</span><span class="fu">,</span></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Activity"</span></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"classified_as"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"http://vocab.getty.edu/aat/300054766"</span><span class="fu">,</span></span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Type"</span><span class="fu">,</span></span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Exhibiting"</span></span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"timespan"</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"TimeSpan"</span><span class="fu">,</span></span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"begin_of_the_begin"</span><span class="fu">:</span> <span class="st">"1999-09-26T00:00:00Z"</span><span class="fu">,</span></span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"end_of_the_end"</span><span class="fu">:</span> <span class="st">"2000-01-02T23:59:59Z"</span></span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"took_place_at"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/place/PLC001.json"</span><span class="fu">,</span></span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Place"</span><span class="fu">,</span></span>
-<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Sprengel Museum Hannover"</span></span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
-<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"carried_out_by"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
-<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/group/ORG002.json"</span><span class="fu">,</span></span>
-<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Group"</span><span class="fu">,</span></span>
-<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Sprengel Museum Hannover"</span></span>
-<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
-<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
-<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"part_of"</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH003.json"</span><span class="fu">,</span></span>
-<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Activity"</span><span class="fu">,</span></span>
-<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span></span>
-<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
-<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"used_specific_object"</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
-<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/set/EXH001-objects.json"</span><span class="fu">,</span></span>
-<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Set"</span><span class="fu">,</span></span>
-<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Objects in BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span></span>
-<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
-<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
-<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"@context"</span><span class="fu">:</span> <span class="st">"https://linked.art/ns/v1/linked-art.json"</span><span class="fu">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH001.json"</span><span class="fu">,</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Activity"</span><span class="fu">,</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span><span class="fu">,</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"identified_by"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Name"</span><span class="fu">,</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"classified_as"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"http://vocab.getty.edu/aat/300404670"</span><span class="fu">,</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Type"</span><span class="fu">,</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Primary Name"</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"content"</span><span class="fu">:</span> <span class="st">"BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Identifier"</span><span class="fu">,</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"classified_as"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>        <span class="fu">{</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"http://vocab.getty.edu/aat/300435704"</span><span class="fu">,</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Type"</span><span class="fu">,</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>          <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"System-Assigned Number"</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        <span class="fu">}</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>      <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"content"</span><span class="fu">:</span> <span class="st">"EXH001"</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"equivalent"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"http://www.wikidata.org/entity/Q141747732"</span><span class="fu">,</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Activity"</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"classified_as"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"http://vocab.getty.edu/aat/300054766"</span><span class="fu">,</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Type"</span><span class="fu">,</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Exhibiting"</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"timespan"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"TimeSpan"</span><span class="fu">,</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"begin_of_the_begin"</span><span class="fu">:</span> <span class="st">"1999-09-26T00:00:00Z"</span><span class="fu">,</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"end_of_the_end"</span><span class="fu">:</span> <span class="st">"2000-01-02T23:59:59Z"</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"took_place_at"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/place/PLC001.json"</span><span class="fu">,</span></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Place"</span><span class="fu">,</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Sprengel Museum Hannover"</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"carried_out_by"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/group/ORG002.json"</span><span class="fu">,</span></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Group"</span><span class="fu">,</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Sprengel Museum Hannover"</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span><span class="fu">,</span></span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"part_of"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/event/EXH003.json"</span><span class="fu">,</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Activity"</span><span class="fu">,</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>  <span class="fu">},</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"used_specific_object"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"id"</span><span class="fu">:</span> <span class="st">"https://nfdi4culture.github.io/linked-open-exhibition/data-models/linked-art/set/EXH001-objects.json"</span><span class="fu">,</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"type"</span><span class="fu">:</span> <span class="st">"Set"</span><span class="fu">,</span></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"_label"</span><span class="fu">:</span> <span class="st">"Objects in BALDESSARI : While something is happening here, something else is happening there : Works 1988–1999"</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="example-1" class="level3">
 <h3 class="anchored" data-anchor-id="example-1">Example</h3>
@@ -2656,8 +2740,8 @@ Note
 <section id="exhibition-catalogue" class="level2">
 <h2 class="anchored" data-anchor-id="exhibition-catalogue">Exhibition catalogue</h2>
 <p>An exhibition catalogue is a published book that documents an exhibition. Exhibition catalogues are also the source of the artwork records: each artwork records the exhibition catalogue it was taken from. In the CSV files, the ID map and the SQL schema the class has the short key <code>catalogue</code>.</p>
-<section id="classes-1" class="level3">
-<h3 class="anchored" data-anchor-id="classes-1">Classes</h3>
+<section id="classes-2" class="level3">
+<h3 class="anchored" data-anchor-id="classes-2">Classes</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -4338,7 +4422,7 @@ Note
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/edit/main/data-models/data-models.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/dd8dbdd">dd8dbdd</a></p>
+<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/778d120">778d120</a></p>
 </div>
   </div>
 </footer>

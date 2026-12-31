@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- linked-open-exhibition artwork and exhibition model, version 0.3-provisional. Generated from data-models/wikibase-model.json by build.py. Do not edit by hand. -->
+<!-- linked-open-exhibition artwork and exhibition model, version 0.4-provisional. Generated from data-models/wikibase-model.json by build.py. Do not edit by hand. -->
 <!-- Every item is an element named after its class. The ID attribute is the local ID of the CSV files. Item-valued properties are empty elements with a ref attribute (IDREF), so a reference to a missing ID is a validation error. Other values are element text. -->
 <!-- A DTD cannot say which class a ref must point to; the SQLite triggers check that. -->
 
-<!ENTITY % entities "artwork | work | natural_object | production | person | exhibition | catalogue | organization | material | object_type | place">
+<!ENTITY % entities "artwork | work | natural_object | production | person | exhibition | catalogue | organization | material | object_type | place | class">
 <!ELEMENT loe (%entities;)*>
 <!ATTLIST loe
   model   CDATA #REQUIRED
@@ -184,11 +184,24 @@
   wikibase NMTOKEN  #IMPLIED
   source   CDATA    #IMPLIED>
 
+<!-- class / Klasse: A kind of thing. Every class of this model is an instance of it. (wikidata: Q16889133; cidoc: E55_Type; linked_art: Type) -->
+<!ELEMENT class (label+,
+    instance_of*,
+    subclass_of*)>
+<!ATTLIST class
+  id       ID       #REQUIRED
+  wikibase NMTOKEN  #IMPLIED
+  source   CDATA    #IMPLIED>
+
 <!-- Properties. Qualifiers are child elements of the statement they qualify. -->
 
-<!-- Type / Instanz von (Haupt-) [wikibase-item] key=instance_of, used on: artwork, work, natural_object, production, person, exhibition, catalogue, organization, material, object_type, place. Class of the item, and for objects also their specific type. (wikidata: P31; cidoc: P2_has_type; linked_art: classified_as; lido: lido:category / lido:objectWorkType) -->
+<!-- Type / Instanz von (Haupt-) [wikibase-item] key=instance_of, used on: artwork, work, natural_object, production, person, exhibition, catalogue, organization, material, object_type, place, class. Class of the item, and for objects also their specific type. (wikidata: P31; cidoc: P2_has_type; linked_art: classified_as; lido: lido:category / lido:objectWorkType) -->
 <!ELEMENT instance_of EMPTY>
 <!ATTLIST instance_of ref IDREF #REQUIRED>
+
+<!-- Subclass of / Unterklasse von [wikibase-item] key=subclass_of, used on: class. Broader class that includes all instances of this class. (wikidata: P279; cidoc: P127_has_broader_term (E55_Type); linked_art: broader) -->
+<!ELEMENT subclass_of EMPTY>
+<!ATTLIST subclass_of ref IDREF #REQUIRED>
 
 <!-- Artwork type / Objekttyp (Art des Kunstwerks) [wikibase-item] key=object_type, used on: artwork. More specific type of the artwork, such as painting, print, sculpture, or installation. (wikidata: P31 (narrower instance of); cidoc: P2_has_type (E55_Type); linked_art: classified_as; lido: lido:objectWorkType) -->
 <!ELEMENT artwork_type EMPTY>

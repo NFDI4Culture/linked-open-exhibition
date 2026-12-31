@@ -331,20 +331,25 @@ Each uploaded file gets a description page with source, date fetched, and rights
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>load_dotenv(Path(<span class="st">"../../.env"</span>))</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>MW_URL  <span class="op">=</span> os.getenv(<span class="st">"MW_URL"</span>,  <span class="st">"https://wikibase.wbworkshop.tibwiki.io"</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>MW_URL  <span class="op">=</span> os.getenv(<span class="st">"MW_URL"</span>,  <span class="st">"https://cps.tibwiki.io"</span>)</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>MW_USER <span class="op">=</span> os.getenv(<span class="st">"MW_USER"</span>)</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>MW_PASS <span class="op">=</span> os.getenv(<span class="st">"MW_PASSWORD"</span>)</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> MW_USER <span class="kw">or</span> <span class="kw">not</span> MW_PASS:</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">EnvironmentError</span>(<span class="st">"Set MW_USER and MW_PASSWORD in your .env file."</span>)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># mwclient expects host without scheme</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>host <span class="op">=</span> MW_URL.replace(<span class="st">"https://"</span>, <span class="st">""</span>).replace(<span class="st">"http://"</span>, <span class="st">""</span>).rstrip(<span class="st">"/"</span>)</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>scheme <span class="op">=</span> <span class="st">"https"</span> <span class="cf">if</span> MW_URL.startswith(<span class="st">"https"</span>) <span class="cf">else</span> <span class="st">"http"</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>site <span class="op">=</span> mwclient.Site(host, scheme<span class="op">=</span>scheme, path<span class="op">=</span><span class="st">"/w/"</span>)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>site.login(MW_USER, MW_PASS)</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Logged in to MediaWiki: </span><span class="sc">{</span>MW_URL<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># This notebook uses the first data model of the project. On the current Wikibase it would create</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># duplicate properties and items, so it stops there.</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">"cps.tibwiki.io"</span> <span class="kw">in</span> MW_URL:</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">SystemExit</span>(<span class="st">"Not for cps.tibwiki.io: use catalogues/wikibase-artwork-load.ipynb instead."</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> MW_USER <span class="kw">or</span> <span class="kw">not</span> MW_PASS:</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">EnvironmentError</span>(<span class="st">"Set MW_USER and MW_PASSWORD in your .env file."</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co"># mwclient expects host without scheme</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>host <span class="op">=</span> MW_URL.replace(<span class="st">"https://"</span>, <span class="st">""</span>).replace(<span class="st">"http://"</span>, <span class="st">""</span>).rstrip(<span class="st">"/"</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>scheme <span class="op">=</span> <span class="st">"https"</span> <span class="cf">if</span> MW_URL.startswith(<span class="st">"https"</span>) <span class="cf">else</span> <span class="st">"http"</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>site <span class="op">=</span> mwclient.Site(host, scheme<span class="op">=</span>scheme, path<span class="op">=</span><span class="st">"/w/"</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>site.login(MW_USER, MW_PASS)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Logged in to MediaWiki: </span><span class="sc">{</span>MW_URL<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="step-1-load-data" class="level2">
@@ -415,7 +420,7 @@ Each uploaded file gets a description page with source, date fetched, and rights
 <div id="2a1670c6" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> requests <span class="im">as</span> req</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>SPARQL_URL <span class="op">=</span> os.getenv(<span class="st">"SPARQL_URL"</span>, <span class="st">"https://query.wbworkshop.tibwiki.io/sparql"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>SPARQL_URL <span class="op">=</span> os.getenv(<span class="st">"SPARQL_URL"</span>, <span class="st">"https://cps.tibwiki.io/query/proxy/sparql"</span>)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>MAP_PATH  <span class="op">=</span> Path(<span class="st">"../wikibase_property_map.json"</span>)</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>wbmap     <span class="op">=</span> json.loads(MAP_PATH.read_text(encoding<span class="op">=</span><span class="st">"utf-8"</span>))</span>
@@ -1833,7 +1838,7 @@ Run <code>quarto render</code> from the repository root to publish the website.<
       &nbsp;
     <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.dev/NFDI4Culture/linked-open-exhibition/blob/main/catalogues/dnb-jupyter/06_mediawiki_upload.ipynb" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/NFDI4Culture/linked-open-exhibition/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/dd8dbdd">dd8dbdd</a></p>
+<p>Agentic coding assistant: Copilot (Claude Sonnet 4.6) — commit: <a href="https://github.com/NFDI4Culture/linked-open-exhibition/commit/778d120">778d120</a></p>
 </div>
   </div>
 </footer>

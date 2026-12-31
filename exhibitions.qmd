@@ -1,94 +1,99 @@
 ---
 title: "Exhibitions"
-subtitle: "Sprengel Museum Hannover — Exhibition Catalogue Records"
+subtitle: "Exhibitions in the project Wikibase"
 execute:
   echo: true
 jupyter: python3
 ---
 
-This page queries the project Wikibase instance live to display all uploaded Sprengel Museum exhibition catalogue records.
+This page queries the project Wikibase, [cps.tibwiki.io](https://cps.tibwiki.io/), and lists all exhibitions with their venue and exhibition catalogue.
 
-> **Note:** The Wikibase SPARQL endpoint must be reachable when this page is rendered. If the endpoint returns no results, the pipeline notebooks (01–05) may not have been run yet.
+> **Note:** The query runs when this page is rendered, so the Wikibase must be reachable then.
 
 ```{python}
 #| label: load-config
 #| echo: false
+import json
 import os
-from dotenv import load_dotenv
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 load_dotenv(Path(".env"))
-WB_URL = os.getenv("WB_URL", "https://wikibase.wbworkshop.tibwiki.io")
-SPARQL_ENDPOINT = os.getenv("SPARQL_URL", "https://query.wbworkshop.tibwiki.io/sparql")
+WB_URL = os.getenv("WB_URL", "https://cps.tibwiki.io").rstrip("/")
+SPARQL_ENDPOINT = os.getenv("SPARQL_URL", "https://cps.tibwiki.io/query/proxy/sparql")
+
+# property and class numbers of the project Wikibase
+ids = json.loads(Path("data-models/wikibase-ids.json").read_text(encoding="utf-8"))
+P, CLASS = ids["properties"], ids["classes"]
 print(f"Querying: {SPARQL_ENDPOINT}")
 ```
 
 ```{python}
 #| label: sparql-query
-import requests
 import pandas as pd
-
-# wdt: and wd: are NOT auto-resolved on local Wikibase — must declare prefixes explicitly
-WDT = f"{WB_URL.rstrip('/')}/prop/direct/"
-WD  = f"{WB_URL.rstrip('/')}/entity/"
+import requests
 
 SPARQL = f"""
-PREFIX wdt: <{WDT}>
-PREFIX wd:  <{WD}>
-SELECT ?item ?title ?idn ?year WHERE {{
-  ?item wdt:P1 wd:Q4 .
-  OPTIONAL {{ ?item wdt:P2 ?title . }}
-  OPTIONAL {{ ?item wdt:P7 ?idn . }}
-  OPTIONAL {{ ?item wdt:P3 ?year . }}
+PREFIX wdt: <{WB_URL}/prop/direct/>
+PREFIX wd: <{WB_URL}/entity/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?item ?title ?start ?end ?venue ?catalogue ?wikidata WHERE {{
+  ?item wdt:{P["instance_of"]} wd:{CLASS["exhibition"]} ;
+        wdt:{P["title"]} ?title .
+  OPTIONAL {{ ?item wdt:{P["start_date"]} ?start . }}
+  OPTIONAL {{ ?item wdt:{P["end_date"]} ?end . }}
+  OPTIONAL {{ ?item wdt:{P["location"]} ?place . ?place rdfs:label ?venue . FILTER(LANG(?venue) = "en") }}
+  OPTIONAL {{ ?item wdt:{P["exhibition_catalogue"]} ?catalogue . }}
+  OPTIONAL {{ ?item wdt:{P["wikidata_qid"]} ?wikidata . }}
 }}
-ORDER BY DESC(?year)
+ORDER BY ?start DESC(?end)
 """
 
 try:
     resp = requests.get(
         SPARQL_ENDPOINT,
         params={"query": SPARQL, "format": "json"},
-        headers={"Accept": "application/sparql-results+json"},
+        headers={"Accept": "application/sparql-results+json", "User-Agent": "LinkedOpenExhibition/0.1"},
         timeout=30,
     )
     resp.raise_for_status()
-    bindings = resp.json()["results"]["bindings"]
-
-    rows = []
-    for b in bindings:
-        qid   = b["item"]["value"].split("/")[-1]
-        title = b.get("title", {}).get("value", "—")
-        idn   = b.get("idn", {}).get("value", "")
-        year  = b.get("year", {}).get("value", "")[:4] if b.get("year") else ""
-        rows.append({"QID": qid, "Title": title, "Year": year, "DNB IDN": idn})
-
-    df = pd.DataFrame(rows)
-    print(f"Records returned: {len(df)}")
-
+    rows = [{k: v["value"] for k, v in b.items()} for b in resp.json()["results"]["bindings"]]
+    print(f"Exhibitions found: {len(rows)}")
 except Exception as e:
     print(f"SPARQL query failed: {e}")
-    df = pd.DataFrame(columns=["QID", "Title", "Year", "DNB IDN"])
+    rows = []
 ```
 
 ```{python}
 #| label: display-table
-from IPython.display import display, HTML
+from IPython.display import HTML, display
 
-if df.empty:
-    print("No records found. Run the pipeline notebooks (01–05) first.")
+
+def link(url, text):
+    return f'<a href="{url}" target="_blank">{text}</a>'
+
+
+def item_link(uri):
+    qid = uri.rsplit("/", 1)[-1]
+    return link(f"{WB_URL}/wiki/Item:{qid}", qid)
+
+
+if not rows:
+    print("No exhibitions found.")
 else:
-    def make_link(row):
-        wb = f'<a href="{WB_URL}/wiki/Item:{row["QID"]}" target="_blank">{row["QID"]}</a>'
-        return pd.Series({"Wikibase": wb, "Title": row["Title"], "Year": row["Year"],
-                          "DNB IDN": row["DNB IDN"]})
-
-    display_df = df.apply(make_link, axis=1)
-    display(HTML(display_df.to_html(escape=False, index=False)))
+    table = pd.DataFrame([{
+        "Wikibase": item_link(r["item"]),
+        "Title": r["title"],
+        "Start": r.get("start", "")[:10],
+        "End": r.get("end", "")[:10],
+        "Venue": r.get("venue", ""),
+        "Exhibition catalogue": item_link(r["catalogue"]) if "catalogue" in r else "",
+        "Wikidata": link(f"https://www.wikidata.org/wiki/{r['wikidata']}", r["wikidata"]) if "wikidata" in r else "",
+    } for r in rows])
+    display(HTML(table.to_html(escape=False, index=False)))
 ```
 
 ## SPARQL query used
 
-The query above retrieves all items classified as `Exhibition Catalogue` (`instance of` P1 = Q4) from the project Wikibase. Properties used: P2 (title), P3 (start date), P7 (DNB IDN). Results are sorted by year descending.
-
-You can run this query directly at the Wikibase SPARQL interface:
-[Open in Wikibase Query Service](`{python} f"{WB_URL}/query"`)
+The query selects all items of the class `exhibition`. The property and class numbers come from [wikibase-ids.json](data-models/wikibase-ids.json). You can write your own queries in the [Query Service](https://cps.tibwiki.io/query/) of the project Wikibase.
